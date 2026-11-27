@@ -1,4 +1,4 @@
-extends Control
+extends Node3D
 
 signal launch_requested(heist_id: StringName, prep_id: StringName)
 
@@ -7,6 +7,13 @@ const BRASS := Color("#e4b871")
 const LINE := Color("#596052")
 const BUTTON := Color("#263534")
 const BUTTON_ACTIVE := Color("#3d4f43")
+const INTERACTION_RADIUS := 1.65
+const WALK_HINT := "WASD  Ruch     Spacja  Skok     Podejdź do kota lub mapy"
+const STATION_PROMPTS := {
+	&"Map": "X   Rozwiń mapę napadów",
+	&"Cat": "X   Porozmawiaj z kotem",
+	&"Collection": "X   Obejrzyj kolekcję",
+}
 
 var catalog: PawCatalog
 var profile: CampaignState
@@ -15,12 +22,13 @@ var campaign_blocked := false
 var show_result := false
 
 @onready var _diorama = %Diorama
+@onready var _raccoon: AnimalCharacter = %Diorama/Raccoon
+@onready var _stations: Node3D = %Diorama/Stations
+@onready var _map_panel: PanelContainer = %MapPanel
 @onready var _map: VBoxContainer = %Map
 @onready var _preparations: VBoxContainer = %Preparations
 @onready var _description: Label = %Description
 @onready var _launch: Button = %Launch
-@onready var _cat: Button = %Talk
-@onready var _collection: Button = %Collection
 @onready var _note: PanelContainer = %Note
 @onready var _note_title: Label = %NoteTitle
 @onready var _note_body: Label = %NoteBody
@@ -32,8 +40,8 @@ var _heist_buttons: Dictionary[StringName, Button] = {}
 var _prep_buttons: Dictionary[StringName, Button] = {}
 var _map_choices := ButtonGroup.new()
 var _prep_choices := ButtonGroup.new()
-var _mode: StringName
 var _requested := false
+var _explore_hint := WALK_HINT
 
 
 func _ready() -> void:
@@ -69,15 +77,53 @@ func _ready() -> void:
 		var previous_prep := StringName(result.prep_id)
 		if _prep_buttons.has(previous_prep):
 			_select_preparation(previous_prep)
-		_show_cat()
+		_explore_hint = "WASD  Ruch     Kot czeka na wieści z napadu"
 
 	_launch.pressed.connect(_request_launch)
-	_cat.pressed.connect(_toggle_note.bind(&"cat"))
-	_collection.pressed.connect(_toggle_note.bind(&"collection"))
-	var exhibit_count: int = _diorama.exhibited.size()
-	_collection.text = "Kolekcja  ·  %d" % exhibit_count
-	var bars := %WorldView as Control
-	bars.gui_input.connect(_on_world_input)
+	%CloseMap.pressed.connect(_close_station)
+	%CloseNote.pressed.connect(_close_station)
+	%PromptText.text = _explore_hint
+
+
+func _physics_process(_delta: float) -> void:
+	if _requested:
+		return
+	if _map_panel.visible or _note.visible:
+		if Input.is_action_just_pressed(&"ui_cancel") or Input.is_action_just_pressed(&"interact_item"):
+			_close_station()
+		return
+	var nearest: StringName = &""
+	var best := INTERACTION_RADIUS * INTERACTION_RADIUS
+	for station: Marker3D in _stations.get_children():
+		var offset := station.global_position - _raccoon.global_position
+		var distance := Vector2(offset.x, offset.z).length_squared()
+		if distance <= best:
+			nearest = station.name
+			best = distance
+	%PromptText.text = STATION_PROMPTS.get(nearest, _explore_hint)
+	if nearest != &"" and Input.is_action_just_pressed(&"interact_item"):
+		_raccoon.is_active_player = false
+		%Prompt.hide()
+		match nearest:
+			&"Map":
+				_map_panel.show()
+				if _selected != null:
+					_heist_buttons[_selected.id].grab_focus()
+				else:
+					%CloseMap.grab_focus()
+			&"Cat":
+				_show_cat()
+				%CloseNote.grab_focus()
+			&"Collection":
+				_show_collection()
+				%CloseNote.grab_focus()
+
+
+func _close_station() -> void:
+	_map_panel.hide()
+	_note.hide()
+	%Prompt.show()
+	_raccoon.is_active_player = true
 
 
 func _select_heist(heist: PawHeist) -> void:
@@ -111,7 +157,7 @@ func _select_preparation(id: StringName) -> void:
 
 
 func _request_launch() -> void:
-	if _launch.disabled:
+	if not _map_panel.visible or _launch.disabled:
 		return
 	_requested = true
 	_update_launch()
@@ -128,19 +174,10 @@ func _update_launch() -> void:
 		_launch.text = "Ruszaj na napad"
 
 
-func _toggle_note(mode: StringName) -> void:
-	if _mode == mode:
-		_mode = &""
-		_note.hide()
-	elif mode == &"cat":
-		_show_cat()
-	else:
-		_show_collection()
-
-
 func _show_cat() -> void:
-	_mode = &"cat"
 	_note.show()
+	_explore_hint = WALK_HINT
+	%CloseNote.text = "Zakończ rozmowę (Esc)"
 	var result := profile.latest_result()
 	var lines: PackedStringArray
 	_note_title.text = "Kot"
@@ -192,23 +229,14 @@ func _cat_result(result: Dictionary, heist: PawHeist) -> String:
 
 
 func _show_collection() -> void:
-	_mode = &"collection"
 	_note.show()
+	%CloseNote.text = "Zamknij (Esc)"
 	_note_title.text = "Kolekcja"
 	var items := PackedStringArray()
 	for heist in catalog.heists:
 		if _diorama.exhibited.has(heist.loot_id):
 			items.append(heist.loot_name)
 	_note_body.text = "Na półce jest miejsce na łupy z napadów." if items.is_empty() else "  ·  ".join(items)
-
-
-func _on_world_input(event: InputEvent) -> void:
-	if not event is InputEventMouse:
-		return
-	var target: StringName = _diorama.pick(event.position)
-	%WorldView.mouse_default_cursor_shape = Control.CURSOR_ARROW if target == &"" else Control.CURSOR_POINTING_HAND
-	if target != &"" and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		_toggle_note(target)
 
 
 func _choice(title: String, group: ButtonGroup) -> Button:

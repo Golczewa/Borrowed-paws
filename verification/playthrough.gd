@@ -187,9 +187,45 @@ func ram_and_collect() -> bool:
 	print("Guard broke latch on LPM, alarm rang and the return route went around the closed grille.")
 	return true
 
+func click_button(button: Button) -> void:
+	button.grab_focus()
+	# The map scrolls its focused entry into view on small windows.
+	await frames(2)
+	var point := button.get_global_rect().get_center()
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = point
+		click.global_position = point
+		click.pressed = pressed
+		root.push_input(click, true)
+		await frames(2)
+
+func walk_to_map(hub: Node) -> bool:
+	var raccoon: AnimalCharacter = hub.get_node("%Diorama/Raccoon")
+	var station: Marker3D = hub.get_node("%Diorama/Stations/Map")
+	for tick in 240:
+		var direction := (station.global_position - raccoon.global_position).slide(Vector3.UP)
+		if direction.length() < 1.2:
+			stop_walking()
+			await tap(&"interact_item")
+			if hub.get_node("%MapPanel").visible:
+				return true
+			break
+		steer(direction.normalized())
+		await physics_frame
+	stop_walking()
+	error_message = "Could not walk to and open the hideout map"
+	return false
+
 func play(heist: StringName, prep: StringName) -> bool:
 	var slot := game.get_node("SceneSlot") as Node
-	slot.get_child(0).launch_requested.emit(heist, prep)
+	var hub = slot.get_child(0)
+	if not await walk_to_map(hub):
+		return false
+	await click_button(hub._heist_buttons[heist])
+	await click_button(hub._prep_buttons[prep])
+	await click_button(hub.get_node("%Launch"))
 	await frames(6)
 	session = slot.get_child(0)
 	if session.get("heist_id") != heist:

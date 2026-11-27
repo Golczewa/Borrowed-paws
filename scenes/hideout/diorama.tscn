@@ -1,160 +1,1377 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scenes/hideout/hideout_diorama.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/items/collector_cat.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/props/wooden_torch.tscn" id="3"]
-[ext_resource type="Shader" path="res://shaders/felt_floor.gdshader" id="4"]
-[ext_resource type="Texture2D" path="res://assets/materials/felt/felt_fibers.png" id="5"]
-[ext_resource type="Material" path="res://scenes/hideout/exhibit_wood.tres" id="6"]
-[ext_resource type="PackedScene" path="res://scenes/props/wooden_bush.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_props/chest/chest.glb" id="8"]
+[ext_resource type="Script" path="res://scenes/hideout/hideout_diorama.gd" id="room"]
 
-[sub_resource type="Environment" id="Environment"]
+[ext_resource type="PackedScene" path="res://scenes/items/collector_cat.tscn" id="cat"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_torch.tscn" id="torch"]
+
+[ext_resource type="Shader" path="res://shaders/felt_floor.gdshader" id="felt"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/felt/felt_fibers.png" id="fibers"]
+
+[ext_resource type="PackedScene" path="res://assets/models/wooden_props/chest/chest.glb" id="chest"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/racoon/racoon_adjusted.tscn" id="raccoon"]
+
+[ext_resource type="Script" path="res://scenes/actors/camera_rig.gd" id="camera"]
+
+[ext_resource type="Texture2D" path="res://scenes/hideout/workshop_map.svg" id="map"]
+
+[ext_resource type="Shader" path="res://scenes/hideout/workshop_wood.gdshader" id="wood"]
+
+[sub_resource type="Environment" id="Night"]
 background_mode = 1
-background_color = Color(0.057, 0.107, 0.119, 1)
+background_color = Color(0.043, 0.066, 0.09, 1)
 ambient_light_source = 3
-ambient_light_color = Color(0.55, 0.68, 0.83, 1)
+ambient_light_color = Color(0.61, 0.72, 0.89, 1)
 ambient_light_energy = 0.68
 reflected_light_source = 2
+tonemap_mode = 2
 
-[sub_resource type="ShaderMaterial" id="Felt"]
-shader = ExtResource("4")
-shader_parameter/felt_fibers = ExtResource("5")
-shader_parameter/felt_color = Color(0.16, 0.29, 0.24, 1)
-shader_parameter/tile_meters = 4.0
-shader_parameter/fiber_relief = 0.6
+[sub_resource type="ShaderMaterial" id="SmokedOak"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.23, 0.115, 0.073, 1)
+shader_parameter/grain_strength = 0.19
 
-[sub_resource type="StandardMaterial3D" id="DarkWood"]
-albedo_color = Color(0.28, 0.16, 0.095, 1)
-metallic_specular = 0.12
-roughness = 0.95
+[sub_resource type="ShaderMaterial" id="DarkOak"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.3, 0.155, 0.093, 1)
+shader_parameter/grain_strength = 0.19
 
-[sub_resource type="StandardMaterial3D" id="WineFelt"]
-albedo_color = Color(0.32, 0.17, 0.19, 1)
-metallic_specular = 0.12
-roughness = 0.97
+[sub_resource type="ShaderMaterial" id="Oak"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.46, 0.255, 0.142, 1)
+shader_parameter/grain_strength = 0.19
 
-[sub_resource type="BoxMesh" id="Base"]
-material = SubResource("DarkWood")
-size = Vector3(10.55, 0.38, 7.55)
+[sub_resource type="ShaderMaterial" id="Trim"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.57, 0.337, 0.177, 1)
+shader_parameter/grain_strength = 0.19
 
-[sub_resource type="BoxMesh" id="Edge"]
-material = ExtResource("6")
-size = Vector3(10.46, 0.14, 7.46)
+[sub_resource type="ShaderMaterial" id="Rail"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.47, 0.266, 0.144, 1)
+shader_parameter/grain_strength = 0.19
+shader_parameter/grain_direction = Vector3(0, 1, 0)
 
-[sub_resource type="BoxMesh" id="Cloth"]
-material = SubResource("Felt")
-size = Vector3(10.22, 0.06, 7.18)
+[sub_resource type="ShaderMaterial" id="WallOak"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.34, 0.174, 0.109, 1)
+shader_parameter/grain_strength = 0.19
+shader_parameter/grain_direction = Vector3(0, 1, 0)
 
-[sub_resource type="CylinderMesh" id="CatStand"]
-material = ExtResource("6")
-top_radius = 1.24
-bottom_radius = 1.34
-height = 0.31
-radial_segments = 36
+[sub_resource type="ShaderMaterial" id="Plank1"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.355, 0.189, 0.12, 1)
+shader_parameter/grain_strength = 0.19
 
-[sub_resource type="CylinderMesh" id="CatRug"]
-material = SubResource("WineFelt")
-top_radius = 1.17
-bottom_radius = 1.19
-height = 0.08
-radial_segments = 36
+[sub_resource type="ShaderMaterial" id="Plank2"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.39, 0.215, 0.133, 1)
+shader_parameter/grain_strength = 0.19
+
+[sub_resource type="ShaderMaterial" id="Plank3"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.425, 0.242, 0.155, 1)
+shader_parameter/grain_strength = 0.19
+
+[sub_resource type="ShaderMaterial" id="Plank4"]
+shader = ExtResource("wood")
+shader_parameter/wood_color = Color(0.37, 0.199, 0.124, 1)
+shader_parameter/grain_strength = 0.19
+
+[sub_resource type="ShaderMaterial" id="TealFelt"]
+shader = ExtResource("felt")
+shader_parameter/felt_fibers = ExtResource("fibers")
+shader_parameter/felt_color = Color(0.143, 0.293, 0.279, 1)
+shader_parameter/tile_meters = 3.6
+shader_parameter/fiber_relief = 0.76
+
+[sub_resource type="ShaderMaterial" id="DeepFelt"]
+shader = ExtResource("felt")
+shader_parameter/felt_fibers = ExtResource("fibers")
+shader_parameter/felt_color = Color(0.087, 0.185, 0.185, 1)
+shader_parameter/tile_meters = 3.4
+shader_parameter/fiber_relief = 0.76
+
+[sub_resource type="ShaderMaterial" id="RedFelt"]
+shader = ExtResource("felt")
+shader_parameter/felt_fibers = ExtResource("fibers")
+shader_parameter/felt_color = Color(0.28, 0.104, 0.151, 1)
+shader_parameter/tile_meters = 2.4
+shader_parameter/fiber_relief = 0.76
+
+[sub_resource type="ShaderMaterial" id="GreenFelt"]
+shader = ExtResource("felt")
+shader_parameter/felt_fibers = ExtResource("fibers")
+shader_parameter/felt_color = Color(0.109, 0.222, 0.2, 1)
+shader_parameter/tile_meters = 2.1
+shader_parameter/fiber_relief = 0.76
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.67, 0.407, 0.18, 1)
+roughness = 0.91
+metallic_specular = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(0.95, 0.65, 0.29, 1)
+roughness = 0.91
+metallic_specular = 0.22
+emission_enabled = true
+emission = Color(0.3, 0.12, 0.028, 1)
+emission_energy_multiplier = 0.48
+
+[sub_resource type="StandardMaterial3D" id="PegRed"]
+albedo_color = Color(0.65, 0.16, 0.19, 1)
+roughness = 0.91
+metallic_specular = 0.22
+
+[sub_resource type="StandardMaterial3D" id="PegGreen"]
+albedo_color = Color(0.27, 0.47, 0.4, 1)
+roughness = 0.91
+metallic_specular = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.81, 0.63, 0.38, 1)
+roughness = 0.91
+metallic_specular = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Plaster"]
+albedo_color = Color(0.148, 0.124, 0.127, 1)
+roughness = 0.91
+metallic_specular = 0.22
+
+[sub_resource type="StandardMaterial3D" id="MapPaper"]
+albedo_color = Color(0.77, 0.73, 0.67, 1)
+albedo_texture = ExtResource("map")
+metallic_specular = 0.0
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="WindowNight"]
+albedo_color = Color(0.103, 0.174, 0.259, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="NightStar"]
+albedo_color = Color(0.65, 0.78, 0.89, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="NightMoon"]
+albedo_color = Color(0.85, 0.81, 0.64, 1)
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="PineNight"]
+albedo_color = Color(0.07, 0.122, 0.172, 1)
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Foundation"]
+material = SubResource("SmokedOak")
+size = Vector3(15.86, 0.43, 10.32)
+
+[sub_resource type="BoxMesh" id="FoundationTrim"]
+material = SubResource("Trim")
+size = Vector3(15.98, 0.1, 10.42)
+
+[sub_resource type="BoxMesh" id="Subfloor"]
+material = SubResource("DarkOak")
+size = Vector3(15.35, 0.12, 9.96)
+
+[sub_resource type="BoxMesh" id="Board1"]
+material = SubResource("Plank1")
+size = Vector3(15.34, 0.15, 0.806)
+
+[sub_resource type="BoxMesh" id="Board2"]
+material = SubResource("Plank2")
+size = Vector3(15.34, 0.15, 0.806)
+
+[sub_resource type="BoxMesh" id="Board3"]
+material = SubResource("Plank3")
+size = Vector3(15.34, 0.15, 0.806)
+
+[sub_resource type="BoxMesh" id="Board4"]
+material = SubResource("Plank4")
+size = Vector3(15.34, 0.15, 0.806)
+
+[sub_resource type="BoxMesh" id="RearPanel"]
+material = SubResource("Plaster")
+size = Vector3(15.49, 2.76, 0.19)
+
+[sub_resource type="BoxMesh" id="RearBase"]
+material = SubResource("Oak")
+size = Vector3(15.62, 0.21, 0.23)
+
+[sub_resource type="BoxMesh" id="RearTop"]
+material = SubResource("Trim")
+size = Vector3(15.64, 0.19, 0.3)
+
+[sub_resource type="BoxMesh" id="Wainscot"]
+material = SubResource("WallOak")
+size = Vector3(1.02, 1.14, 0.12)
+
+[sub_resource type="BoxMesh" id="WainscotTrim"]
+material = SubResource("Trim")
+size = Vector3(15.21, 0.11, 0.25)
+
+[sub_resource type="BoxMesh" id="CrossBeam"]
+material = SubResource("Rail")
+size = Vector3(0.21, 2.97, 0.29)
+
+[sub_resource type="BoxMesh" id="HighWoodSide"]
+material = SubResource("WallOak")
+size = Vector3(0.2, 1.44, 2.24)
+
+[sub_resource type="BoxMesh" id="SideRail"]
+material = SubResource("DarkOak")
+size = Vector3(0.18, 0.37, 10.12)
+
+[sub_resource type="BoxMesh" id="SideCap"]
+material = SubResource("Trim")
+size = Vector3(0.25, 0.095, 10.12)
+
+[sub_resource type="BoxMesh" id="FrontRail"]
+material = SubResource("DarkOak")
+size = Vector3(15.45, 0.22, 0.19)
+
+[sub_resource type="BoxMesh" id="FrontCap"]
+material = SubResource("Trim")
+size = Vector3(15.5, 0.063, 0.24)
+
+[sub_resource type="BoxMesh" id="Pillar"]
+material = SubResource("Oak")
+size = Vector3(0.33, 1.25, 0.35)
+
+[sub_resource type="BoxMesh" id="WindowFrame"]
+material = SubResource("SmokedOak")
+size = Vector3(3.15, 1.82, 0.1)
+
+[sub_resource type="BoxMesh" id="WindowGlass"]
+material = SubResource("WindowNight")
+size = Vector3(2.86, 1.54, 0.045)
+
+[sub_resource type="BoxMesh" id="WindowJamb"]
+material = SubResource("Trim")
+size = Vector3(0.12, 1.68, 0.11)
+
+[sub_resource type="BoxMesh" id="WindowBeam"]
+material = SubResource("Trim")
+size = Vector3(3.08, 0.12, 0.13)
+
+[sub_resource type="BoxMesh" id="WindowSill"]
+material = SubResource("Oak")
+size = Vector3(3.3, 0.15, 0.32)
+
+[sub_resource type="BoxMesh" id="WindowMuntin"]
+material = SubResource("Rail")
+size = Vector3(0.065, 1.57, 0.055)
+
+[sub_resource type="BoxMesh" id="WindowTransom"]
+material = SubResource("Rail")
+size = Vector3(2.86, 0.065, 0.055)
+
+[sub_resource type="CylinderMesh" id="MoonDisc"]
+material = SubResource("NightMoon")
+top_radius = 0.227
+bottom_radius = 0.227
+height = 0.012
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="StarDisc"]
+material = SubResource("NightStar")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.012
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="NightFir"]
+material = SubResource("PineNight")
+top_radius = 0.0
+bottom_radius = 0.27
+height = 0.5
+radial_segments = 3
+rings = 1
+
+[sub_resource type="BoxMesh" id="RugBase"]
+material = SubResource("DeepFelt")
+size = Vector3(6.55, 0.012, 4.65)
+
+[sub_resource type="BoxMesh" id="Rug"]
+material = SubResource("TealFelt")
+size = Vector3(6.39, 0.012, 4.49)
+
+[sub_resource type="BoxMesh" id="RugField"]
+material = SubResource("GreenFelt")
+size = Vector3(5.9, 0.008, 4.02)
+
+[sub_resource type="CylinderMesh" id="StationPad"]
+material = SubResource("DeepFelt")
+top_radius = 0.57
+bottom_radius = 0.59
+height = 0.027
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="StationInlay"]
+material = SubResource("TealFelt")
+top_radius = 0.484
+bottom_radius = 0.488
+height = 0.009
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="CatBase"]
+material = SubResource("SmokedOak")
+top_radius = 1.02
+bottom_radius = 1.13
+height = 0.22
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CatBevel"]
+material = SubResource("Trim")
+top_radius = 1.08
+bottom_radius = 1.11
+height = 0.1
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CatFelt"]
+material = SubResource("RedFelt")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.045
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CatBolt"]
+material = SubResource("Brass")
+top_radius = 0.028
+bottom_radius = 0.031
+height = 0.018
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="TableLeg"]
+material = SubResource("DarkOak")
+size = Vector3(0.235, 1.16, 0.245)
+
+[sub_resource type="BoxMesh" id="TableStretcher"]
+material = SubResource("Oak")
+size = Vector3(2.83, 0.12, 0.16)
+
+[sub_resource type="BoxMesh" id="TableSide"]
+material = SubResource("DarkOak")
+size = Vector3(0.13, 0.17, 1.47)
+
+[sub_resource type="BoxMesh" id="TableApron"]
+material = SubResource("DarkOak")
+size = Vector3(2.94, 0.17, 0.14)
+
+[sub_resource type="BoxMesh" id="MapBoard"]
+material = SubResource("Oak")
+size = Vector3(3.24, 0.12, 1.96)
+
+[sub_resource type="BoxMesh" id="MapInlay"]
+material = SubResource("Trim")
+size = Vector3(3.08, 0.036, 1.82)
+
+[sub_resource type="QuadMesh" id="MapCanvas"]
+material = SubResource("MapPaper")
+size = Vector2(2.89, 1.59)
+
+[sub_resource type="CylinderMesh" id="RedPin"]
+material = SubResource("PegRed")
+top_radius = 0.058
+bottom_radius = 0.053
+height = 0.048
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="GreenPin"]
+material = SubResource("PegGreen")
+top_radius = 0.058
+bottom_radius = 0.053
+height = 0.048
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="BrassPin"]
+material = SubResource("Gold")
+top_radius = 0.032
+bottom_radius = 0.026
+height = 0.045
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="RolledPaper"]
+material = SubResource("Paper")
+top_radius = 0.087
+bottom_radius = 0.087
+height = 0.58
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="PaperRibbon"]
+material = SubResource("PegRed")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.062
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Inkwell"]
+material = SubResource("NightStar")
+top_radius = 0.095
+bottom_radius = 0.13
+height = 0.141
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="InkwellCap"]
+material = SubResource("Brass")
+top_radius = 0.078
+bottom_radius = 0.099
+height = 0.039
+radial_segments = 12
+rings = 1
 
 [sub_resource type="BoxMesh" id="ShelfFoot"]
-material = SubResource("DarkWood")
-size = Vector3(4.55, 0.34, 1.27)
+material = SubResource("SmokedOak")
+size = Vector3(3.54, 0.21, 1.29)
+
+[sub_resource type="BoxMesh" id="ShelfCabinet"]
+material = SubResource("Oak")
+size = Vector3(3.38, 0.6, 1.2)
+
+[sub_resource type="BoxMesh" id="ShelfPanel"]
+material = SubResource("SmokedOak")
+size = Vector3(0.99, 0.41, 0.055)
+
+[sub_resource type="BoxMesh" id="ShelfInset"]
+material = SubResource("Trim")
+size = Vector3(0.89, 0.307, 0.06)
+
+[sub_resource type="CylinderMesh" id="DrawerKnob"]
+material = SubResource("Brass")
+top_radius = 0.065
+bottom_radius = 0.074
+height = 0.07
+radial_segments = 12
+rings = 1
 
 [sub_resource type="BoxMesh" id="ShelfTop"]
-material = ExtResource("6")
-size = Vector3(4.88, 0.14, 1.6)
+material = SubResource("Trim")
+size = Vector3(3.66, 0.16, 1.46)
 
 [sub_resource type="BoxMesh" id="ShelfFelt"]
-material = SubResource("WineFelt")
-size = Vector3(4.65, 0.055, 1.39)
+material = SubResource("RedFelt")
+size = Vector3(3.45, 0.036, 1.29)
+
+[sub_resource type="BoxMesh" id="ShelfBack"]
+material = SubResource("DarkOak")
+size = Vector3(3.6, 0.36, 0.1)
+
+[sub_resource type="BoxMesh" id="ShelfSide"]
+material = SubResource("Rail")
+size = Vector3(0.17, 0.37, 1.39)
+
+[sub_resource type="BoxMesh" id="ShelfPost"]
+material = SubResource("Oak")
+size = Vector3(0.15, 0.73, 0.15)
+
+[sub_resource type="BoxMesh" id="ShelfCap"]
+material = SubResource("Trim")
+size = Vector3(3.84, 0.13, 0.7)
+
+[sub_resource type="BoxMesh" id="ShelfCapFelt"]
+material = SubResource("RedFelt")
+size = Vector3(3.61, 0.037, 0.57)
+
+[sub_resource type="BoxMesh" id="ShelfCapLip"]
+material = SubResource("Oak")
+size = Vector3(3.69, 0.09, 0.063)
+
+[sub_resource type="BoxMesh" id="ShelfPeg"]
+material = SubResource("Oak")
+size = Vector3(0.11, 0.14, 0.12)
+
+[sub_resource type="BoxMesh" id="Book"]
+material = SubResource("GreenFelt")
+size = Vector3(0.41, 0.53, 0.126)
+
+[sub_resource type="BoxMesh" id="BookWine"]
+material = SubResource("RedFelt")
+size = Vector3(0.36, 0.42, 0.121)
+
+[sub_resource type="BoxMesh" id="BookGold"]
+material = SubResource("Trim")
+size = Vector3(0.33, 0.47, 0.108)
+
+[sub_resource type="BoxMesh" id="TablePlaque"]
+material = SubResource("Brass")
+size = Vector3(1.02, 0.17, 0.065)
+
+[sub_resource type="BoxShape3D" id="FloorBody"]
+size = Vector3(15.5, 0.41, 10.0)
+
+[sub_resource type="BoxShape3D" id="SideBody"]
+size = Vector3(0.33, 4.2, 10.35)
+
+[sub_resource type="BoxShape3D" id="RearBody"]
+size = Vector3(15.82, 4.2, 0.32)
+
+[sub_resource type="BoxShape3D" id="FrontBody"]
+size = Vector3(15.82, 4.2, 0.27)
+
+[sub_resource type="BoxShape3D" id="MapBody"]
+size = Vector3(3.2, 1.35, 1.85)
+
+[sub_resource type="BoxShape3D" id="CollectionBody"]
+size = Vector3(3.7, 1.05, 1.47)
+
+[sub_resource type="BoxShape3D" id="CollectionBack"]
+size = Vector3(3.75, 1.1, 0.5)
+
+[sub_resource type="BoxShape3D" id="ChestBody"]
+size = Vector3(1.25, 0.69, 0.85)
+
+[sub_resource type="CylinderShape3D" id="CatBody"]
+height = 1.87
+radius = 1.035
 
 [node name="Diorama" type="Node3D"]
-script = ExtResource("1")
+script = ExtResource("room")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment")
+environment = SubResource("Night")
 
-[node name="Camera" type="Camera3D" parent="."]
-position = Vector3(1.75, 7.6, -13.45)
+[node name="CameraRig" type="Camera3D" parent="."]
+script = ExtResource("camera")
 current = true
 projection = 1
-size = 10.25
+size = 11.8
+v_offset = 1.43
+camera_offset = Vector3(-0.61, 10.9, -17.7)
+camera_smooth_speed = 5.8
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-56, 155, 0)
-light_color = Color(0.69, 0.80, 1, 1)
-light_energy = 0.74
+rotation_degrees = Vector3(-53, 151, 0)
+light_color = Color(0.67, 0.79, 1, 1)
+light_energy = 0.64
 shadow_enabled = true
+shadow_opacity = 0.70
+directional_shadow_max_distance = 30.0
 
-[node name="WarmLight" type="OmniLight3D" parent="."]
-position = Vector3(1.6, 4.8, -3.2)
-light_color = Color(1, 0.74, 0.46, 1)
-light_energy = 2.4
-omni_range = 11.0
-omni_attenuation = 1.49
+[node name="WorkshopFill" type="OmniLight3D" parent="."]
+position = Vector3(0, 5.8, -3.1)
+light_color = Color(1, 0.84, 0.68, 1)
+light_energy = 2.8
+omni_range = 15.6
+omni_attenuation = 1.43
 
-[node name="Table" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.32, 0)
-mesh = SubResource("Base")
+[node name="CatLight" type="OmniLight3D" parent="."]
+position = Vector3(0.9, 2.8, 2.12)
+light_color = Color(1, 0.77, 0.56, 1)
+light_energy = 1.20
+omni_range = 6.2
+omni_attenuation = 1.6
 
-[node name="CutEdge" type="MeshInstance3D" parent="."]
-position = Vector3(0, -0.1, 0)
-mesh = SubResource("Edge")
+[node name="ShelfLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.93, 2.55, 1.12)
+light_color = Color(1, 0.79, 0.58, 1)
+light_energy = 1.38
+omni_range = 5.7
+omni_attenuation = 1.69
 
-[node name="Felt" type="MeshInstance3D" parent="."]
-mesh = SubResource("Cloth")
+[node name="WindowFill" type="OmniLight3D" parent="."]
+position = Vector3(0.0, 2.62, 4.62)
+light_color = Color(0.51, 0.67, 1, 1)
+light_energy = 1.25
+omni_range = 6.3
+omni_attenuation = 1.7
 
-[node name="Stitches" type="MultiMeshInstance3D" parent="."]
+[node name="Raccoon" parent="." instance=ExtResource("raccoon")]
+projectile_scene = null
+is_active_player = true
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.06, -2.5)
+
+[node name="Stations" type="Node3D" parent="."]
+
+[node name="Map" type="Marker3D" parent="Stations"]
+position = Vector3(4.65, 0, 0.35)
+
+[node name="Cat" type="Marker3D" parent="Stations"]
+position = Vector3(0, 0, 1.9)
+
+[node name="Collection" type="Marker3D" parent="Stations"]
+position = Vector3(-4.75, 0, 0.55)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="Support" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.205, 0.06)
+shape = SubResource("FloorBody")
+
+[node name="WoodenBase" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.37, 0.07)
+mesh = SubResource("Foundation")
+
+[node name="Bevel" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.249, 0.07)
+mesh = SubResource("FoundationTrim")
+
+[node name="Subfloor" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.115, 0.06)
+mesh = SubResource("Subfloor")
+
+[node name="Board1" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, -4.47)
+mesh = SubResource("Board1")
+
+[node name="Board2" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, -3.645)
+mesh = SubResource("Board3")
+
+[node name="Board3" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, -2.82)
+mesh = SubResource("Board2")
+
+[node name="Board4" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, -1.995)
+mesh = SubResource("Board4")
+
+[node name="Board5" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, -1.17)
+mesh = SubResource("Board2")
+
+[node name="Board6" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, -0.345)
+mesh = SubResource("Board3")
+
+[node name="Board7" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, 0.48)
+mesh = SubResource("Board1")
+
+[node name="Board8" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, 1.305)
+mesh = SubResource("Board4")
+
+[node name="Board9" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, 2.13)
+mesh = SubResource("Board3")
+
+[node name="Board10" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, 2.955)
+mesh = SubResource("Board2")
+
+[node name="Board11" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, 3.78)
+mesh = SubResource("Board4")
+
+[node name="Board12" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.075, 4.605)
+mesh = SubResource("Board1")
+
+[node name="Rug" type="Node3D" parent="."]
+
+[node name="Binding" type="MeshInstance3D" parent="Rug"]
+position = Vector3(0, 0.006, -1.19)
+mesh = SubResource("RugBase")
+
+[node name="Teal" type="MeshInstance3D" parent="Rug"]
+position = Vector3(0, 0.016, -1.19)
+mesh = SubResource("Rug")
+
+[node name="Center" type="MeshInstance3D" parent="Rug"]
+position = Vector3(0, 0.023, -1.19)
+mesh = SubResource("RugField")
+
+[node name="Stitches" type="MultiMeshInstance3D" parent="Rug"]
 cast_shadow = 0
 
-[node name="CatStand" type="MeshInstance3D" parent="."]
-position = Vector3(2.07, 0.185, -0.35)
-mesh = SubResource("CatStand")
+[node name="StationPads" type="Node3D" parent="."]
 
-[node name="CatRug" type="MeshInstance3D" parent="."]
-position = Vector3(2.07, 0.38, -0.35)
-mesh = SubResource("CatRug")
+[node name="Map" type="MeshInstance3D" parent="StationPads"]
+position = Vector3(4.65, 0.012, 0.35)
+mesh = SubResource("StationPad")
 
-[node name="Cat" parent="." instance=ExtResource("2")]
-position = Vector3(2.07, 0.42, -0.35)
-scale = Vector3(1.32, 1.32, 1.32)
+[node name="Cat" type="MeshInstance3D" parent="StationPads"]
+position = Vector3(0, 0.012, 1.9)
+mesh = SubResource("StationPad")
 
-[node name="ShelfFoot" type="MeshInstance3D" parent="."]
-position = Vector3(-1.82, 0.2, 0.15)
+[node name="Collection" type="MeshInstance3D" parent="StationPads"]
+position = Vector3(-4.75, 0.012, 0.55)
+mesh = SubResource("StationPad")
+
+[node name="MapInlay" type="MeshInstance3D" parent="StationPads"]
+position = Vector3(4.65, 0.028, 0.35)
+mesh = SubResource("StationInlay")
+
+[node name="CatInlay" type="MeshInstance3D" parent="StationPads"]
+position = Vector3(0, 0.028, 1.9)
+mesh = SubResource("StationInlay")
+
+[node name="CollectionInlay" type="MeshInstance3D" parent="StationPads"]
+position = Vector3(-4.75, 0.028, 0.55)
+mesh = SubResource("StationInlay")
+
+[node name="CutawayWalls" type="StaticBody3D" parent="."]
+
+[node name="West" type="CollisionShape3D" parent="CutawayWalls"]
+position = Vector3(-7.62, 1.98, 0.03)
+shape = SubResource("SideBody")
+
+[node name="WestRail" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-7.62, 0.134, 0.061)
+mesh = SubResource("SideRail")
+
+[node name="WestCap" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-7.62, 0.347, 0.062)
+mesh = SubResource("SideCap")
+
+[node name="WestReturn" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-7.62, 0.932, 3.93)
+mesh = SubResource("HighWoodSide")
+
+[node name="WestPost" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-7.62, 0.64, 2.7)
+mesh = SubResource("Pillar")
+
+[node name="East" type="CollisionShape3D" parent="CutawayWalls"]
+position = Vector3(7.62, 1.98, 0.03)
+shape = SubResource("SideBody")
+
+[node name="EastRail" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(7.62, 0.134, 0.061)
+mesh = SubResource("SideRail")
+
+[node name="EastCap" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(7.62, 0.347, 0.062)
+mesh = SubResource("SideCap")
+
+[node name="EastReturn" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(7.62, 0.932, 3.93)
+mesh = SubResource("HighWoodSide")
+
+[node name="EastPost" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(7.62, 0.64, 2.7)
+mesh = SubResource("Pillar")
+
+[node name="RearBounds" type="CollisionShape3D" parent="CutawayWalls"]
+position = Vector3(0, 1.98, 4.9)
+shape = SubResource("RearBody")
+
+[node name="FrontBounds" type="CollisionShape3D" parent="CutawayWalls"]
+position = Vector3(0, 1.98, -4.95)
+shape = SubResource("FrontBody")
+
+[node name="FrontRim" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(0, 0.013, -4.97)
+mesh = SubResource("FrontRail")
+
+[node name="FrontTrim" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(0, 0.121, -4.97)
+mesh = SubResource("FrontCap")
+
+[node name="RearWall" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(0, 1.37, 4.9)
+mesh = SubResource("RearPanel")
+
+[node name="Skirting" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(0, 0.19, 4.75)
+mesh = SubResource("RearBase")
+
+[node name="BackRim" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(0, 2.8, 4.89)
+mesh = SubResource("RearTop")
+
+[node name="WallBoard1" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-7.16, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard2" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-6.06, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard3" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-4.96, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard4" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-3.86, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard5" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-2.76, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard6" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-1.66, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard7" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-0.56, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard8" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(0.54, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard9" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(1.64, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard10" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(2.74, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard11" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(3.84, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard12" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(4.94, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard13" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(6.04, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="WallBoard14" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(7.14, 0.61, 4.75)
+mesh = SubResource("Wainscot")
+
+[node name="Dado" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(0, 1.15, 4.75)
+mesh = SubResource("WainscotTrim")
+
+[node name="Post1" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-7.61, 1.42, 4.74)
+mesh = SubResource("CrossBeam")
+
+[node name="Post2" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-5.96, 1.42, 4.74)
+mesh = SubResource("CrossBeam")
+
+[node name="Post3" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(-2.36, 1.42, 4.74)
+mesh = SubResource("CrossBeam")
+
+[node name="Post4" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(2.36, 1.42, 4.74)
+mesh = SubResource("CrossBeam")
+
+[node name="Post5" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(5.96, 1.42, 4.74)
+mesh = SubResource("CrossBeam")
+
+[node name="Post6" type="MeshInstance3D" parent="CutawayWalls"]
+position = Vector3(7.61, 1.42, 4.74)
+mesh = SubResource("CrossBeam")
+
+[node name="Window" type="Node3D" parent="."]
+position = Vector3(0, 1.81, 4.69)
+
+[node name="Frame" type="MeshInstance3D" parent="Window"]
+mesh = SubResource("WindowFrame")
+
+[node name="Night" type="MeshInstance3D" parent="Window"]
+position = Vector3(0, 0, -0.074)
+mesh = SubResource("WindowGlass")
+
+[node name="WaxingMoon" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.77, 0.29, -0.102)
+rotation_degrees = Vector3(90, 0, 0)
+cast_shadow = 0
+mesh = SubResource("MoonDisc")
+
+[node name="Star1" type="MeshInstance3D" parent="Window"]
+position = Vector3(-1.23, 0.62, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.7, 1, 0.7)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star2" type="MeshInstance3D" parent="Window"]
+position = Vector3(-1.03, 0.32, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(1, 1, 1)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star3" type="MeshInstance3D" parent="Window"]
+position = Vector3(-0.68, 0.52, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.85, 1, 0.85)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star4" type="MeshInstance3D" parent="Window"]
+position = Vector3(-0.38, 0.3, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.67, 1, 0.67)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star5" type="MeshInstance3D" parent="Window"]
+position = Vector3(-0.31, 0.64, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.82, 1, 0.82)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.23, 0.48, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.9, 1, 0.9)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.43, 0.15, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.67, 1, 0.67)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star8" type="MeshInstance3D" parent="Window"]
+position = Vector3(1.18, 0.22, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.88, 1, 0.88)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Star9" type="MeshInstance3D" parent="Window"]
+position = Vector3(1.32, 0.59, -0.105)
+rotation_degrees = Vector3(90, 0, 0)
+scale = Vector3(0.77, 1, 0.77)
+cast_shadow = 0
+mesh = SubResource("StarDisc")
+
+[node name="Pine1" type="MeshInstance3D" parent="Window"]
+position = Vector3(-1.21, -0.49, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.65, 0.86, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine2" type="MeshInstance3D" parent="Window"]
+position = Vector3(-0.99, -0.47, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.75, 1.1, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine3" type="MeshInstance3D" parent="Window"]
+position = Vector3(-0.71, -0.5, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.9, 1.05, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine4" type="MeshInstance3D" parent="Window"]
+position = Vector3(-0.38, -0.55, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.67, 0.72, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine5" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.02, -0.56, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.72, 0.8, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine6" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.27, -0.5, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.74, 0.94, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine7" type="MeshInstance3D" parent="Window"]
+position = Vector3(0.61, -0.55, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.58, 0.78, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine8" type="MeshInstance3D" parent="Window"]
+position = Vector3(1.01, -0.5, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.72, 1.12, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Pine9" type="MeshInstance3D" parent="Window"]
+position = Vector3(1.28, -0.47, -0.112)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(0.58, 1.17, 0.055)
+cast_shadow = 0
+mesh = SubResource("NightFir")
+
+[node name="Jamb1" type="MeshInstance3D" parent="Window"]
+position = Vector3(-1.48, 0, -0.16)
+mesh = SubResource("WindowJamb")
+
+[node name="Jamb2" type="MeshInstance3D" parent="Window"]
+position = Vector3(1.48, 0, -0.16)
+mesh = SubResource("WindowJamb")
+
+[node name="Beam1" type="MeshInstance3D" parent="Window"]
+position = Vector3(0, -0.8, -0.164)
+mesh = SubResource("WindowBeam")
+
+[node name="Beam2" type="MeshInstance3D" parent="Window"]
+position = Vector3(0, 0.8, -0.164)
+mesh = SubResource("WindowBeam")
+
+[node name="Mullion" type="MeshInstance3D" parent="Window"]
+position = Vector3(0, 0, -0.181)
+mesh = SubResource("WindowMuntin")
+
+[node name="Transom" type="MeshInstance3D" parent="Window"]
+position = Vector3(0, 0.03, -0.174)
+mesh = SubResource("WindowTransom")
+
+[node name="Ledge" type="MeshInstance3D" parent="Window"]
+position = Vector3(0, -0.869, -0.183)
+mesh = SubResource("WindowSill")
+
+[node name="MapTable" type="StaticBody3D" parent="."]
+position = Vector3(4.65, 0, 2.57)
+
+[node name="Collision" type="CollisionShape3D" parent="MapTable"]
+position = Vector3(0, 0.675, 0.018)
+shape = SubResource("MapBody")
+
+[node name="Leg1" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(-1.35, 0.56, -0.64)
+mesh = SubResource("TableLeg")
+
+[node name="Leg2" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(1.35, 0.56, -0.64)
+mesh = SubResource("TableLeg")
+
+[node name="Leg3" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(-1.35, 0.56, 0.64)
+mesh = SubResource("TableLeg")
+
+[node name="Leg4" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(1.35, 0.56, 0.64)
+mesh = SubResource("TableLeg")
+
+[node name="Apron1" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(0, 1.04, -0.69)
+mesh = SubResource("TableApron")
+
+[node name="Stretcher1" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(0, 0.38, -0.69)
+mesh = SubResource("TableStretcher")
+
+[node name="Apron2" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(0, 1.04, 0.69)
+mesh = SubResource("TableApron")
+
+[node name="Stretcher2" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(0, 0.38, 0.69)
+mesh = SubResource("TableStretcher")
+
+[node name="ApronReturn1" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(-1.42, 1.04, 0)
+mesh = SubResource("TableSide")
+
+[node name="ApronReturn2" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(1.42, 1.04, 0)
+mesh = SubResource("TableSide")
+
+[node name="DrawingBoard" type="Node3D" parent="MapTable"]
+position = Vector3(0, 1.34, 0)
+rotation_degrees = Vector3(-14, 0, 0)
+
+[node name="Board" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+mesh = SubResource("MapBoard")
+
+[node name="Inlay" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(0, 0.066, 0)
+mesh = SubResource("MapInlay")
+
+[node name="Map" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(0, 0.087, 0)
+rotation_degrees = Vector3(-90, 180, 0)
+cast_shadow = 0
+mesh = SubResource("MapCanvas")
+
+[node name="Pin1" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(-1.22, 0.11, -0.63)
+mesh = SubResource("BrassPin")
+
+[node name="Pin2" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(1.24, 0.11, -0.63)
+mesh = SubResource("BrassPin")
+
+[node name="Pin3" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(-1.22, 0.11, 0.64)
+mesh = SubResource("BrassPin")
+
+[node name="Pin4" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(1.24, 0.11, 0.64)
+mesh = SubResource("BrassPin")
+
+[node name="Pin5" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(-0.89, 0.11, -0.071)
+mesh = SubResource("RedPin")
+
+[node name="Pin6" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(0.77, 0.11, 0.197)
+mesh = SubResource("GreenPin")
+
+[node name="Pin7" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(0.42, 0.11, -0.045)
+mesh = SubResource("RedPin")
+
+[node name="PastedTag" type="MeshInstance3D" parent="MapTable"]
+position = Vector3(0, 1.036, -0.775)
+mesh = SubResource("TablePlaque")
+
+[node name="Ink" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(-1.38, 0.144, 0.53)
+mesh = SubResource("Inkwell")
+
+[node name="InkCap" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(-1.38, 0.225, 0.53)
+mesh = SubResource("InkwellCap")
+
+[node name="Scroll" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(1.03, 0.147, -0.6)
+rotation_degrees = Vector3(0, -14, 90)
+mesh = SubResource("RolledPaper")
+
+[node name="Ribbon" type="MeshInstance3D" parent="MapTable/DrawingBoard"]
+position = Vector3(1.03, 0.147, -0.6)
+rotation_degrees = Vector3(0, -14, 90)
+mesh = SubResource("PaperRibbon")
+
+[node name="CatPedestal" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 3.48)
+
+[node name="Collision" type="CollisionShape3D" parent="CatPedestal"]
+position = Vector3(0, 0.935, 0)
+shape = SubResource("CatBody")
+
+[node name="Base" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(0, 0.11, 0)
+mesh = SubResource("CatBase")
+
+[node name="Bevel" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(0, 0.218, 0)
+mesh = SubResource("CatBevel")
+
+[node name="Velvet" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(0, 0.281, 0)
+mesh = SubResource("CatFelt")
+
+[node name="Tack1" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(-0.52, 0.272, -0.901)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CatBolt")
+
+[node name="Tack2" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(-0.26, 0.272, -1.007)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CatBolt")
+
+[node name="Tack3" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(0, 0.272, -1.04)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CatBolt")
+
+[node name="Tack4" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(0.26, 0.272, -1.007)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CatBolt")
+
+[node name="Tack5" type="MeshInstance3D" parent="CatPedestal"]
+position = Vector3(0.52, 0.272, -0.901)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("CatBolt")
+
+[node name="Cat" parent="." instance=ExtResource("cat")]
+position = Vector3(0, 0.303, 3.48)
+scale = Vector3(1.18, 1.18, 1.18)
+rotation_degrees = Vector3(0, 9, 0)
+
+[node name="CollectionCabinet" type="StaticBody3D" parent="."]
+position = Vector3(-4.75, 0, 2.73)
+
+[node name="CabinetCollision" type="CollisionShape3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.525, 0)
+shape = SubResource("CollectionBody")
+
+[node name="HutchCollision" type="CollisionShape3D" parent="CollectionCabinet"]
+position = Vector3(0, 1.48, 0.49)
+shape = SubResource("CollectionBack")
+
+[node name="Plinth" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.105, 0)
 mesh = SubResource("ShelfFoot")
 
-[node name="ShelfTop" type="MeshInstance3D" parent="."]
-position = Vector3(-1.82, 0.42, 0.15)
+[node name="Carcass" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.505, 0)
+mesh = SubResource("ShelfCabinet")
+
+[node name="Drawer1" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.11, 0.515, -0.618)
+mesh = SubResource("ShelfPanel")
+
+[node name="Inset1" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.11, 0.515, -0.635)
+mesh = SubResource("ShelfInset")
+
+[node name="Knob1" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.11, 0.515, -0.685)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("DrawerKnob")
+
+[node name="Drawer2" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.515, -0.618)
+mesh = SubResource("ShelfPanel")
+
+[node name="Inset2" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.515, -0.635)
+mesh = SubResource("ShelfInset")
+
+[node name="Knob2" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.515, -0.685)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("DrawerKnob")
+
+[node name="Drawer3" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(1.11, 0.515, -0.618)
+mesh = SubResource("ShelfPanel")
+
+[node name="Inset3" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(1.11, 0.515, -0.635)
+mesh = SubResource("ShelfInset")
+
+[node name="Knob3" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(1.11, 0.515, -0.685)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("DrawerKnob")
+
+[node name="Countertop" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.872, 0)
 mesh = SubResource("ShelfTop")
 
-[node name="ShelfFelt" type="MeshInstance3D" parent="."]
-position = Vector3(-1.82, 0.515, 0.15)
+[node name="CounterFelt" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 0.967, 0)
 mesh = SubResource("ShelfFelt")
 
+[node name="Backboard" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 1.06, 0.66)
+mesh = SubResource("ShelfBack")
+
+[node name="Corner1" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.7, 1.22, 0.56)
+mesh = SubResource("ShelfPost")
+
+[node name="Return1" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.7, 1.01, 0.028)
+mesh = SubResource("ShelfSide")
+
+[node name="Corner2" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(1.7, 1.22, 0.56)
+mesh = SubResource("ShelfPost")
+
+[node name="Return2" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(1.7, 1.01, 0.028)
+mesh = SubResource("ShelfSide")
+
+[node name="Hutch" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 1.62, 0.46)
+mesh = SubResource("ShelfCap")
+
+[node name="HutchFelt" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 1.702, 0.45)
+mesh = SubResource("ShelfCapFelt")
+
+[node name="HutchLip" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0, 1.686, 0.125)
+mesh = SubResource("ShelfCapLip")
+
+[node name="Book1" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.38, 1.985, 0.52)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Book")
+
+[node name="Book2" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.2, 1.93, 0.52)
+rotation_degrees = Vector3(0, 90, -7)
+mesh = SubResource("BookWine")
+
+[node name="Book3" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(-1.02, 1.955, 0.52)
+rotation_degrees = Vector3(0, 90, 6)
+mesh = SubResource("BookGold")
+
+[node name="Book4" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(0.98, 1.985, 0.52)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Book")
+
+[node name="Book5" type="MeshInstance3D" parent="CollectionCabinet"]
+position = Vector3(1.16, 1.93, 0.52)
+rotation_degrees = Vector3(0, 90, -12)
+mesh = SubResource("BookWine")
+
 [node name="Exhibits" type="Node3D" parent="."]
-position = Vector3(-1.82, 0.546, 0.15)
+position = Vector3(-4.75, 0.984, 2.63)
 
-[node name="LanternLeft" parent="." instance=ExtResource("3")]
-position = Vector3(3.72, 0.03, 0.95)
-scale = Vector3(1.15, 1.15, 1.15)
+[node name="StorageChest" type="StaticBody3D" parent="."]
+position = Vector3(-6.54, 0, -2.91)
+rotation_degrees = Vector3(0, -16, 0)
 
-[node name="LanternRight" parent="." instance=ExtResource("3")]
-position = Vector3(-3.45, 0.03, 1.92)
+[node name="Collision" type="CollisionShape3D" parent="StorageChest"]
+position = Vector3(0, 0.345, 0)
+shape = SubResource("ChestBody")
 
-[node name="LeftFoliage" parent="." instance=ExtResource("7")]
-position = Vector3(3.75, 0.03, 2.38)
-scale = Vector3(0.68, 0.68, 0.68)
+[node name="Chest" parent="StorageChest" instance=ExtResource("chest")]
+scale = Vector3(0.85, 0.85, 0.85)
+rotation_degrees = Vector3(0, 180, 0)
 
-[node name="RightFoliage" parent="." instance=ExtResource("7")]
-position = Vector3(-3.15, 0.03, 2.78)
-rotation_degrees = Vector3(0, -24, 0)
-scale = Vector3(0.79, 0.79, 0.79)
+[node name="MapLantern" parent="." instance=ExtResource("torch")]
+position = Vector3(6.86, 0, 3.29)
+rotation_degrees = Vector3(0, 13, 0)
 
-[node name="Crate" parent="." instance=ExtResource("8")]
-position = Vector3(-0.35, 0.032, 2.05)
-rotation_degrees = Vector3(0, 155, 0)
-scale = Vector3(0.76, 0.76, 0.76)
+[node name="FlameLight" parent="MapLantern" index="2"]
+light_color = Color(1, 0.69, 0.38, 1)
+light_energy = 1.22
+omni_range = 5.6
+shadow_enabled = false
+
+[node name="ShelfLantern" parent="." instance=ExtResource("torch")]
+position = Vector3(-6.9, 0, 3.78)
+rotation_degrees = Vector3(0, -13, 0)
+
+[node name="FlameLight" parent="ShelfLantern" index="2"]
+light_color = Color(1, 0.69, 0.38, 1)
+light_energy = 1.37
+omni_range = 5.6
+shadow_enabled = false
+
+[node name="DoorLantern" parent="." instance=ExtResource("torch")]
+position = Vector3(6.74, 0, -3.43)
+rotation_degrees = Vector3(0, -20, 0)
+
+[node name="FlameLight" parent="DoorLantern" index="2"]
+light_color = Color(1, 0.69, 0.38, 1)
+light_energy = 1.36
+omni_range = 5.8
+shadow_enabled = false
+
+[editable path="MapLantern"]
+[editable path="ShelfLantern"]
+[editable path="DoorLantern"]

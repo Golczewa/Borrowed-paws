@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="560" viewBox="0 0 1024 560">
+  <defs>
+    <linearGradient id="paper" x2=".85" y2="1">
+      <stop stop-color="#f3d79d"/>
+      <stop offset="1" stop-color="#c99d63"/>
+    </linearGradient>
+    <pattern id="grain" width="17" height="23" patternUnits="userSpaceOnUse">
+      <path d="m1 8 4 1m7 11 3-1M9 4h2" fill="none" stroke="#784b36" stroke-opacity=".22" stroke-width="1"/>
+    </pattern>
+    <g id="fir">
+      <path d="m0-21-10 13h5l-9 11h10v7h8V3h10L5-8h5z" fill="#5d7461" stroke="#53634e" stroke-width="1.7" stroke-linejoin="round"/>
+    </g>
+    <g id="row">
+      <path d="m0 0 20-14 19 15m-27-5 8-10 7 7m4 0 12-13L60-1" fill="none" stroke="#89694f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="house">
+      <path d="m-19 1 18-17 17 15m-29-3v18h27V-4M-3 14V6h7v8m13-29v9" fill="#d6ab71" stroke="#71554c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <rect width="1024" height="560" fill="url(#paper)"/>
+  <rect width="1024" height="560" fill="url(#grain)"/>
+  <g fill="none" stroke="#866044" stroke-width="2.5" opacity=".78">
+    <rect x="20" y="19" width="984" height="521" rx="14"/>
+    <rect x="32" y="31" width="960" height="497" rx="8"/>
+    <path d="m44 58 34-14-14 34m895-34 20 14-12 20M45 489l18 27 13-18m876 2 15 14 14-26"/>
+  </g>
+  <path d="M500 31c-37 51-92 62-88 110 5 48 120 54 128 107 12 55-104 75-90 129 9 42 97 68 108 150" fill="none" stroke="#678c88" stroke-opacity=".59" stroke-width="25"/>
+  <path d="M500 31c-37 51-92 62-88 110 5 48 120 54 128 107 12 55-104 75-90 129 9 42 97 68 108 150" fill="none" stroke="#acb09a" stroke-opacity=".88" stroke-width="5"/>
+  <g opacity=".9">
+    <use href="#row" x="625" y="113"/><use href="#row" x="672" y="92"/><use href="#row" x="721" y="115"/>
+    <use href="#row" x="667" y="146"/><use href="#row" x="747" y="156"/><use href="#row" x="796" y="112"/>
+    <use href="#row" x="655" y="391"/><use href="#row" x="724" y="397"/><use href="#row" x="707" y="441"/>
+    <use href="#row" x="762" y="365"/><use href="#row" x="798" y="436"/>
+    <use href="#fir" x="158" y="143"/><use href="#fir" x="184" y="163"/><use href="#fir" x="212" y="138"/>
+    <use href="#fir" x="271" y="159"/><use href="#fir" x="299" y="140"/><use href="#fir" x="329" y="167"/>
+    <use href="#fir" x="125" y="286"/><use href="#fir" x="153" y="262"/><use href="#fir" x="177" y="293"/>
+    <use href="#fir" x="318" y="407"/><use href="#fir" x="349" y="427"/><use href="#fir" x="373" y="396"/>
+    <use href="#fir" x="879" y="250"/><use href="#fir" x="902" y="271"/><use href="#fir" x="930" y="231"/>
+    <use href="#fir" x="885" y="348"/><use href="#fir" x="915" y="371"/>
+  </g>
+  <path d="M233 349c35-69 52-114 108-119s62 72 123 65c77-9 74-81 135-68s95 96 161 80c45-11 50-32 70-51" fill="none" stroke="#89434a" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 17"/>
+  <path d="M575 225c20-36 37-56 64-75M451 298c23 18 50 42 74 55" fill="none" stroke="#89434a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 13"/>
+  <g fill="#b26b66" stroke="#773f46" stroke-width="4">
+    <circle cx="233" cy="349" r="13"/><circle cx="344" cy="230" r="11"/><circle cx="595" cy="226" r="11"/><circle cx="760" cy="307" r="11"/><circle cx="830" cy="256" r="13"/>
+  </g>
+  <g opacity=".92">
+    <use href="#house" x="205" y="383"/><use href="#house" x="252" y="385"/><use href="#house" x="226" y="417"/>
+    <use href="#house" x="808" y="226"/><use href="#house" x="851" y="221"/>
+  </g>
+  <g transform="translate(892 448)" stroke="#85613f" stroke-width="3" stroke-linejoin="round">
+    <circle r="41" fill="none"/>
+    <path d="M0-59 9-13 45 0 9 13 0 58-9 13-45 0-9-13Z" fill="#d9b277"/>
+    <path d="M0-59v59l9-13ZM0 58V0l-9 13ZM-45 0H0l-9-13ZM45 0H0l9 13Z" fill="#85613f"/>
+  </g>
+  <g fill="#886446" opacity=".87">
+    <path d="M91 79h159v4H91zm0 12h112v3H91zm0 10h72v3H91z"/>
+    <path d="M92 454h116v4H92zm0 13h86v3H92zm0 10h97v3H92z"/>
+  </g>
+</svg>

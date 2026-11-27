@@ -1,6 +1,8 @@
 # Borrowed Paws w Godot 4.7 Compatibility
 
-F5 otwiera kryjówkę kota. Wybierz napad, jedną pomoc i „Ruszaj na napad”. Na początek dostępne są Nocna wystawa i Skład nad potokiem. Dzwon lub trop z księgi spedycji odkrywa Sortownię. Tamtejsza pieczęć odsłania historię zwróconych listów w kryjówce. Gra zapisuje kampanię przy rozliczeniu próby. Wznawiasz ją w bazie.
+F5 rozpoczyna grę w kryjówce kota. Prowadź szopa klawiszami WASD lub strzałkami, a spacją skacz. Podejdź do mapy i naciśnij X, aby wybrać napad, jedną pomoc oraz „Ruszaj na napad”. Przy kocie X rozpoczyna rozmowę, a przy półce pozwala obejrzeć kolekcję. Esc zamyka interakcję.
+
+Na początek dostępne są Nocna wystawa i Skład nad potokiem. Dzwon lub trop z księgi spedycji odkrywa Sortownię. Tamtejsza pieczęć odsłania historię zwróconych listów. Gra zapisuje kampanię przy rozliczeniu próby. Po powrocie do bazy podejdź do kota, żeby usłyszeć jego komentarz.
 
 | Sterowanie | Działanie |
 | --- | --- |
