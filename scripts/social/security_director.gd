@@ -2,6 +2,7 @@ class_name PawSecurityDirector
 extends RefCounted
 
 signal confiscate(body: AnimalCharacter)
+signal station_signaled(witness: AnimalCharacter)
 
 const CHECK_DISTANCE := 1.5
 const ESCAPE_DISTANCE := 2.05
@@ -102,7 +103,7 @@ func observe_swap(previous: AnimalCharacter, current: AnimalCharacter, old_point
 		_remember(witness, observation)
 
 
-func observe_item(kind: StringName, body: AnimalCharacter, position: Vector3) -> void:
+func observe_item(kind: StringName, body: AnimalCharacter, position: Vector3, body_position: Vector3) -> void:
 	var event: Observation
 	if kind == &"carry":
 		if body.role_id in settings.authorized_carrier_roles:
@@ -121,8 +122,8 @@ func observe_item(kind: StringName, body: AnimalCharacter, position: Vector3) ->
 	for witness in memories:
 		if witness == body or not _on_duty(witness) or memories[witness].seen.has(event.id):
 			continue
-		if perception.sees(witness, body.global_position) and perception.sees(witness, position):
-			var observation := _observation(event.id, kind, body, body.global_position)
+		if perception.sees(witness, body_position) and perception.sees(witness, position):
+			var observation := _observation(event.id, kind, body, body_position)
 			observation.reporting = true
 			_remember(witness, observation)
 
@@ -141,7 +142,7 @@ func update(delta: float) -> void:
 		if not _this_tick.has(body):
 			_go_off_duty(body)
 	_clearance_left = maxf(0.0, _clearance_left - delta)
-	if target == null:
+	if target == null or (settings.independent_alarm_station and not _on_duty(guard)):
 		alarm_left = maxf(0.0, alarm_left - delta)
 
 
@@ -150,7 +151,11 @@ func is_alarm_active() -> bool:
 
 
 func can_deliver_at_main(position: Vector3) -> bool:
-	if not is_alarm_active() or _clearance_left > 0.0:
+	if not is_alarm_active():
+		return true
+	if settings.independent_alarm_station and not _on_duty(guard):
+		return false
+	if _clearance_left > 0.0:
 		return true
 	return guard != null and (target != null or not _on_duty(guard)) \
 		and guard.global_position.distance_to(position) > settings.exit_clearance_distance
@@ -183,6 +188,12 @@ func request_check(body: AnimalCharacter) -> void:
 	_activate_alarm(observation, "rozmowa")
 
 
+func raise_physical_alarm() -> void:
+	alarm_left = maxf(alarm_left, settings.alarm_time)
+	_inspection_point = null
+	_session.record_fact(&"alarm")
+
+
 func _observation(id: int, kind: StringName, body: AnimalCharacter, position: Vector3) -> Observation:
 	var observation := Observation.new()
 	observation.id = id
@@ -210,7 +221,7 @@ func _remember(witness: AnimalCharacter, observation: Observation) -> void:
 
 
 func _update_reports(delta: float) -> void:
-	if guard == null or _report_point == null:
+	if _report_point == null or (guard == null and not settings.independent_alarm_station):
 		return
 	for witness in memories:
 		var pending := memories[witness].pending
@@ -219,14 +230,18 @@ func _update_reports(delta: float) -> void:
 		if witness.global_position.distance_to(_report_point.global_position) > 0.62:
 			_drive(witness, _report_point.global_position, delta, "Świadek zgłasza incydent.")
 			continue
-		if not _on_duty(guard):
+		if not settings.independent_alarm_station and not _on_duty(guard):
 			_hold(witness)
 			continue
+		var delivered := false
 		for observation in pending:
 			if _delivered_reports.has(observation.id):
 				continue
 			_delivered_reports[observation.id] = true
+			delivered = true
 			last_report = "#%d · %s → %s" % [observation.id, witness.body_id, observation.body.body_id]
+			if guard == null:
+				continue
 			var direct := memories[guard].seen.get(observation.id) as Observation
 			if direct == null or not direct.reporting:
 				var received := _observation(observation.id, observation.kind, observation.body, observation.position)
@@ -237,6 +252,10 @@ func _update_reports(delta: float) -> void:
 				received.reporter = witness.body_id
 				_remember(guard, received)
 		pending.clear()
+		if delivered and settings.independent_alarm_station:
+			_hold(witness)
+			raise_physical_alarm()
+			station_signaled.emit(witness)
 
 
 func _update_trespass(body: AnimalCharacter) -> void:
@@ -271,10 +290,8 @@ func _activate_alarm(observation: Observation, source: String) -> void:
 	_target_event = observation.id
 	_target_seen = observation.at
 	_search_left = _search_budget()
-	alarm_left = settings.alarm_time
-	_inspection_point = null
+	raise_physical_alarm()
 	last_guard_source = "#%d · %s" % [observation.id, source]
-	_session.record_fact(&"alarm")
 
 
 func _update_guard(delta: float) -> void:
@@ -418,4 +435,4 @@ func _stop_course(body: AnimalCharacter) -> void:
 
 
 func _on_duty(body: AnimalCharacter) -> bool:
-	return not body.is_active_player and not body.detained
+	return body != null and not body.is_active_player and not body.detained

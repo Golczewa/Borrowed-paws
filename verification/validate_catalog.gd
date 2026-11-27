@@ -95,13 +95,23 @@ func check_board(heist: PawHeist) -> void:
 	if not hero.is_empty() and markers.has(hero[0].spawn_id):
 		var start: Vector3 = markers[hero[0].spawn_id].global_position
 		NavigationServer3D.map_force_update(map)
-		for key in [&"pedestal", &"cat_main", &"cat_side"]:
-			if not markers.has(key):
-				continue
-			var point: Vector3 = markers[key].global_position
+		var destinations: Array[Node3D] = []
+		for id in [&"pedestal", &"cat_main", &"cat_side"]:
+			if markers.has(id):
+				destinations.append(markers[id])
+		for fixture in board.find_children("*", "StaticBody3D", true, false):
+			if fixture is PawDisplayCase:
+				destinations.erase(markers.get(&"pedestal"))
+				if fixture.pedal == null or fixture.return_gate == null or fixture.pickup_approach == null:
+					problems.append("%s: gablota wymaga pedału i kraty" % heist.id)
+					continue
+				destinations.append(fixture.pedal)
+				destinations.append(fixture.pickup_approach)
+		for destination in destinations:
+			var point := destination.global_position
 			var path := NavigationServer3D.map_get_path(map, start, point, true, 0xFFFFFFFF)
 			if path.is_empty() or path[-1].distance_to(point) > 0.95:
-				problems.append("%s.%s: brak przejścia z punktu startu" % [heist.board.resource_path, key])
+				problems.append("%s.%s: brak przejścia z punktu startu" % [heist.board.resource_path, destination.name])
 	board.free()
 
 func claim_reachable() -> void:

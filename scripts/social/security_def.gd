@@ -4,6 +4,9 @@ extends Resource
 @export var report_marker_id: StringName = &"report"
 @export var alarm_marker_id: StringName = &"alarm_post"
 @export var release_marker_id: StringName = &"release"
+@export var independent_alarm_station: bool = false
+@export var alarm_sound: AudioStream
+@export var allow_debug_controls: bool = true
 @export var witness_role_ids: Array[StringName]
 @export var authorized_carrier_roles: Array[StringName]
 @export var relationships: Array[PawRelationship]

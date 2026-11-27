@@ -37,7 +37,8 @@ body_id = &"porter"
 species = ExtResource("boar")
 role = SubResource("role_porter")
 spawn_id = &"porter"
-routine_stops = Array[StringName]([&"delivery", &"foyer"])
+routine_stops = Array[StringName]([&"porter_wait", &"foyer"])
+initial_routine_pause = 2.65
 
 [sub_resource type="Resource" id="role_employee"]
 script = ExtResource("role")
@@ -63,7 +64,7 @@ body_id = &"guard"
 species = ExtResource("boar")
 role = SubResource("role_guard")
 spawn_id = &"guard"
-routine_stops = Array[StringName]([&"archive", &"watch"])
+routine_stops = Array[StringName]([&"watch", &"archive"])
 
 [resource]
 script = ExtResource("heist")
@@ -76,7 +77,7 @@ loot_scene = ExtResource("bell")
 guard_id = &"guard"
 security = ExtResource("security")
 requests = Array[ExtResource("request")]([ExtResource("inspect"), ExtResource("rounds")])
-delivery_tip = "Dzwon jest na zapleczu. Poproś strażnika o oględziny dostawy w imieniu pracownicy."
+delivery_tip = "Dzik stojący na pedale w sali podnosi osłonę gabloty w warsztacie. Pracownica może poprosić strażnika przy rampie o oględziny dostawy."
 board = ExtResource("board")
 starting_body = &"raccoon"
 cast = Array[ExtResource("character")]([SubResource("body_raccoon"), SubResource("body_porter"), SubResource("body_employee"), SubResource("body_guard")])

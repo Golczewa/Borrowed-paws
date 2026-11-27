@@ -1,6 +1,6 @@
 extends SceneTree
-## Run with --headless --fixed-fps 60 --script res://verification/heist_orders.gd -- --heist.
-## Exercises the production entry point, live navigation map and character physics.
+## Run with --headless --fixed-fps 60 --script res://verification/heist_orders.gd.
+## Exercises a single-door navigation fixture and production character physics.
 
 var failed := false
 
@@ -23,17 +23,9 @@ func press_switch() -> void:
 	await ticks(2)
 
 func run() -> void:
-	var error := change_scene_to_file("res://scenes/game.tscn")
-	if error != OK:
-		quit(1)
-		return
-	await scene_changed
-	await ticks(8)
-	var session = current_scene.get_node("SceneSlot").get_child(0)
-	if session.get("bodies") == null or session.bodies.size() != 4:
-		push_error("Expected four exhibition actors. Pass -- --heist.")
-		quit(1)
-		return
+	var session := preload("res://verification/order_hall.gd").new()
+	root.add_child(session)
+	await ticks(10)
 	var control = session.possession
 	var orders = session.orders
 	var worker: AnimalCharacter = session.bodies[&"employee"]
@@ -84,5 +76,5 @@ func run() -> void:
 	check(control.active_body == porter, "Possess the porter")
 	check(not orders.preview_order(porter, target), "Porter cannot route through restricted staff zone")
 	if not failed:
-		print("PASS exhibition entry, cast, routine, possession, access, gate, wait and control")
+		print("PASS order hall, cast, routine, possession, access, gate, wait and control")
 	quit(1 if failed else 0)

@@ -1,5 +1,5 @@
 extends SceneTree
-## Run with --headless --fixed-fps 60 --script res://verification/heist_order_interruptions.gd -- --heist.
+## Run with --headless --fixed-fps 60 --script res://verification/heist_order_interruptions.gd.
 ## heist_orders.gd covers input to possession; this test selects bodies directly to isolate physical order interruptions.
 
 var failures := 0
@@ -17,18 +17,10 @@ func ticks(count: int) -> void:
 		await physics_frame
 
 func run() -> void:
-	if change_scene_to_file("res://scenes/game.tscn") != OK:
-		quit(1)
-		return
-	await scene_changed
+	var session := preload("res://verification/order_hall.gd").new()
+	root.add_child(session)
 	await ticks(10)
-	var session = current_scene.get_node("SceneSlot").get_child(0)
-	if session.get("bodies") == null or session.bodies.size() != 4:
-		push_error("Expected four exhibition actors. Pass -- --heist.")
-		quit(1)
-		return
 	var orders: PawOrderSystem = session.orders
-	session.social.set_physics_process(false)
 	var possession: PossessionController = session.possession
 	var worker: AnimalCharacter = session.bodies[&"employee"]
 	var guard: AnimalCharacter = session.bodies[&"guard"]

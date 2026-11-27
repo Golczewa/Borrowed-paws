@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var _notice_label: Label = %NoticeLabel
 @onready var _social_prompt: Label = %SocialPrompt
 @onready var _social_alert: Label = %SocialAlert
+@onready var _controls: Label = %Controls
 
 
 func update_display(actor: String, status: String, notice: String) -> void:
@@ -12,6 +13,11 @@ func update_display(actor: String, status: String, notice: String) -> void:
 	_status_label.text = status
 	_notice_label.text = notice
 	_notice_label.visible = not notice.is_empty()
+
+
+func set_debug_controls(enabled: bool) -> void:
+	if enabled:
+		_controls.text += "\nDebug · G Brama   ·   T Kontrola"
 
 
 func set_social_status(prompt: String, alert: String) -> void:

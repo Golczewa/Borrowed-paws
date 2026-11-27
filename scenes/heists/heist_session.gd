@@ -39,6 +39,7 @@ func _ready() -> void:
 			markers[node.id] = node
 
 	var routines := {}
+	var initial_routine_pauses := {}
 	var actor_names := {}
 	var cast: Array[AnimalCharacter] = []
 	for member in definition.cast:
@@ -78,6 +79,7 @@ func _ready() -> void:
 		bodies[member.body_id] = body
 		cast.append(body)
 		routines[member.body_id] = stops
+		initial_routine_pauses[member.body_id] = member.initial_routine_pause
 		actor_names[member.body_id] = member.role.display_name
 
 	if not bodies.has(definition.starting_body):
@@ -85,7 +87,9 @@ func _ready() -> void:
 		return
 	possession.body_changed.connect(_on_body_changed)
 	possession.setup(cast, bodies[definition.starting_body])
-	orders.configure(possession, board, cast, routines, actor_names, definition.starting_body)
+	var allow_debug_controls := definition.security == null or definition.security.allow_debug_controls
+	orders.configure(possession, board, cast, routines, actor_names, definition.starting_body,
+		allow_debug_controls, initial_routine_pauses)
 	social.configure(self)
 	loot.configure(self)
 	$FieldMenu.configure(self)

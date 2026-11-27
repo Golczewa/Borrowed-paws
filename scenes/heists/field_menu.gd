@@ -27,7 +27,7 @@ func configure(active_session: Node) -> void:
 	objective.text = "Dostarcz kotu: %s. Wróć do ciała szopa." % session.definition.loot_name
 	column.add_child(objective)
 	var help := Label.new()
-	help.text = "WASD  Ruch     Spacja  Skok     E  Przejęcie\nPPM  Rozkaz     Q  Odwołaj     B  Transport\nF  Rozmowa     Tab  Prośba     R  Zleć rozmowę\nX  Podnieś / schowaj / oddaj     C  Odłóż     V  Przekaż"
+	help.text = "WASD  Ruch     Spacja  Skok     E  Przejęcie\nLPM  Zdolność gatunku (szarża dzika, wspinaczka wiewiórki)\nPPM  Rozkaz     Q  Odwołaj     B  Transport\nF  Rozmowa     Tab  Prośba     R  Zleć rozmowę\nX  Podnieś / schowaj / oddaj     C  Odłóż     V  Przekaż"
 	column.add_child(help)
 	notes.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notes.custom_minimum_size.x = 410

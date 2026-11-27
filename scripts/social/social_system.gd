@@ -6,6 +6,7 @@ signal request_resolved(request_id: StringName, requester: AnimalCharacter, reci
 
 const TALK_DISTANCE := 2.25
 const APPROACH_DISTANCE := 1.35
+const DISPLAY_VISIBILITY_OFFSET := Vector3.UP * 0.35
 const ITEM_EVENTS: Array[StringName] = [&"theft", &"stash", &"reveal", &"transfer", &"drop", &"carry"]
 
 class Conversation:
@@ -36,6 +37,12 @@ var _actions: Array[StringName] = []
 var _debug: PawSocialDebug
 var _check_badge: Label3D
 var _alert_badge: Label3D
+var _alarm_sound: AudioStreamPlayer
+var _station_badge: Label3D
+var _station_badge_left: float
+var _station_cord: Node3D
+var _station_cord_rest: Vector3
+var _station_pull: Tween
 var _talk_badge: Label3D
 var _interrupt_badge: Label3D
 var _interrupted_sender: AnimalCharacter
@@ -80,6 +87,21 @@ func configure(session: Node) -> void:
 	_check_badge = _make_badge(Color("ffc380"))
 	_alert_badge = _make_badge(Color("ff8f80"))
 	_alert_badge.text = "!"
+	if security.settings.alarm_sound != null and DisplayServer.get_name() != "headless":
+		_alarm_sound = AudioStreamPlayer.new()
+		_alarm_sound.name = &"AlarmBell"
+		_alarm_sound.stream = security.settings.alarm_sound
+		add_child(_alarm_sound)
+	if security.settings.independent_alarm_station:
+		var station: Marker3D = _markers.get(security.settings.report_marker_id)
+		if station != null:
+			_station_badge = _make_badge(Color("ff8f80"))
+			_station_badge.text = "!"
+			_station_cord = station.get_node_or_null("AlarmCord") as Node3D
+			_station_badge.global_position = station.global_position + Vector3.UP * 1.85
+			if _station_cord != null:
+				_station_cord_rest = _station_cord.position
+			security.station_signaled.connect(_on_station_signaled)
 	_talk_badge = _make_badge(Color("ffdd9a"))
 	_talk_badge.text = "Rozmowa"
 	_interrupt_badge = _make_badge(Color("ffbe99"))
@@ -89,7 +111,16 @@ func configure(session: Node) -> void:
 
 func observe_item_event(kind: StringName, body: AnimalCharacter, position: Vector3) -> void:
 	if security != null and kind in ITEM_EVENTS and body != null:
-		_pending_incidents.append([kind, body, position])
+		_pending_incidents.append([kind, body, position, body.global_position])
+
+
+func trigger_display_alarm(body: AnimalCharacter, position: Vector3) -> void:
+	if security == null or _session.finished:
+		return
+	security.raise_physical_alarm()
+	_play_alarm_sound()
+	if body != null:
+		_pending_incidents.append([&"case_break", body, position + DISPLAY_VISIBILITY_OFFSET, body.global_position])
 
 
 func is_alarm_active() -> bool:
@@ -147,7 +178,7 @@ func _physics_process(delta: float) -> void:
 		if event[0] == &"swap":
 			security.observe_swap(event[1], event[2], event[3], event[4])
 		else:
-			security.observe_item(event[0], event[1], event[2])
+			security.observe_item(event[0], event[1], event[2], event[3])
 	_pending_incidents.clear()
 	security.update(delta)
 	if _session.finished:
@@ -157,6 +188,9 @@ func _physics_process(delta: float) -> void:
 		_run_action(action)
 	_actions.clear()
 	_interrupt_badge_left = maxf(0.0, _interrupt_badge_left - delta)
+	if _station_badge != null:
+		_station_badge_left = maxf(0.0, _station_badge_left - delta)
+		_station_badge.visible = _station_badge_left > 0.0
 	_update_hud()
 
 
@@ -165,6 +199,24 @@ func _on_switch(previous: AnimalCharacter, current: AnimalCharacter) -> void:
 		_pending_incidents.append([&"swap", previous, current, previous.global_position, current.global_position])
 	if _personal != null:
 		_interrupt_personal("Rozmowę przerwała zmiana ciała.")
+
+
+func _on_station_signaled(witness: AnimalCharacter) -> void:
+	_station_badge_left = 1.4
+	_play_alarm_sound()
+	_orders.post_notice("%s pociąga za sznur alarmowy." % _name_for(witness))
+	if _station_cord == null:
+		return
+	if _station_pull != null:
+		_station_pull.kill()
+	_station_pull = create_tween()
+	_station_pull.tween_property(_station_cord, ^"position", _station_cord_rest + Vector3.DOWN * 0.17, 0.12)
+	_station_pull.tween_property(_station_cord, ^"position", _station_cord_rest, 0.3)
+
+
+func _play_alarm_sound() -> void:
+	if _alarm_sound != null and not _alarm_sound.playing:
+		_alarm_sound.play()
 
 
 func _on_order_changed(body: AnimalCharacter, status: StringName, reason: String) -> void:
@@ -379,13 +431,17 @@ func _update_hud() -> void:
 	var request := _selected_request()
 	var prompt := "" if request == null else "Tab %s   ·   F Zapytaj   ·   R Zleć rozmowę" % request.display_name
 	var alert := "ALARM" if is_alarm_active() else ""
+	var main_exit: Marker3D = _markers.get(&"cat_main")
+	if is_alarm_active() and security.settings.independent_alarm_station and _session.prep_id != &"side" \
+			and main_exit != null and not can_deliver_at_main(main_exit.global_position):
+		alert = "ALARM · odbiór główny wstrzymany"
 	_check_badge.visible = security.check_left > 0.0 and security.target != null
 	if _check_badge.visible:
 		_check_badge.global_position = security.target.global_position + Vector3.UP * 2.65
 		_check_badge.text = "Kontrola  %.1f" % security.check_left
 		if security.target == sender:
 			alert = "KONTROLA · oddal się lub zmień ciało"
-	_alert_badge.visible = is_alarm_active() and security.guard != null
+	_alert_badge.visible = is_alarm_active() and security.guard != null and not security.guard.is_active_player
 	if _alert_badge.visible:
 		_alert_badge.global_position = security.guard.global_position + Vector3.UP * 2.6
 	_talk_badge.visible = not security.dialogue_holds.is_empty()

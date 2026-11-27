@@ -25,6 +25,7 @@ var _session: Node3D
 var _loot_id: StringName
 var _loot_name: String
 var _exhibit: Registry.Location
+var _display_case: PawDisplayCase
 var _visual: Node3D
 var _cat: Node3D
 var _cat_caption: Label3D
@@ -60,8 +61,18 @@ func configure(session: Node3D) -> void:
 		return
 	add_child(_visual)
 	_visual.top_level = true
-	var pedestal := _place(Pedestal, &"pedestal")
-	var rest := pedestal.get_node("ItemRest") as Marker3D
+	var rest: Marker3D
+	for display_case: PawDisplayCase in get_tree().get_nodes_in_group(&"paw_display_case"):
+		if session.board.is_ancestor_of(display_case):
+			_display_case = display_case
+			break
+	if _display_case != null:
+		_display_case.configure(session.bodies)
+		_display_case.latch_broken.connect(_on_latch_broken)
+		rest = _display_case.item_rest
+	else:
+		var pedestal := _place(Pedestal, &"pedestal")
+		rest = pedestal.get_node("ItemRest") as Marker3D
 	registry.register_world(_loot_id, rest.global_transform)
 	_exhibit = registry.location_of(_loot_id)
 	_item_caption = _caption(_visual, _loot_name, 0.72)
@@ -100,12 +111,16 @@ func pickup(body: AnimalCharacter, container_id: StringName = &"") -> String:
 		if _reservations.get(WORLD, body) != body:
 			return "Pomocnik jest w drodze po łup."
 		point = source.world_transform.origin + Vector3.UP * 0.22
-		if source == _exhibit and not _session.orders.can_enter(body, point):
-			return "Ta rola nie ma dostępu do postumentu."
+		if source == _exhibit:
+			var denial := _exhibit_denial(body, point)
+			if not denial.is_empty():
+				return denial
 	if not _can_reach(body, point, INTERACTION_RANGE, _containers.get(container_id)):
 		return "Podejdź do łupu."
 	if not registry.transfer(_loot_id, source, Registry.Location.new(Registry.Place.BODY, body.body_id)):
 		return "Nie udało się podnieść łupu. Sprawdź, czy masz wolne ręce."
+	if source == _exhibit and _display_case != null and not _display_case.is_broken:
+		_session.record_fact(&"case_opened_quietly")
 	if container_id == EVIDENCE:
 		_session.record_fact(&"recovered")
 	_observe(&"reveal" if container_id != &"" else (&"theft" if source == _exhibit else &"carry"), body, point)
@@ -208,6 +223,9 @@ func preview_transport(body: AnimalCharacter, destination: StringName) -> bool:
 	if source.place == Registry.Place.CONTAINER and source.owner == destination:
 		_show_notice("Łup jest już w tej skrytce.")
 		return false
+	if source == _exhibit and _display_case != null and not _display_case.is_open:
+		_show_notice("Przytrzymaj pedał, zanim zlecisz wyjęcie dzwonu.")
+		return false
 	var steps: Array = []
 	var destination_center := _containers[destination].global_position
 	var from := body.global_position
@@ -215,7 +233,8 @@ func preview_transport(body: AnimalCharacter, destination: StringName) -> bool:
 		var center := source.world_transform.origin
 		if source.place == Registry.Place.CONTAINER:
 			center = _containers[source.owner].global_position
-		var collect_at := _approach(body, from, center)
+		var use_display_approach := source == _exhibit and _display_case != null
+		var collect_at := _display_case.pickup_approach.global_position if use_display_approach else _approach(body, from, center)
 		steps.append(collect_at)
 		from = collect_at
 	steps.append(_approach(body, from, destination_center))
@@ -241,6 +260,8 @@ func _validate_transport(
 	if collecting:
 		if registry.location_of(_loot_id) != source:
 			return "Łup zmienił położenie."
+		if source == _exhibit and _display_case != null and not _display_case.is_open:
+			return "Pedał został zwolniony. Gablota się zamknęła."
 		if source.place == Registry.Place.CONTAINER:
 			if not _container_available(source.owner, body):
 				return "Skrzynia z łupem jest zajęta albo niedostępna."
@@ -261,6 +282,12 @@ func _on_order_changed(body: AnimalCharacter, status: StringName, _reason: Strin
 	for id in _reservations.keys():
 		if _reservations[id] == body:
 			_reservations.erase(id)
+
+
+func _on_latch_broken(body: AnimalCharacter) -> void:
+	_session.record_fact(&"case_smashed")
+	_session.social.trigger_display_alarm(body, _display_case.global_position)
+	_show_notice("Zatrzask rozbity. Alarm zamknął krótką drogę powrotną.")
 
 
 func _physics_process(delta: float) -> void:
@@ -324,7 +351,8 @@ func _interaction_target(body: AnimalCharacter) -> StringName:
 	for id in targets:
 		var point := targets[id]
 		var distance := body.global_position.distance_squared_to(point)
-		if distance < best and _can_reach(body, point, INTERACTION_RANGE, _containers.get(id)):
+		var fixture: CollisionObject3D = _display_case if id == WORLD and state == _exhibit else _containers.get(id)
+		if distance < best and _can_reach(body, point, INTERACTION_RANGE, fixture):
 			best = distance
 			choice = id
 	return choice
@@ -417,6 +445,16 @@ func _container_available(id: StringName, body: AnimalCharacter) -> bool:
 	return _reservations.get(id, body) == body and _session.orders.can_enter(body, _containers[id].global_position)
 
 
+func _exhibit_denial(body: AnimalCharacter, point: Vector3) -> String:
+	if _display_case != null:
+		var denial := _display_case.pickup_denial(body)
+		if not denial.is_empty():
+			return denial
+		if _display_case.is_broken and body.is_active_player:
+			return ""
+	return "" if _session.orders.can_enter(body, point) else "Ta rola nie ma dostępu do postumentu."
+
+
 func _can_handle(body: AnimalCharacter) -> bool:
 	return is_instance_valid(body) and not _session.finished and not body.detained and _session.bodies.get(body.body_id) == body
 
@@ -491,6 +529,8 @@ func _caption(parent: Node3D, label: String, height: float) -> Label3D:
 
 
 func _on_moved(_id: StringName, previous: Registry.Location, current: Registry.Location) -> void:
+	if previous == _exhibit and _display_case != null:
+		_display_case.remove_exhibit()
 	_sync_loot_view(current)
 	if previous.place == Registry.Place.CONTAINER:
 		_reservations.erase(previous.owner)
@@ -509,6 +549,7 @@ func _sync_loot_view(current: Registry.Location) -> void:
 			_visual.global_transform = current.world_transform
 			_visual.scale = Vector3.ONE
 			_visual.show()
+			_item_caption.position.y = 1.23 if current == _exhibit and _display_case != null else 0.72
 			_item_caption.show()
 		Registry.Place.BODY:
 			var holder: AnimalCharacter = _session.bodies[current.owner]
@@ -536,12 +577,19 @@ func _update_hud(body: AnimalCharacter, state: Registry.Location) -> void:
 	var goal := "Oddaj łup jako szop. Kot czeka przy %s wyjściu." % exit
 	if not exit_open:
 		goal = "Odbiór wstrzymany. Odciągnij strażnika lub przeczekaj kontrolę."
+	elif state == _exhibit and _display_case != null:
+		if _display_case.is_open:
+			goal = "Osłona otwarta. Wyjmij dzwon od zaplecza."
+		else:
+			goal = "Zostaw dzika na pedale (PPM, potem E) lub rozbij zatrzask szarżą (LPM)."
 	_cat_caption.text = "Kot · Odbiór" if exit_open else "Kot · Odbiór wstrzymany"
 	_cat_caption.modulate = Color("#ffe2a2") if exit_open else Color("#ff9256")
 	var status := "Zdobądź łup."
 	match state.place:
 		Registry.Place.WORLD:
 			status = "Na postumencie" if state == _exhibit else "Na planszy"
+			if state == _exhibit and _display_case != null and not _display_case.is_open:
+				status = "W zamkniętej gablocie"
 		Registry.Place.BODY:
 			status = "W twoich rękach" if state.owner == body.body_id else "Niesie %s" % _body_name(state.owner)
 		Registry.Place.CONTAINER:
@@ -549,6 +597,10 @@ func _update_hud(body: AnimalCharacter, state: Registry.Location) -> void:
 	var prompt := ""
 	if target == WORLD:
 		prompt = "X  Podnieś"
+		if state == _exhibit and _display_case != null:
+			var point := state.world_transform.origin + Vector3.UP * 0.22
+			if not _exhibit_denial(body, point).is_empty():
+				prompt = "X  Sprawdź gablotę"
 	elif target == cat_marker_id:
 		prompt = "X  Odbiór"
 	elif _containers.has(target):

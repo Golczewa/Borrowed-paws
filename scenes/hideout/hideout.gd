@@ -171,6 +171,10 @@ func _cat_result(result: Dictionary, heist: PawHeist) -> String:
 		return "Wróciłeś bez łupu. Jeśli chcesz, przygotuję tę samą pomoc na kolejną próbę."
 	var loot := "Łup" if heist == null else heist.loot_name
 	var lines := PackedStringArray()
+	if "case_smashed" in facts:
+		lines.append("Słyszałem ten zatrzask aż tutaj. Jak się wydostałeś po opuszczeniu kraty?")
+	elif "case_opened_quietly" in facts:
+		lines.append("Jeden przy pedale, drugi przy dzwonie. Zatrzask cały, a dzwon nasz.")
 	if "recovered" in facts:
 		lines.append("Odzyskałeś łup z depozytu straży.")
 	if "seen_swap" in facts:

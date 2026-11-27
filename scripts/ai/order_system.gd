@@ -73,6 +73,7 @@ var _shown_route: PawRoutePlanner.Route
 var _shown_text: PackedStringArray
 var _notice: String
 var _notice_time: float
+var _debug_controls_enabled: bool
 var _click_pending: bool
 var _click_position: Vector2
 var _gate_pending: bool
@@ -91,15 +92,19 @@ func configure(
 	routine_specs: Dictionary = {},
 	actor_names: Dictionary = {},
 	hero_id: StringName = &"raccoon",
+	allow_debug_controls: bool = true,
+	initial_routine_pauses: Dictionary = {},
 ) -> void:
 	_possession = possession
 	_names = actor_names
 	_hero_id = hero_id
+	_debug_controls_enabled = allow_debug_controls or "--heist-debug" in OS.get_cmdline_user_args()
 	_planner = PawRoutePlanner.new(board)
 	process_physics_priority = -2
 	for actor in actors:
 		var state := ActorState.new()
 		state.motion = PawRouteMotion.new(actor)
+		state.rest = initial_routine_pauses.get(actor.body_id, state.rest)
 		for stop: Variant in routine_specs.get(actor.body_id, []):
 			if stop is Marker3D:
 				state.stops.append(stop.global_position)
@@ -114,6 +119,7 @@ func configure(
 	_possession.switch_rejected.connect(_on_switch_rejected)
 	_hud = ORDER_HUD.instantiate()
 	add_child(_hud)
+	_hud.set_debug_controls(_debug_controls_enabled)
 	_preview = PawRoutePreview.new()
 	_preview.name = "RoutePreview"
 	add_child(_preview)
@@ -261,9 +267,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_click_position = event.position if event is InputEventMouseButton else get_viewport().get_mouse_position()
 	elif event.is_action_pressed(&"order_cancel"):
 		_cancel_pending = true
-	elif event.is_action_pressed(&"toggle_gate"):
+	elif _debug_controls_enabled and event.is_action_pressed(&"toggle_gate"):
 		_gate_pending = true
-	elif event.is_action_pressed(&"toggle_control"):
+	elif _debug_controls_enabled and event.is_action_pressed(&"toggle_control"):
 		_control_pending = true
 	else:
 		return
@@ -576,6 +582,8 @@ func _toggle_nearest_gate() -> void:
 	var selected: PawNavigationGate
 	var distance := INF
 	for gate in _planner.gates:
+		if gate.is_in_group(&"mechanism_gate"):
+			continue
 		var candidate := body.global_position.distance_squared_to(gate.global_position)
 		if candidate < distance:
 			selected = gate
