@@ -28,6 +28,7 @@ func run() -> void:
 		quit(1)
 		return
 	var orders: PawOrderSystem = session.orders
+	session.social.set_physics_process(false)
 	var possession: PossessionController = session.possession
 	var worker: AnimalCharacter = session.bodies[&"employee"]
 	var guard: AnimalCharacter = session.bodies[&"guard"]

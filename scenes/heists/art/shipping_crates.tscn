@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_walnut"]
+albedo_color = Color(0.28,0.14,0.085,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_oak"]
+albedo_color = Color(0.56,0.33,0.17,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+albedo_color = Color(0.72,0.4,0.18,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_ink"]
+albedo_color = Color(0.12,0.21,0.25,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_parchment"]
+albedo_color = Color(0.86,0.77,0.59,1)
+roughness = 0.91
+
+[sub_resource type="BoxMesh" id="mesh0"]
+size = Vector3(2.15,0.2,0.27)
+material = SubResource("mat_walnut")
+
+[sub_resource type="BoxMesh" id="mesh1"]
+size = Vector3(0.9,0.84,1)
+material = SubResource("mat_oak")
+
+[sub_resource type="BoxMesh" id="mesh2"]
+size = Vector3(0.98,0.09,1.06)
+material = SubResource("mat_copper")
+
+[sub_resource type="BoxMesh" id="mesh3"]
+size = Vector3(0.068,0.9,1.02)
+material = SubResource("mat_ink")
+
+[sub_resource type="BoxMesh" id="mesh4"]
+size = Vector3(0.34,0.18,0.024)
+material = SubResource("mat_parchment")
+
+[node name="Ladunek" type="Node3D"]
+
+[node name="Slat0" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.12,-0.6)
+mesh = SubResource("mesh0")
+
+[node name="Slat1" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.12,-0.20999999999999996)
+mesh = SubResource("mesh0")
+
+[node name="Slat2" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.12,0.18000000000000005)
+mesh = SubResource("mesh0")
+
+[node name="Slat3" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.12,0.57)
+mesh = SubResource("mesh0")
+
+[node name="Case0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.48,0.64,0)
+mesh = SubResource("mesh1")
+
+[node name="Lid0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.48,1.07,0)
+mesh = SubResource("mesh2")
+
+[node name="Band00" type="MeshInstance3D" parent="."]
+position = Vector3(-0.79,0.64,-0.01)
+mesh = SubResource("mesh3")
+
+[node name="Band02" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16999999999999998,0.64,-0.01)
+mesh = SubResource("mesh3")
+
+[node name="Label0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.48,0.64,-0.515)
+mesh = SubResource("mesh4")
+
+[node name="Case1" type="MeshInstance3D" parent="."]
+position = Vector3(0.46,0.64,0)
+mesh = SubResource("mesh1")
+
+[node name="Lid1" type="MeshInstance3D" parent="."]
+position = Vector3(0.46,1.07,0)
+mesh = SubResource("mesh2")
+
+[node name="Band10" type="MeshInstance3D" parent="."]
+position = Vector3(0.15000000000000002,0.64,-0.01)
+mesh = SubResource("mesh3")
+
+[node name="Band12" type="MeshInstance3D" parent="."]
+position = Vector3(0.77,0.64,-0.01)
+mesh = SubResource("mesh3")
+
+[node name="Label1" type="MeshInstance3D" parent="."]
+position = Vector3(0.46,0.64,-0.515)
+mesh = SubResource("mesh4")
+
+[node name="Case2" type="MeshInstance3D" parent="."]
+position = Vector3(0.04,1.56,0.04)
+mesh = SubResource("mesh1")
+
+[node name="Lid2" type="MeshInstance3D" parent="."]
+position = Vector3(0.04,1.99,0.04)
+mesh = SubResource("mesh2")
+
+[node name="Band20" type="MeshInstance3D" parent="."]
+position = Vector3(-0.27,1.56,0.03)
+mesh = SubResource("mesh3")
+
+[node name="Band22" type="MeshInstance3D" parent="."]
+position = Vector3(0.35,1.56,0.03)
+mesh = SubResource("mesh3")
+
+[node name="Label2" type="MeshInstance3D" parent="."]
+position = Vector3(0.04,1.56,-0.47500000000000003)
+mesh = SubResource("mesh4")

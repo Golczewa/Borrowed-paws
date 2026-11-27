@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PawRequest" format=3]
+
+[ext_resource type="Script" path="res://scripts/social/request_def.gd" id="request"]
+[ext_resource type="Script" path="res://scripts/social/request_variant.gd" id="variant"]
+
+[sub_resource type="Resource" id="clue"]
+script = ExtResource("variant")
+id = &"exhibition.rounds.clue"
+requester_role_ids = Array[StringName]([&"employee", &"porter"])
+minimum_trust = 10
+requires_alarm = 1
+requires_clear_record = true
+text = "Na obchodzie mijam dostawę z nocnej sortowni. Spróbuj od ich rampy."
+effect = 2
+fact_id = &"story.postal_tip"
+
+[sub_resource type="Resource" id="refusal"]
+script = ExtResource("variant")
+id = &"exhibition.rounds.refuse"
+text = "O moim obchodzie wie tylko pracownica zmiany."
+
+[resource]
+script = ExtResource("request")
+id = &"ask_rounds"
+display_name = "Zapytaj o obchód"
+target_role_ids = Array[StringName]([&"guard"])
+variants = Array[ExtResource("variant")]([SubResource("clue"), SubResource("refusal")])

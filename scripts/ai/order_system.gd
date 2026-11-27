@@ -3,7 +3,7 @@ extends Node3D
 
 signal order_changed(body: AnimalCharacter, status: StringName, reason: String)
 
-enum OrderBlock { NONE, ROUTE, PROGRESS, CONTROL }
+enum OrderBlock { NONE, ROUTE, PROGRESS, CONTROL, REACTION, TASK }
 
 const ORDER_HUD := preload("res://scenes/orders/order_hud.tscn")
 const OrderHud := preload("res://scenes/orders/order_hud.gd")
@@ -11,6 +11,19 @@ const ROUTINE_REST := 2.2
 const CONTROL_TIME := 5.0
 const NOTICE_TIME := 3.5
 const PREVIEW_STEP := 0.16
+
+class Task:
+	var title: String
+	var steps: Array
+	var effect: Callable
+	var validate: Callable
+	var delay: float
+	var wait_at_end: bool
+
+	func target(index: int) -> Vector3:
+		var point: Variant = steps[index]
+		return point.call() if point is Callable else point
+
 
 class ActorState:
 	var motion: PawRouteMotion
@@ -24,6 +37,10 @@ class ActorState:
 	var order_block: OrderBlock
 	var clearance_retry: float
 	var control_badge: Label3D
+	var reacting: bool
+	var task: Task
+	var task_step: int
+	var arrival_time: float
 
 
 @export_flags_3d_physics var target_collision_mask: int = 1
@@ -46,6 +63,9 @@ var _names: Dictionary
 var _hero_id: StringName
 var _focus: Array[AnimalCharacter] = []
 var _draft_body: AnimalCharacter
+var _draft_task: Task
+var _draft_target: Vector3
+var _draft_refresh_time: float
 var _timed_controls: Dictionary[AnimalCharacter, float]
 var _preview: PawRoutePreview
 var _hud: OrderHud
@@ -111,6 +131,77 @@ func reason_for(body: AnimalCharacter) -> String:
 
 
 func preview_order(body: AnimalCharacter, target: Vector3) -> bool:
+	if not _can_draft(body):
+		return false
+	_draft_body = body
+	_draft_task = null
+	_draft_target = target
+	_refresh_draft()
+	return draft_route.is_legal()
+
+
+func preview_task(
+	body: AnimalCharacter,
+	title: String,
+	steps: Array,
+	effect: Callable,
+	validate: Callable = Callable(),
+	completion_delay: float = 0.0,
+	wait_at_end: bool = true,
+) -> bool:
+	if not _can_draft(body) or steps.is_empty() or not effect.is_valid():
+		return false
+	var task := Task.new()
+	task.title = title
+	task.steps = steps.duplicate()
+	task.effect = effect
+	task.validate = validate
+	task.delay = completion_delay
+	task.wait_at_end = wait_at_end
+	_draft_body = body
+	_draft_task = task
+	_refresh_draft()
+	return draft_route.is_legal()
+
+
+func plan_route(body: AnimalCharacter, target: Vector3) -> PawRoutePlanner.Route:
+	return plan_from(body, body.global_position, target)
+
+
+func plan_from(body: AnimalCharacter, origin: Vector3, target: Vector3) -> PawRoutePlanner.Route:
+	return _planner.plan(origin, target, body.role_id)
+
+
+func can_enter(body: AnimalCharacter, target: Vector3) -> bool:
+	return NavigationServer3D.map_get_iteration_id(_planner.map) == 0 or _planner.can_enter(target, body.role_id)
+
+
+func set_reaction(body: AnimalCharacter, active: bool, reason: String = "") -> void:
+	var state: ActorState = _states.get(body)
+	if state == null or state.reacting == active:
+		return
+	state.reacting = active
+	if active:
+		if _draft_body == body:
+			_clear_draft()
+		if state.order_status in [&"moving", &"waiting"]:
+			_interrupt_order(body, state, OrderBlock.REACTION, reason)
+		else:
+			state.motion.stop()
+	elif state.order_block == OrderBlock.REACTION:
+		_clear_order(body, "Powrót do rutyny.")
+
+
+func post_notice(text: String) -> void:
+	_show_notice(text)
+
+
+func set_social_status(prompt: String, alert: String) -> void:
+	if _hud != null and _hud.has_method(&"set_social_status"):
+		_hud.set_social_status(prompt, alert)
+
+
+func _can_draft(body: AnimalCharacter) -> bool:
 	if body == null or body != _possession.active_body or not _states.has(body):
 		return false
 	if body.detained:
@@ -119,9 +210,28 @@ func preview_order(body: AnimalCharacter, target: Vector3) -> bool:
 	if body.body_id == _hero_id:
 		_show_notice("%s czeka po opuszczeniu ciała." % _body_name(body))
 		return false
-	_draft_body = body
-	draft_route = _planner.plan(body.global_position, target, body.role_id)
-	return draft_route.is_legal()
+	return not _states[body].reacting
+
+
+func _refresh_draft() -> void:
+	_draft_refresh_time = PREVIEW_STEP
+	var origin := _draft_body.global_position
+	if _draft_task == null:
+		draft_route = _planner.plan(origin, _draft_target, _draft_body.role_id)
+		return
+	var combined := PawRoutePlanner.Route.new()
+	combined.origin = origin
+	for index in _draft_task.steps.size():
+		var leg := _planner.plan(origin, _draft_task.target(index), _draft_body.role_id)
+		combined.path.append_array(leg.path)
+		combined.requested = leg.requested
+		combined.destination = leg.destination
+		combined.layers = leg.layers
+		combined.reason = leg.reason
+		if not leg.is_legal():
+			break
+		origin = leg.destination
+	draft_route = combined
 
 
 func cancel_order() -> void:
@@ -164,12 +274,14 @@ func _physics_process(delta: float) -> void:
 	if _planner == null:
 		return
 	_notice_time = maxf(0.0, _notice_time - delta)
+	_draft_refresh_time -= delta
 	_read_actions()
 	_update_timed_controls(delta)
 	var iteration := NavigationServer3D.map_get_iteration_id(_planner.map)
 	if iteration == 0 or _wait_for_gate_sync(iteration, delta):
 		for body in _states:
-			body.set_ai_direction(Vector3.ZERO)
+			if not _states[body].reacting:
+				body.set_ai_direction(Vector3.ZERO)
 		_update_display()
 		return
 
@@ -180,8 +292,8 @@ func _physics_process(delta: float) -> void:
 	if _click_pending:
 		_click_pending = false
 		_pick_target(_click_position)
-	if draft_route != null and _draft_body.global_position.distance_to(draft_route.origin) >= PREVIEW_STEP:
-		preview_order(_draft_body, draft_route.requested)
+	if draft_route != null and (_draft_body.global_position.distance_to(draft_route.origin) >= PREVIEW_STEP or (_draft_task != null and _draft_refresh_time <= 0.0)):
+		_refresh_draft()
 
 	for body in _states:
 		var state := _states[body]
@@ -189,7 +301,7 @@ func _physics_process(delta: float) -> void:
 			_on_detained(body, state)
 		elif state.control_badge != null:
 			_on_released(body, state)
-		if body.is_active_player or body.detained:
+		if body.is_active_player or body.detained or state.reacting:
 			continue
 		if state.order_status == &"moving":
 			_step_order(body, state, delta)
@@ -241,10 +353,20 @@ func _on_body_changed(previous: AnimalCharacter, current: AnimalCharacter) -> vo
 		return
 
 	var state := _states[previous]
-	state.order_target = draft_route.requested
+	var reason := ""
+	if _draft_task != null and _gate_iteration < 0:
+		_refresh_draft()
+		reason = draft_route.reason
+	state.task = _draft_task
+	state.task_step = 0
+	state.arrival_time = 0.0
+	state.order_target = _draft_target if state.task == null else state.task.target(0)
 	_clear_draft()
 	_focus.erase(previous)
 	_focus.append(previous)
+	if not reason.is_empty():
+		_interrupt_order(previous, state, OrderBlock.TASK, reason)
+		return
 	_set_order_state(previous, state, &"moving", "")
 	if _gate_iteration < 0:
 		_replan_order(previous, state)
@@ -285,9 +407,11 @@ func _wait_for_gate_sync(iteration: int, delta: float) -> bool:
 
 func _refresh_routes() -> void:
 	if draft_route != null:
-		preview_order(_draft_body, draft_route.requested)
+		_refresh_draft()
 	for body in _states:
 		var state := _states[body]
+		if state.reacting:
+			continue
 		if state.order_status in [&"moving", &"waiting"]:
 			_replan_order(body, state)
 		elif state.order_status == &"idle" and state.motion.route != null:
@@ -303,6 +427,16 @@ func _replan_order(body: AnimalCharacter, state: ActorState) -> void:
 
 
 func _step_order(body: AnimalCharacter, state: ActorState, delta: float) -> void:
+	if state.task != null:
+		if not _validate_task(body, state):
+			return
+		var target := state.task.target(state.task_step)
+		if target.distance_to(state.order_target) >= PREVIEW_STEP * 2.0:
+			state.order_target = target
+			state.arrival_time = 0.0
+			_replan_order(body, state)
+			if state.order_status != &"moving":
+				return
 	if state.motion.route == null or state.motion.route.layers != _planner.layers_for(body.role_id) or not _planner.can_enter(body.global_position, body.role_id):
 		_replan_order(body, state)
 		if state.motion.route == null:
@@ -311,7 +445,7 @@ func _step_order(body: AnimalCharacter, state: ActorState, delta: float) -> void
 		PawRouteMotion.Step.ARRIVED:
 			var arrival := _planner.plan(body.global_position, state.order_target, body.role_id)
 			if arrival.is_legal():
-				_set_order_state(body, state, &"waiting", "")
+				_finish_leg(body, state, delta)
 			else:
 				state.order_route = arrival
 				_interrupt_order(body, state, OrderBlock.ROUTE, arrival.reason)
@@ -319,11 +453,54 @@ func _step_order(body: AnimalCharacter, state: ActorState, delta: float) -> void
 			_interrupt_order(body, state, OrderBlock.PROGRESS, "Brak postępu na trasie.")
 
 
+func _validate_task(body: AnimalCharacter, state: ActorState) -> bool:
+	if not state.task.validate.is_valid():
+		return true
+	var reason: String = state.task.validate.call(state.task_step)
+	if reason.is_empty():
+		return true
+	_interrupt_order(body, state, OrderBlock.TASK, reason)
+	return false
+
+
+func _finish_leg(body: AnimalCharacter, state: ActorState, delta: float) -> void:
+	var task := state.task
+	if task == null:
+		_set_order_state(body, state, &"waiting", "")
+		return
+	if not _validate_task(body, state):
+		return
+	var final_leg := state.task_step == task.steps.size() - 1
+	state.arrival_time += delta
+	if final_leg and state.arrival_time < task.delay:
+		return
+	var reason: String = task.effect.call(state.task_step)
+	if state.task != task or state.order_status != &"moving":
+		return
+	if not reason.is_empty():
+		_interrupt_order(body, state, OrderBlock.TASK, reason)
+		return
+	if final_leg:
+		state.task = null
+		if task.wait_at_end:
+			_set_order_state(body, state, &"waiting", "")
+		else:
+			_clear_order(body, "")
+	else:
+		state.task_step += 1
+		state.arrival_time = 0.0
+		state.order_target = task.target(state.task_step)
+		_replan_order(body, state)
+
+
 func _check_clearance(body: AnimalCharacter, state: ActorState, delta: float) -> void:
-	if state.order_block == OrderBlock.CONTROL:
+	if state.order_block in [OrderBlock.CONTROL, OrderBlock.REACTION]:
 		return
 	state.clearance_retry -= delta
 	if state.clearance_retry > 0.0:
+		return
+	if state.order_block == OrderBlock.TASK:
+		_clear_order(body, "Powrót do rutyny.")
 		return
 	state.clearance_retry = 0.45
 	var route := _planner.plan(body.global_position, state.order_target, body.role_id)
@@ -366,8 +543,9 @@ func _set_order_state(body: AnimalCharacter, state: ActorState, status: StringNa
 
 func _interrupt_order(body: AnimalCharacter, state: ActorState, block: OrderBlock, reason: String) -> void:
 	state.motion.stop()
+	state.task = null
 	state.order_block = block
-	state.clearance_retry = 0.45
+	state.clearance_retry = 1.5 if block == OrderBlock.TASK else 0.45
 	_set_order_state(body, state, &"interrupted", reason)
 	_show_notice("%s · %s" % [_body_name(body), reason])
 
@@ -375,17 +553,20 @@ func _interrupt_order(body: AnimalCharacter, state: ActorState, block: OrderBloc
 func _clear_order(body: AnimalCharacter, reason: String) -> void:
 	var state := _states[body]
 	state.motion.stop()
+	state.task = null
 	state.order_route = null
 	state.order_block = OrderBlock.NONE
 	state.rest = 0.4
 	_focus.erase(body)
 	_set_order_state(body, state, &"idle", reason)
-	_show_notice("%s · %s" % [_body_name(body), reason])
+	if not reason.is_empty():
+		_show_notice("%s · %s" % [_body_name(body), reason])
 
 
 func _clear_draft() -> void:
 	draft_route = null
 	_draft_body = null
+	_draft_task = null
 
 
 func _toggle_nearest_gate() -> void:
@@ -483,11 +664,14 @@ func _update_display() -> void:
 	var title := _body_name(controlled) if controlled != null else "Brak gospodarza"
 	var status := "Przejmij mieszkańca, żeby wydać rozkaz." if controlled == null or controlled.body_id == _hero_id else "Wskaż cel rozkazu „Idź i czekaj”."
 	if draft_route != null:
-		status = "Idź i czekaj · ruszy po zmianie ciała" if draft_route.is_legal() else draft_route.reason
+		var action := "Idź i czekaj" if _draft_task == null else _draft_task.title
+		status = "%s · ruszy po zmianie ciała" % action if draft_route.is_legal() else draft_route.reason
 	elif focused != null:
 		var state := _states[focused]
 		selected_route = state.order_route if state.order_status != &"interrupted" or (state.order_route != null and not state.order_route.is_legal()) else null
 		var labels := {&"moving": "idzie do celu", &"waiting": "czeka u celu", &"interrupted": state.order_reason}
+		if state.task != null and state.order_status == &"moving":
+			labels[&"moving"] = "%s (%d/%d)" % [state.task.title, state.task_step + 1, state.task.steps.size()]
 		status = "%s · %s" % [_body_name(focused), labels[state.order_status]]
 	if _gate_iteration >= 0:
 		status = "Aktualizacja przejść…"

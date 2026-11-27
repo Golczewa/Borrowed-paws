@@ -2,6 +2,12 @@ extends Node3D
 
 @export var catalog: PawCatalog
 @export var heist_id: StringName = &"night_exhibition"
+@export var prep_id: StringName = &"info"
+var attempt_id: String
+
+signal attempt_finished(result: Dictionary)
+signal leave_requested
+signal restart_requested
 
 @onready var possession: PossessionController = $Possession
 @onready var camera_rig: CameraRig = $CameraRig
@@ -9,15 +15,22 @@ extends Node3D
 
 var bodies: Dictionary[StringName, AnimalCharacter] = {}
 var board: Node3D
+var definition: PawHeist
+var markers: Dictionary[StringName, PawMarker] = {}
+var facts: Array[String] = []
+var finished := false
+@onready var social = $Social
+@onready var loot = $Loot
 
 func _ready() -> void:
-	var definition := catalog.find_heist(heist_id)
+	if attempt_id.is_empty():
+		attempt_id = Crypto.new().generate_random_bytes(16).hex_encode()
+	definition = catalog.find_heist(heist_id)
 	if definition == null or definition.board == null:
 		push_error("Brak planszy napadu %s" % heist_id)
 		return
 	board = definition.board.instantiate()
 	add_child(board)
-	var markers: Dictionary[StringName, PawMarker] = {}
 	for node in board.find_children("*", "Marker3D", true, false):
 		if node is PawMarker:
 			if node.id == &"" or markers.has(node.id):
@@ -54,7 +67,7 @@ func _ready() -> void:
 		body.heist_controlled = true
 		body.name = member.body_id
 		$Cast.add_child(body)
-		body.global_transform = markers[member.spawn_id].global_transform
+		body.global_position = markers[member.spawn_id].global_position
 		body.reset_physics_interpolation()
 		var badge := Label3D.new()
 		badge.text = member.role.display_name
@@ -73,6 +86,30 @@ func _ready() -> void:
 	possession.body_changed.connect(_on_body_changed)
 	possession.setup(cast, bodies[definition.starting_body])
 	orders.configure(possession, board, cast, routines, actor_names, definition.starting_body)
+	social.configure(self)
+	loot.configure(self)
+	$FieldMenu.configure(self)
+
+func record_fact(key: StringName) -> void:
+	if not finished and not facts.has(String(key)):
+		facts.append(String(key))
+
+func complete_attempt() -> void:
+	_finish(true)
+
+func fail_attempt() -> void:
+	_finish(false)
+
+func _finish(success: bool) -> void:
+	if finished:
+		return
+	finished = true
+	process_mode = Node.PROCESS_MODE_DISABLED
+	attempt_finished.emit({
+		"attempt_id": attempt_id, "heist_id": String(heist_id), "success": success,
+		"loot_id": String(definition.loot_id) if success else "", "facts": facts.duplicate(),
+		"prep_id": String(prep_id)
+	})
 
 func _on_body_changed(_previous: AnimalCharacter, current: AnimalCharacter) -> void:
 	camera_rig.follow(current)

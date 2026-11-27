@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/player/base_animal.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/actors/postal/marten_figure.tscn" id="wood"]
+[ext_resource type="Script" path="res://squirrel.gd" id="ability"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="frame"]
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("frame")},{"duration":1.0,"texture":ExtResource("frame")}],"loop":true,"name":&"walk","speed":5.0}]
+[node name="marten" instance=ExtResource("base")]
+script = ExtResource("ability")
+[node name="Visuals" parent="." index="0"]
+transform = Transform3D(1,0,0,0,1,0,0,0,1,0,0,0)
+[node name="AnimatedSprite3D" parent="Visuals" index="0"]
+visible = false
+sprite_frames = SubResource("frames")
+animation = &"walk"
+[node name="Figure" parent="Visuals" instance=ExtResource("wood")]

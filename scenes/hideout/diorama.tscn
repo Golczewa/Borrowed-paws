@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/hideout/hideout_diorama.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/items/collector_cat.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_torch.tscn" id="3"]
+[ext_resource type="Shader" path="res://shaders/felt_floor.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/materials/felt/felt_fibers.png" id="5"]
+[ext_resource type="Material" path="res://scenes/hideout/exhibit_wood.tres" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_bush.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_props/chest/chest.glb" id="8"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.057, 0.107, 0.119, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.68, 0.83, 1)
+ambient_light_energy = 0.68
+reflected_light_source = 2
+
+[sub_resource type="ShaderMaterial" id="Felt"]
+shader = ExtResource("4")
+shader_parameter/felt_fibers = ExtResource("5")
+shader_parameter/felt_color = Color(0.16, 0.29, 0.24, 1)
+shader_parameter/tile_meters = 4.0
+shader_parameter/fiber_relief = 0.6
+
+[sub_resource type="StandardMaterial3D" id="DarkWood"]
+albedo_color = Color(0.28, 0.16, 0.095, 1)
+metallic_specular = 0.12
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="WineFelt"]
+albedo_color = Color(0.32, 0.17, 0.19, 1)
+metallic_specular = 0.12
+roughness = 0.97
+
+[sub_resource type="BoxMesh" id="Base"]
+material = SubResource("DarkWood")
+size = Vector3(10.55, 0.38, 7.55)
+
+[sub_resource type="BoxMesh" id="Edge"]
+material = ExtResource("6")
+size = Vector3(10.46, 0.14, 7.46)
+
+[sub_resource type="BoxMesh" id="Cloth"]
+material = SubResource("Felt")
+size = Vector3(10.22, 0.06, 7.18)
+
+[sub_resource type="CylinderMesh" id="CatStand"]
+material = ExtResource("6")
+top_radius = 1.24
+bottom_radius = 1.34
+height = 0.31
+radial_segments = 36
+
+[sub_resource type="CylinderMesh" id="CatRug"]
+material = SubResource("WineFelt")
+top_radius = 1.17
+bottom_radius = 1.19
+height = 0.08
+radial_segments = 36
+
+[sub_resource type="BoxMesh" id="ShelfFoot"]
+material = SubResource("DarkWood")
+size = Vector3(4.55, 0.34, 1.27)
+
+[sub_resource type="BoxMesh" id="ShelfTop"]
+material = ExtResource("6")
+size = Vector3(4.88, 0.14, 1.6)
+
+[sub_resource type="BoxMesh" id="ShelfFelt"]
+material = SubResource("WineFelt")
+size = Vector3(4.65, 0.055, 1.39)
+
+[node name="Diorama" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(1.75, 7.6, -13.45)
+current = true
+projection = 1
+size = 10.25
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-56, 155, 0)
+light_color = Color(0.69, 0.80, 1, 1)
+light_energy = 0.74
+shadow_enabled = true
+
+[node name="WarmLight" type="OmniLight3D" parent="."]
+position = Vector3(1.6, 4.8, -3.2)
+light_color = Color(1, 0.74, 0.46, 1)
+light_energy = 2.4
+omni_range = 11.0
+omni_attenuation = 1.49
+
+[node name="Table" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.32, 0)
+mesh = SubResource("Base")
+
+[node name="CutEdge" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("Edge")
+
+[node name="Felt" type="MeshInstance3D" parent="."]
+mesh = SubResource("Cloth")
+
+[node name="Stitches" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+
+[node name="CatStand" type="MeshInstance3D" parent="."]
+position = Vector3(2.07, 0.185, -0.35)
+mesh = SubResource("CatStand")
+
+[node name="CatRug" type="MeshInstance3D" parent="."]
+position = Vector3(2.07, 0.38, -0.35)
+mesh = SubResource("CatRug")
+
+[node name="Cat" parent="." instance=ExtResource("2")]
+position = Vector3(2.07, 0.42, -0.35)
+scale = Vector3(1.32, 1.32, 1.32)
+
+[node name="ShelfFoot" type="MeshInstance3D" parent="."]
+position = Vector3(-1.82, 0.2, 0.15)
+mesh = SubResource("ShelfFoot")
+
+[node name="ShelfTop" type="MeshInstance3D" parent="."]
+position = Vector3(-1.82, 0.42, 0.15)
+mesh = SubResource("ShelfTop")
+
+[node name="ShelfFelt" type="MeshInstance3D" parent="."]
+position = Vector3(-1.82, 0.515, 0.15)
+mesh = SubResource("ShelfFelt")
+
+[node name="Exhibits" type="Node3D" parent="."]
+position = Vector3(-1.82, 0.546, 0.15)
+
+[node name="LanternLeft" parent="." instance=ExtResource("3")]
+position = Vector3(3.72, 0.03, 0.95)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="LanternRight" parent="." instance=ExtResource("3")]
+position = Vector3(-3.45, 0.03, 1.92)
+
+[node name="LeftFoliage" parent="." instance=ExtResource("7")]
+position = Vector3(3.75, 0.03, 2.38)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="RightFoliage" parent="." instance=ExtResource("7")]
+position = Vector3(-3.15, 0.03, 2.78)
+rotation_degrees = Vector3(0, -24, 0)
+scale = Vector3(0.79, 0.79, 0.79)
+
+[node name="Crate" parent="." instance=ExtResource("8")]
+position = Vector3(-0.35, 0.032, 2.05)
+rotation_degrees = Vector3(0, 155, 0)
+scale = Vector3(0.76, 0.76, 0.76)

@@ -7,6 +7,11 @@
 [ext_resource type="Resource" path="res://content/species/raccoon.tres" id="raccoon"]
 [ext_resource type="Resource" path="res://content/species/boar.tres" id="boar"]
 [ext_resource type="Resource" path="res://content/species/squirrel.tres" id="squirrel"]
+[ext_resource type="Script" path="res://scripts/social/request_def.gd" id="request"]
+[ext_resource type="Resource" path="res://content/dialogue/exhibition_security.tres" id="security"]
+[ext_resource type="Resource" path="res://content/dialogue/exhibition_rounds.tres" id="rounds"]
+[ext_resource type="Resource" path="res://content/dialogue/exhibition_inspect.tres" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/items/loot_bell.tscn" id="bell"]
 
 [sub_resource type="Resource" id="role_thief"]
 script = ExtResource("role")
@@ -63,6 +68,15 @@ routine_stops = Array[StringName]([&"archive", &"watch"])
 [resource]
 script = ExtResource("heist")
 id = &"night_exhibition"
+display_name = "Nocna wystawa"
+description = "Pod mosiężnym dzwonem zachował się znak dawnej poczty. Przynieś go kotu, zanim wystawa zostanie zamknięta."
+loot_id = &"loot.bell"
+loot_name = "Dzwon kuriera"
+loot_scene = ExtResource("bell")
+guard_id = &"guard"
+security = ExtResource("security")
+requests = Array[ExtResource("request")]([ExtResource("inspect"), ExtResource("rounds")])
+delivery_tip = "Dzwon jest na zapleczu. Poproś strażnika o oględziny dostawy w imieniu pracownicy."
 board = ExtResource("board")
 starting_body = &"raccoon"
 cast = Array[ExtResource("character")]([SubResource("body_raccoon"), SubResource("body_porter"), SubResource("body_employee"), SubResource("body_guard")])

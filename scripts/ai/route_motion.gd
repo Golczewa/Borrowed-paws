@@ -16,10 +16,10 @@ var _best_remaining: float
 var _stall_time: float
 
 
-func _init(actor: AnimalCharacter) -> void:
+func _init(actor: AnimalCharacter, agent_name: String = "OrderNavigationAgent") -> void:
 	body = actor
 	agent = NavigationAgent3D.new()
-	agent.name = "OrderNavigationAgent"
+	agent.name = agent_name
 	agent.path_desired_distance = ARRIVAL_DISTANCE
 	agent.target_desired_distance = ARRIVAL_DISTANCE
 	agent.path_max_distance = 0.65

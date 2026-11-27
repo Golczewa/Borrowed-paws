@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PawSecurity" format=3]
+[ext_resource type="Script" path="res://scripts/social/security_def.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/social/relationship_def.gd" id="relation"]
+
+[sub_resource type="Resource" id="shift"]
+script = ExtResource("relation")
+requester_id = &"courier"
+target_id = &"chief"
+trust = 35
+
+[resource]
+script = ExtResource("main")
+relationships = Array[ExtResource("relation")]([SubResource("shift")])
+witness_role_ids = Array[StringName]([&"supervisor", &"courier"])
+authorized_carrier_roles = Array[StringName]([&"courier"])
