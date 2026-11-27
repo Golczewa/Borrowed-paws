@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dr86h62q4qx7g" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://b0b46o5axbkvt" path="res://scenes/map/forest/forest.tscn" id="2_forest"]
+
+[node name="ForestPrototype" type="Node3D"]
+physics_interpolation_mode = 2
+
+[node name="Player" parent="." unique_id=1370020864 instance=ExtResource("1_player")]
+
+[node name="Level" parent="." unique_id=1082701690 instance=ExtResource("2_forest")]

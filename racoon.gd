@@ -7,7 +7,7 @@ func _ready() -> void:
 	weight = 1.0
 	push_force = 2.0
 
-func perform_special_action() -> void:
+func perform_special_action(_direction: Vector3) -> void:
 	if projectile_scene == null:
 		return
 		
@@ -21,7 +21,7 @@ func perform_special_action() -> void:
 		sprite.flip_h = false
 		
 	var proj := projectile_scene.instantiate()
-	get_tree().current_scene.add_child(proj)
+	get_parent().add_child(proj)
 	proj.global_position = global_position + Vector3(0.0, spawn_height_offset, 0.0) + aim_dir * 0.6
 	proj.direction = aim_dir
 	proj.shooter = self

@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/content/board_marker.gd" id="marker"]
+[ext_resource type="Script" path="res://scripts/ai/role_access_region.gd" id="zone"]
+[ext_resource type="Script" path="res://scripts/ai/navigation_gate.gd" id="gate"]
+[ext_resource type="Material" path="res://assets/materials/felt/forest_felt.tres" id="felt"]
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_torch.tscn" id="torch"]
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.44, 0.23, 0.11, 1)
+roughness = 0.94
+
+[sub_resource type="Environment" id="Night"]
+background_mode = 1
+background_color = Color(0.055, 0.078, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.65, 0.74, 0.90, 1)
+ambient_light_energy = 0.82
+
+[sub_resource type="BoxMesh" id="mesh_Floor"]
+size = Vector3(20,0.5,12)
+material = ExtResource("felt")
+
+[sub_resource type="BoxShape3D" id="shape_Floor"]
+size = Vector3(20,0.5,12)
+
+[sub_resource type="BoxMesh" id="mesh_Back"]
+size = Vector3(20,1,0.3)
+material = SubResource("Oak")
+
+[sub_resource type="BoxShape3D" id="shape_Back"]
+size = Vector3(20,8,0.3)
+
+[sub_resource type="BoxMesh" id="mesh_Front"]
+size = Vector3(20,0.45,0.3)
+material = SubResource("Oak")
+
+[sub_resource type="BoxShape3D" id="shape_Front"]
+size = Vector3(20,8,0.3)
+
+[sub_resource type="BoxMesh" id="mesh_Left"]
+size = Vector3(0.3,1,12)
+material = SubResource("Oak")
+
+[sub_resource type="BoxShape3D" id="shape_Left"]
+size = Vector3(0.3,8,12)
+
+[sub_resource type="BoxMesh" id="mesh_Right"]
+size = Vector3(0.3,1,12)
+material = SubResource("Oak")
+
+[sub_resource type="BoxShape3D" id="shape_Right"]
+size = Vector3(0.3,8,12)
+
+[sub_resource type="BoxMesh" id="mesh_DividerBack"]
+size = Vector3(0.3,1.35,4.5)
+material = SubResource("Oak")
+
+[sub_resource type="BoxShape3D" id="shape_DividerBack"]
+size = Vector3(0.3,1.35,4.5)
+
+[sub_resource type="BoxMesh" id="mesh_DividerFront"]
+size = Vector3(0.3,1.35,4.5)
+material = SubResource("Oak")
+
+[sub_resource type="BoxShape3D" id="shape_DividerFront"]
+size = Vector3(0.3,1.35,4.5)
+
+[sub_resource type="BoxMesh" id="mesh_Door"]
+size = Vector3(0.3,1.4,3)
+material = SubResource("Oak")
+
+[sub_resource type="BoxShape3D" id="shape_Door"]
+size = Vector3(0.3,1.4,3)
+
+[sub_resource type="NavigationMesh" id="nav_Hall"]
+vertices = PackedVector3Array(-9.25,0,-5.25, -9.25,0,5.25, 1.25,0,5.25, 1.25,0,-5.25)
+polygons = [PackedInt32Array(0,1,2,3)]
+
+[sub_resource type="NavigationMesh" id="nav_Staff"]
+vertices = PackedVector3Array(2.75,0,-5.25, 2.75,0,5.25, 9.25,0,5.25, 9.25,0,-5.25)
+polygons = [PackedInt32Array(0,1,2,3)]
+
+[node name="NightExhibition" type="Node3D"]
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Night")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-57,-30,0)
+light_color = Color(0.82,0.86,1,1)
+light_energy = 0.85
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1048577
+position = Vector3(0,-0.25,0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("mesh_Floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("shape_Floor")
+
+[node name="Back" type="StaticBody3D" parent="."]
+position = Vector3(0,0.5,6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Back"]
+mesh = SubResource("mesh_Back")
+
+[node name="Collision" type="CollisionShape3D" parent="Back"]
+shape = SubResource("shape_Back")
+
+[node name="Front" type="StaticBody3D" parent="."]
+position = Vector3(0,0.225,-6)
+
+[node name="Mesh" type="MeshInstance3D" parent="Front"]
+mesh = SubResource("mesh_Front")
+
+[node name="Collision" type="CollisionShape3D" parent="Front"]
+shape = SubResource("shape_Front")
+
+[node name="Left" type="StaticBody3D" parent="."]
+position = Vector3(-10,0.5,0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Left"]
+mesh = SubResource("mesh_Left")
+
+[node name="Collision" type="CollisionShape3D" parent="Left"]
+shape = SubResource("shape_Left")
+
+[node name="Right" type="StaticBody3D" parent="."]
+position = Vector3(10,0.5,0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Right"]
+mesh = SubResource("mesh_Right")
+
+[node name="Collision" type="CollisionShape3D" parent="Right"]
+shape = SubResource("shape_Right")
+
+[node name="DividerBack" type="StaticBody3D" parent="." groups=["climbable"]]
+position = Vector3(2,0.675,3.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="DividerBack"]
+mesh = SubResource("mesh_DividerBack")
+
+[node name="Collision" type="CollisionShape3D" parent="DividerBack"]
+shape = SubResource("shape_DividerBack")
+
+[node name="DividerFront" type="StaticBody3D" parent="."]
+position = Vector3(2,0.675,-3.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="DividerFront"]
+mesh = SubResource("mesh_DividerFront")
+
+[node name="Collision" type="CollisionShape3D" parent="DividerFront"]
+shape = SubResource("shape_DividerFront")
+
+[node name="Door" type="StaticBody3D" parent="."]
+position = Vector3(2,0.7,0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Door"]
+mesh = SubResource("mesh_Door")
+
+[node name="Collision" type="CollisionShape3D" parent="Door"]
+shape = SubResource("shape_Door")
+
+[node name="Hall" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("nav_Hall")
+
+[node name="Staff" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("nav_Staff")
+navigation_layers = 2
+script = ExtResource("zone")
+allowed_role_ids = Array[StringName]([&"guard", &"employee"])
+
+[node name="Passage" type="NavigationLink3D" parent="."]
+start_position = Vector3(1, 0, 0)
+end_position = Vector3(3, 0, 0)
+
+[node name="Gate" type="Node3D" parent="." node_paths=PackedStringArray("links","blocker","closed_visual")]
+script = ExtResource("gate")
+links = [NodePath("../Passage")]
+blocker = NodePath("../Door/Collision")
+closed_visual = NodePath("../Door/Mesh")
+
+[node name="raccoon" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"raccoon"
+position = Vector3(-4,0.02,0)
+
+[node name="porter" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"porter"
+position = Vector3(-2,0.02,0)
+
+[node name="employee" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"employee"
+position = Vector3(-4,0.02,2)
+
+[node name="guard" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"guard"
+position = Vector3(4,0.02,0)
+
+[node name="delivery" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"delivery"
+position = Vector3(0,0.02,2)
+
+[node name="foyer" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"foyer"
+position = Vector3(-5,0.02,2)
+
+[node name="desk" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"desk"
+position = Vector3(-6,0.02,-3)
+
+[node name="archive" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"archive"
+position = Vector3(6,0.02,2)
+
+[node name="watch" type="Marker3D" parent="."]
+script = ExtResource("marker")
+id = &"watch"
+position = Vector3(4,0.02,-3)
+
+[node name="Torch1" parent="." instance=ExtResource("torch")]
+position = Vector3(-8,0,4.7)
+
+[node name="Torch2" parent="." instance=ExtResource("torch")]
+position = Vector3(8,0,4.7)
+
+[node name="Torch3" parent="." instance=ExtResource("torch")]
+position = Vector3(2,0,4.8)
+
+[node name="StaffSign" type="Label3D" parent="."]
+position = Vector3(2, 1.65, 2.8)
+billboard = 1
+text = "Zaplecze\nPersonel i straż"
+font_size = 36

@@ -115,10 +115,11 @@ func _update_facing(delta: float) -> void:
 	facing.position = resting_position + topple_pivot - topple * topple_pivot + Vector3.UP * hop
 
 func _update_topple(delta: float) -> Basis:
-	var target := 0.0 if character.is_active_player else 1.0
-	var duration := STAND_DURATION if character.is_active_player else TOPPLE_DURATION
+	var should_stand := character.is_active_player or (character.heist_controlled and not character.detained)
+	var target := 0.0 if should_stand else 1.0
+	var duration := STAND_DURATION if should_stand else TOPPLE_DURATION
 	var previous_progress := topple_progress
-	if character.is_active_player or character.is_on_floor():
+	if should_stand or character.is_on_floor():
 		topple_progress = move_toward(topple_progress, target, delta / duration)
 	rebound_remaining = maxf(0.0, rebound_remaining - delta)
 	if previous_progress < 1.0 and topple_progress == 1.0:
