@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Gold"]
+albedo_color = Color(1, 0.72, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Cube"]
+material = SubResource("Gold")
+size = Vector3(0.44, 0.44, 0.44)
+
+[node name="Treasure" type="Node3D"]
+
+[node name="Cube" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.22, 0)
+rotation_degrees = Vector3(0, 25, 0)
+mesh = SubResource("Cube")

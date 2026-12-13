@@ -5,7 +5,8 @@
 [ext_resource type="Resource" path="res://content/heists/night_exhibition.tres" id="3"]
 [ext_resource type="Resource" path="res://content/heists/depot.tres" id="depot"]
 [ext_resource type="Resource" path="res://content/heists/sorting_office.tres" id="postal"]
+[ext_resource type="Resource" path="res://content/heists/founders_bell.tres" id="market"]
 
 [resource]
 script = ExtResource("1")
-heists = Array[ExtResource("2")]([ExtResource("3"), ExtResource("depot"), ExtResource("postal")])
+heists = Array[ExtResource("2")]([ExtResource("3"), ExtResource("depot"), ExtResource("postal"), ExtResource("market")])

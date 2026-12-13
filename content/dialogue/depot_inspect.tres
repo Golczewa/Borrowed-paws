@@ -2,6 +2,8 @@
 [ext_resource type="Script" path="res://scripts/social/request_def.gd" id="main"]
 [ext_resource type="Script" path="res://scripts/social/request_variant.gd" id="v"]
 
+[ext_resource type="Resource" path="res://content/conversations/short_request.dtl" id="timeline"]
+
 [sub_resource type="Resource" id="alarm"]
 script = ExtResource("v")
 id = &"on_alert"
@@ -28,6 +30,7 @@ id = &"refused"
 text = "Przyślij ładowacza z listą przewozową."
 
 [resource]
+dialogue = ExtResource("timeline")
 script = ExtResource("main")
 id = &"inspect"
 display_name = "Przelicz dostawę"

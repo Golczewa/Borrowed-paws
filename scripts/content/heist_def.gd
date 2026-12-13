@@ -18,3 +18,4 @@ extends Resource
 @export var discoveries: Array[StringName]
 @export var preparation_ids: Array[StringName] = [&"info", &"crate", &"side"]
 @export_multiline var delivery_tip: String
+@export var report_dialogue: DialogicTimeline

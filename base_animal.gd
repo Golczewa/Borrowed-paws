@@ -27,6 +27,8 @@ extends CharacterBody3D
 		is_active_player = value
 
 var heist_controlled: bool = false
+# A captive follows the escort even while the player still occupies this body.
+var is_escorted := false
 var detained: bool = false:
 	set(value):
 		if value and not detained:
@@ -39,23 +41,21 @@ var detained: bool = false:
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _ai_direction: Vector3 = Vector3.ZERO
+var _primary_blocked_frame := -1
 
 func _physics_process(delta: float) -> void:
-	if not detained and _is_motion_suspended():
-		return
-
 	var direction := Vector3.ZERO
 	var jump_pressed := false
 	var action_pressed := false
 	if detained:
 		velocity.x = 0.0
 		velocity.z = 0.0
-	elif is_active_player:
+	elif is_active_player and not is_escorted:
 		direction = _get_input_direction()
 		jump_pressed = Input.is_action_just_pressed("jump")
-		action_pressed = Input.is_action_just_pressed("action_primary")
+		action_pressed = Engine.get_physics_frames() != _primary_blocked_frame and Input.is_action_just_pressed("action_primary")
 	else:
-		direction = _get_passive_direction()
+		direction = _ai_direction if heist_controlled else Vector3.ZERO
 
 	_apply_movement_intent(direction, jump_pressed, action_pressed, delta)
 	var velocity_before_move := velocity
@@ -66,11 +66,9 @@ func _physics_process(delta: float) -> void:
 func set_ai_direction(direction: Vector3) -> void:
 	_ai_direction = Vector3.ZERO if detained else Vector3(direction.x, 0.0, direction.z).limit_length(1.0)
 
-func _get_passive_direction() -> Vector3:
-	return _ai_direction if heist_controlled else Vector3.ZERO
 
-func _is_motion_suspended() -> bool:
-	return false
+func suppress_primary_action_for_frame() -> void:
+	_primary_blocked_frame = Engine.get_physics_frames()
 
 func _stop_intent() -> void:
 	set_ai_direction(Vector3.ZERO)

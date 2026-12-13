@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/social/request_def.gd" id="request"]
 [ext_resource type="Script" path="res://scripts/social/request_variant.gd" id="variant"]
 
+[ext_resource type="Resource" path="res://content/conversations/short_request.dtl" id="timeline"]
+
 [sub_resource type="Resource" id="check_suspect"]
 script = ExtResource("variant")
 id = &"exhibition.inspect.check"
@@ -30,6 +32,7 @@ id = &"exhibition.inspect.refuse"
 text = "Sprawy dostawy załatwiam z nocną zmianą."
 
 [resource]
+dialogue = ExtResource("timeline")
 script = ExtResource("request")
 id = &"inspect_delivery"
 display_name = "Sprawdź dostawę"

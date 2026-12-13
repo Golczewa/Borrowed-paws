@@ -1,0 +1,1470 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/heists/market/blockout_house.tscn" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/heists/market/blockout_gable_house.tscn" id="gable"]
+[ext_resource type="Script" path="res://scenes/heists/market/occlusion_panel.gd" id="fade"]
+[ext_resource type="Material" path="res://scenes/heists/market/market_paving.tres" id="square"]
+
+[sub_resource type="StandardMaterial3D" id="Street"]
+albedo_color = Color(0.44, 0.43, 0.39, 1)
+roughness = 1
+
+[sub_resource type="BoxShape3D" id="Footprint1"]
+size = Vector3(6.5, 4.6, 5.4)
+
+[sub_resource type="BoxShape3D" id="Footprint2"]
+size = Vector3(6, 4, 4.8)
+
+[sub_resource type="BoxShape3D" id="Footprint3"]
+size = Vector3(6.4, 4.6, 5.2)
+
+[sub_resource type="BoxShape3D" id="Footprint4"]
+size = Vector3(6.9, 3.7, 5)
+
+[sub_resource type="BoxShape3D" id="Footprint5"]
+size = Vector3(7, 3.3, 4.8)
+
+[sub_resource type="BoxShape3D" id="Footprint6"]
+size = Vector3(5.9, 4.1, 5)
+
+[sub_resource type="BoxShape3D" id="Footprint7"]
+size = Vector3(7.4, 3.8, 5)
+
+[sub_resource type="BoxShape3D" id="Footprint8"]
+size = Vector3(6.4, 3.2, 5)
+
+[sub_resource type="BoxShape3D" id="Footprint9"]
+size = Vector3(6.1, 4.4, 5.6)
+
+[sub_resource type="BoxShape3D" id="Footprint10"]
+size = Vector3(7.3, 4.3, 5.2)
+
+[sub_resource type="BoxShape3D" id="Footprint11"]
+size = Vector3(5.5, 5.6, 5.2)
+
+[sub_resource type="BoxShape3D" id="Footprint12"]
+size = Vector3(6.8, 4.6, 5.4)
+
+[sub_resource type="BoxShape3D" id="Footprint13"]
+size = Vector3(6, 5.6, 5.8)
+
+[sub_resource type="BoxShape3D" id="Footprint14"]
+size = Vector3(6.2, 4.3, 5.1)
+
+[sub_resource type="BoxShape3D" id="Footprint15"]
+size = Vector3(5.8, 4.8, 5)
+
+[sub_resource type="BoxShape3D" id="Footprint16"]
+size = Vector3(5.6, 4.2, 5.2)
+
+[sub_resource type="BoxShape3D" id="Footprint17"]
+size = Vector3(6.4, 4.1, 5.2)
+
+[sub_resource type="BoxShape3D" id="Footprint18"]
+size = Vector3(5.6, 5.8, 5.3)
+
+[sub_resource type="BoxShape3D" id="Footprint19"]
+size = Vector3(6.9, 4.2, 5)
+
+[sub_resource type="BoxShape3D" id="Footprint20"]
+size = Vector3(5.8, 5.1, 5.2)
+
+[sub_resource type="BoxShape3D" id="Footprint21"]
+size = Vector3(6, 4.7, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint22"]
+size = Vector3(7.3, 6.1, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint23"]
+size = Vector3(6.8, 3.8, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint24"]
+size = Vector3(6, 5.6, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint25"]
+size = Vector3(7.3, 4.7, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint26"]
+size = Vector3(6.8, 6.1, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint27"]
+size = Vector3(6, 3.8, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint28"]
+size = Vector3(7.3, 5.6, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint29"]
+size = Vector3(6, 6.1, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint30"]
+size = Vector3(7.3, 3.8, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint31"]
+size = Vector3(6.8, 5.6, 6.7)
+
+[sub_resource type="BoxShape3D" id="Footprint32"]
+size = Vector3(6.4, 4.2, 5.7)
+
+[sub_resource type="BoxShape3D" id="Footprint33"]
+size = Vector3(7.2, 5.8, 5.7)
+
+[sub_resource type="BoxShape3D" id="Footprint34"]
+size = Vector3(6.4, 4.8, 5.7)
+
+[sub_resource type="BoxShape3D" id="Footprint35"]
+size = Vector3(6.4, 6.6, 5.7)
+
+[sub_resource type="BoxShape3D" id="Footprint36"]
+size = Vector3(7.2, 4.2, 5.7)
+
+[sub_resource type="BoxShape3D" id="Footprint37"]
+size = Vector3(6.4, 5.8, 5.7)
+
+[sub_resource type="BoxShape3D" id="Footprint38"]
+size = Vector3(7.2, 6.6, 5.7)
+
+[sub_resource type="BoxShape3D" id="Footprint39"]
+size = Vector3(7.2, 3.5, 5.8)
+
+[sub_resource type="BoxShape3D" id="Footprint40"]
+size = Vector3(7, 4.2, 5.8)
+
+[sub_resource type="BoxShape3D" id="Footprint41"]
+size = Vector3(7.1, 3.2, 5.8)
+
+[sub_resource type="StandardMaterial3D" id="PassageStone"]
+albedo_color = Color(0.62, 0.58, 0.51, 1)
+
+[sub_resource type="BoxMesh" id="PassagePillar"]
+material = SubResource("PassageStone")
+size = Vector3(0.7, 3.1, 1.65)
+
+[sub_resource type="BoxShape3D" id="PillarHull"]
+size = Vector3(0.7, 3.1, 1.65)
+
+[sub_resource type="BoxMesh" id="Gallery"]
+material = SubResource("PassageStone")
+size = Vector3(6.3, 1.0, 1.8)
+
+[sub_resource type="BoxShape3D" id="GalleryHull"]
+size = Vector3(6.3, 1.0, 1.8)
+
+[node name="MarketDistrict" type="Node3D"]
+
+[node name="Streets" type="Node3D" parent="."]
+
+[node name="MarketSquare" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.008, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-16.4, 1.2, -10, 4.5, -5.6, 5, -3.4, 9.1, 2.3, 9.8, 5.6, 5.5, 13.1, 3.3, 15.3, 0, 12.1, -7, 4.4, -7.7, -8.8, -7.7, -15.3, -4.4)
+depth = 0.04
+material = ExtResource("square")
+
+[node name="CrossMarketStreet" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.004, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-76, -1, -34, 1, -17, 1.7, 12, 1.5, 32, -1, 76, 1, 76, -3, 32, -5, 12, -2.8, -17, -2.8, -34, -3, -76, -5)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="BellLane" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.009, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-4, 44, 1, 26, 1, 18, -3, 9, -4, 3, 1, 3, 1, 8, 5, 18, 5, 26, 0, 44)
+depth = 0.04
+material = ExtResource("square")
+
+[node name="FestivalPassage" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.009, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-3.1, -5, -3, -15, -3.5, -20, 1.1, -21, 1.15, -15, 1.25, -5)
+depth = 0.04
+material = ExtResource("square")
+
+[node name="UpperStreet" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.005, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-73, -21, -39, -19, -18, -18, -2, -16.5, 16, -17, 35, -20, 73, -20, 73, -24, 35, -24, 16, -21.5, -2, -21, -18, -22, -39, -23, -73, -25)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="WestLane" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.007, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(13, -4, 13.7, -13, 15.5, -18, 13.5, -23, 13, -28, 16.8, -28, 18.2, -23, 19, -18, 17, -13, 17, -4)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="EastLane" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.0075, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-18.2, 0.5, -16, -6, -15, -14, -18.5, -22, -19.2, -30, -15, -30, -14, -22, -11.1, -14, -12.4, -5, -14.2, 0.5)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="YardLane" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.0055, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-76, 19, -30, 17, -12, 13.4, 6, 14.6, 26, 14.2, 73, 17, 73, 13, 26, 10.4, 6, 11.1, -12, 10.5, -30, 13, -76, 15)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="BackLane" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.006, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-70, -30, -32, -29, -14, -27.8, 5, -29, 28, -28, 69, -30, 69, -34, 28, -32, 5, -33, -14, -31.7, -32, -33, -70, -34)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="EastServiceLane" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.0065, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(-21, 16, -21, 2, -23.5, -6, -26, -19, -24, -33, -28, -33, -30, -19, -27.5, -6, -25, 2, -25, 16)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="WestServiceLane" type="CSGPolygon3D" parent="Streets"]
+position = Vector3(0, 0.0065, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+polygon = PackedVector2Array(21, 16, 21, 2, 23.5, -6, 26, -19, 24, -33, 28, -33, 30, -19, 27.5, -6, 25, 2, 25, 16)
+depth = 0.04
+material = SubResource("Street")
+
+[node name="MarketFrontages" type="Node3D" parent="."]
+
+[node name="WestCorner" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(20.8, 0, 9)
+rotation_degrees = Vector3(0, 7, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/WestCorner"]
+position = Vector3(0, 2.3, 0)
+shape = SubResource("Footprint1")
+
+[node name="Mass" parent="MarketFrontages/WestCorner" instance=ExtResource("gable")]
+scale = Vector3(1.083, 1.278, 1.08)
+script = ExtResource("fade")
+
+[node name="WestCourt" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(21.8, 0, 14.5)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/WestCourt"]
+position = Vector3(0, 2, 0)
+shape = SubResource("Footprint2")
+
+[node name="Mass" parent="MarketFrontages/WestCourt" instance=ExtResource("house")]
+scale = Vector3(1, 1.111, 0.96)
+script = ExtResource("fade")
+
+[node name="EastCorner" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(-19.9, 0, 8.8)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/EastCorner"]
+position = Vector3(0, 2.3, 0)
+shape = SubResource("Footprint3")
+
+[node name="Mass" parent="MarketFrontages/EastCorner" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.278, 1.04)
+script = ExtResource("fade")
+
+[node name="EastCourt" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(-21, 0, 14.7)
+rotation_degrees = Vector3(0, -6, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/EastCourt"]
+position = Vector3(0, 1.85, 0)
+shape = SubResource("Footprint4")
+
+[node name="Mass" parent="MarketFrontages/EastCourt" instance=ExtResource("gable")]
+scale = Vector3(1.15, 1.028, 1)
+script = ExtResource("fade")
+
+[node name="YardWest" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(12.3, 0, -17.8)
+rotation_degrees = Vector3(0, 174, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/YardWest"]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("Footprint5")
+
+[node name="Mass" parent="MarketFrontages/YardWest" instance=ExtResource("house")]
+scale = Vector3(1.167, 0.917, 0.96)
+script = ExtResource("fade")
+
+[node name="YardWestAnnex" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(19, 0, -18.4)
+rotation_degrees = Vector3(0, 174, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/YardWestAnnex"]
+position = Vector3(0, 2.05, 0)
+shape = SubResource("Footprint6")
+
+[node name="Mass" parent="MarketFrontages/YardWestAnnex" instance=ExtResource("house")]
+scale = Vector3(0.983, 1.139, 1)
+script = ExtResource("fade")
+
+[node name="YardEast" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(-10.2, 0, -18.8)
+rotation_degrees = Vector3(0, 185, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/YardEast"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Footprint7")
+
+[node name="Mass" parent="MarketFrontages/YardEast" instance=ExtResource("gable")]
+scale = Vector3(1.233, 1.056, 1)
+script = ExtResource("fade")
+
+[node name="YardEastAnnex" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(-17.3, 0, -19.6)
+rotation_degrees = Vector3(0, 185, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/YardEastAnnex"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Footprint8")
+
+[node name="Mass" parent="MarketFrontages/YardEastAnnex" instance=ExtResource("house")]
+scale = Vector3(1.067, 0.889, 1)
+script = ExtResource("fade")
+
+[node name="WestCabinetMaker" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(26.8, 0, -6)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/WestCabinetMaker"]
+position = Vector3(0, 2.2, 0)
+shape = SubResource("Footprint9")
+
+[node name="Mass" parent="MarketFrontages/WestCabinetMaker" instance=ExtResource("house")]
+scale = Vector3(1.017, 1.222, 1.12)
+script = ExtResource("fade")
+
+[node name="EastCabinetMaker" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(-26.8, 0, -5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/EastCabinetMaker"]
+position = Vector3(0, 2.15, 0)
+shape = SubResource("Footprint10")
+
+[node name="Mass" parent="MarketFrontages/EastCabinetMaker" instance=ExtResource("gable")]
+scale = Vector3(1.217, 1.194, 1.04)
+script = ExtResource("fade")
+
+[node name="NorthWestCorner" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(29.2, 0, 9.9)
+rotation_degrees = Vector3(0, 95, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/NorthWestCorner"]
+position = Vector3(0, 2.8, 0)
+shape = SubResource("Footprint11")
+
+[node name="Mass" parent="MarketFrontages/NorthWestCorner" instance=ExtResource("house")]
+scale = Vector3(0.917, 1.556, 1.04)
+script = ExtResource("fade")
+
+[node name="NorthEastCorner" type="StaticBody3D" parent="MarketFrontages"]
+position = Vector3(-30, 0, 11.1)
+rotation_degrees = Vector3(0, -95, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="MarketFrontages/NorthEastCorner"]
+position = Vector3(0, 2.3, 0)
+shape = SubResource("Footprint12")
+
+[node name="Mass" parent="MarketFrontages/NorthEastCorner" instance=ExtResource("house")]
+scale = Vector3(1.133, 1.278, 1.08)
+script = ExtResource("fade")
+
+[node name="UpperQuarter" type="Node3D" parent="."]
+
+[node name="CoveredPassage" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(-16.6, 0, 25.2)
+
+[node name="LeftHull" type="CollisionShape3D" parent="UpperQuarter/CoveredPassage"]
+position = Vector3(-2.8, 1.55, 0)
+shape = SubResource("PillarHull")
+
+[node name="RightHull" type="CollisionShape3D" parent="UpperQuarter/CoveredPassage"]
+position = Vector3(2.8, 1.55, 0)
+shape = SubResource("PillarHull")
+
+[node name="OverheadHull" type="CollisionShape3D" parent="UpperQuarter/CoveredPassage"]
+position = Vector3(0, 3.6, 0)
+shape = SubResource("GalleryHull")
+
+[node name="Arcade" type="Node3D" parent="UpperQuarter/CoveredPassage"]
+script = ExtResource("fade")
+
+[node name="WestPillar" type="MeshInstance3D" parent="UpperQuarter/CoveredPassage/Arcade"]
+position = Vector3(-2.8, 1.55, 0)
+mesh = SubResource("PassagePillar")
+
+[node name="EastPillar" type="MeshInstance3D" parent="UpperQuarter/CoveredPassage/Arcade"]
+position = Vector3(2.8, 1.55, 0)
+mesh = SubResource("PassagePillar")
+
+[node name="Lintel" type="MeshInstance3D" parent="UpperQuarter/CoveredPassage/Arcade"]
+position = Vector3(0, 3.6, 0)
+mesh = SubResource("Gallery")
+
+[node name="ClockLaneCorner" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(2.7, 0, 24.3)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/ClockLaneCorner"]
+position = Vector3(0, 2.8, 0)
+shape = SubResource("Footprint13")
+
+[node name="Mass" parent="UpperQuarter/ClockLaneCorner" instance=ExtResource("gable")]
+scale = Vector3(1, 1.556, 1.16)
+script = ExtResource("fade")
+
+[node name="Binder" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(-3.7, 0, 24.1)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/Binder"]
+position = Vector3(0, 2.15, 0)
+shape = SubResource("Footprint14")
+
+[node name="Mass" parent="UpperQuarter/Binder" instance=ExtResource("house")]
+scale = Vector3(1.033, 1.194, 1.02)
+script = ExtResource("fade")
+
+[node name="CourtyardHouse" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(-10.1, 0, 24.7)
+rotation_degrees = Vector3(0, -4, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/CourtyardHouse"]
+position = Vector3(0, 2.4, 0)
+shape = SubResource("Footprint15")
+
+[node name="Mass" parent="UpperQuarter/CourtyardHouse" instance=ExtResource("gable")]
+scale = Vector3(0.967, 1.333, 1)
+script = ExtResource("fade")
+
+[node name="NarrowHouse" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(9, 0, 24.4)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/NarrowHouse"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint16")
+
+[node name="Mass" parent="UpperQuarter/NarrowHouse" instance=ExtResource("house")]
+scale = Vector3(0.933, 1.167, 1.04)
+script = ExtResource("fade")
+
+[node name="UpperEast" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(-23.2, 0, 25.3)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/UpperEast"]
+position = Vector3(0, 2.05, 0)
+shape = SubResource("Footprint17")
+
+[node name="Mass" parent="UpperQuarter/UpperEast" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.139, 1.04)
+script = ExtResource("fade")
+
+[node name="UpperEastEnd" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(-29.4, 0, 26.2)
+rotation_degrees = Vector3(0, 4, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/UpperEastEnd"]
+position = Vector3(0, 2.9, 0)
+shape = SubResource("Footprint18")
+
+[node name="Mass" parent="UpperQuarter/UpperEastEnd" instance=ExtResource("house")]
+scale = Vector3(0.933, 1.611, 1.06)
+script = ExtResource("fade")
+
+[node name="UpperWest" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(21.8, 0, 25.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/UpperWest"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint19")
+
+[node name="Mass" parent="UpperQuarter/UpperWest" instance=ExtResource("house")]
+scale = Vector3(1.15, 1.167, 1)
+script = ExtResource("fade")
+
+[node name="UpperWestEnd" type="StaticBody3D" parent="UpperQuarter"]
+position = Vector3(28.4, 0, 25.6)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="UpperQuarter/UpperWestEnd"]
+position = Vector3(0, 2.55, 0)
+shape = SubResource("Footprint20")
+
+[node name="Mass" parent="UpperQuarter/UpperWestEnd" instance=ExtResource("gable")]
+scale = Vector3(0.967, 1.417, 1.04)
+script = ExtResource("fade")
+
+[node name="OuterBlocks" type="Node3D" parent="."]
+
+[node name="East1" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-34.4, 0, -21)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East1"]
+position = Vector3(0, 2.35, 0)
+shape = SubResource("Footprint21")
+
+[node name="Mass" parent="OuterBlocks/East1" instance=ExtResource("house")]
+scale = Vector3(1, 1.306, 1.34)
+script = ExtResource("fade")
+
+[node name="East2" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-33.7, 0, -14)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East2"]
+position = Vector3(0, 3.05, 0)
+shape = SubResource("Footprint22")
+
+[node name="Mass" parent="OuterBlocks/East2" instance=ExtResource("house")]
+scale = Vector3(1.217, 1.694, 1.34)
+script = ExtResource("fade")
+
+[node name="East3" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-34.25, 0, -6.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East3"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Footprint23")
+
+[node name="Mass" parent="OuterBlocks/East3" instance=ExtResource("gable")]
+scale = Vector3(1.133, 1.056, 1.34)
+script = ExtResource("fade")
+
+[node name="East4" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-34.4, 0, 0.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East4"]
+position = Vector3(0, 2.8, 0)
+shape = SubResource("Footprint24")
+
+[node name="Mass" parent="OuterBlocks/East4" instance=ExtResource("house")]
+scale = Vector3(1, 1.556, 1.34)
+script = ExtResource("fade")
+
+[node name="East5" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-33.7, 0, 8.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East5"]
+position = Vector3(0, 2.35, 0)
+shape = SubResource("Footprint25")
+
+[node name="Mass" parent="OuterBlocks/East5" instance=ExtResource("house")]
+scale = Vector3(1.217, 1.306, 1.34)
+script = ExtResource("fade")
+
+[node name="East6" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-34.25, 0, 15.7)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East6"]
+position = Vector3(0, 3.05, 0)
+shape = SubResource("Footprint26")
+
+[node name="Mass" parent="OuterBlocks/East6" instance=ExtResource("house")]
+scale = Vector3(1.133, 1.694, 1.34)
+script = ExtResource("fade")
+
+[node name="East7" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-34.4, 0, 23.8)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East7"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Footprint27")
+
+[node name="Mass" parent="OuterBlocks/East7" instance=ExtResource("house")]
+scale = Vector3(1, 1.056, 1.34)
+script = ExtResource("fade")
+
+[node name="East8" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-33.7, 0, 31.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/East8"]
+position = Vector3(0, 2.8, 0)
+shape = SubResource("Footprint28")
+
+[node name="Mass" parent="OuterBlocks/East8" instance=ExtResource("house")]
+scale = Vector3(1.217, 1.556, 1.34)
+script = ExtResource("fade")
+
+[node name="West1" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(34.4, 0, -21)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West1"]
+position = Vector3(0, 3.05, 0)
+shape = SubResource("Footprint29")
+
+[node name="Mass" parent="OuterBlocks/West1" instance=ExtResource("house")]
+scale = Vector3(1, 1.694, 1.34)
+script = ExtResource("fade")
+
+[node name="West2" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(33.7, 0, -14)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West2"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Footprint30")
+
+[node name="Mass" parent="OuterBlocks/West2" instance=ExtResource("house")]
+scale = Vector3(1.217, 1.056, 1.34)
+script = ExtResource("fade")
+
+[node name="West3" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(34.25, 0, -6.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West3"]
+position = Vector3(0, 2.8, 0)
+shape = SubResource("Footprint31")
+
+[node name="Mass" parent="OuterBlocks/West3" instance=ExtResource("house")]
+scale = Vector3(1.133, 1.556, 1.34)
+script = ExtResource("fade")
+
+[node name="West4" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(34.4, 0, 0.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West4"]
+position = Vector3(0, 2.35, 0)
+shape = SubResource("Footprint21")
+
+[node name="Mass" parent="OuterBlocks/West4" instance=ExtResource("house")]
+scale = Vector3(1, 1.306, 1.34)
+script = ExtResource("fade")
+
+[node name="West5" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(33.7, 0, 8.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West5"]
+position = Vector3(0, 3.05, 0)
+shape = SubResource("Footprint22")
+
+[node name="Mass" parent="OuterBlocks/West5" instance=ExtResource("house")]
+scale = Vector3(1.217, 1.694, 1.34)
+script = ExtResource("fade")
+
+[node name="West6" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(34.25, 0, 15.7)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West6"]
+position = Vector3(0, 1.9, 0)
+shape = SubResource("Footprint23")
+
+[node name="Mass" parent="OuterBlocks/West6" instance=ExtResource("gable")]
+scale = Vector3(1.133, 1.056, 1.34)
+script = ExtResource("fade")
+
+[node name="West7" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(34.4, 0, 23.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West7"]
+position = Vector3(0, 2.8, 0)
+shape = SubResource("Footprint24")
+
+[node name="Mass" parent="OuterBlocks/West7" instance=ExtResource("house")]
+scale = Vector3(1, 1.556, 1.34)
+script = ExtResource("fade")
+
+[node name="West8" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(33.7, 0, 31.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/West8"]
+position = Vector3(0, 2.35, 0)
+shape = SubResource("Footprint25")
+
+[node name="Mass" parent="OuterBlocks/West8" instance=ExtResource("house")]
+scale = Vector3(1.217, 1.306, 1.34)
+script = ExtResource("fade")
+
+[node name="North1" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-29, 0, 35.6)
+rotation_degrees = Vector3(0, -2, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North1"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint32")
+
+[node name="Mass" parent="OuterBlocks/North1" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.167, 1.14)
+script = ExtResource("fade")
+
+[node name="North2" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-21.7, 0, 35)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North2"]
+position = Vector3(0, 2.9, 0)
+shape = SubResource("Footprint33")
+
+[node name="Mass" parent="OuterBlocks/North2" instance=ExtResource("gable")]
+scale = Vector3(1.2, 1.611, 1.14)
+script = ExtResource("fade")
+
+[node name="North3" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-14.8, 0, 35.8)
+rotation_degrees = Vector3(0, 2, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North3"]
+position = Vector3(0, 2.4, 0)
+shape = SubResource("Footprint34")
+
+[node name="Mass" parent="OuterBlocks/North3" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.333, 1.14)
+script = ExtResource("fade")
+
+[node name="North4" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-7.6, 0, 35.6)
+rotation_degrees = Vector3(0, -2, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North4"]
+position = Vector3(0, 3.3, 0)
+shape = SubResource("Footprint35")
+
+[node name="Mass" parent="OuterBlocks/North4" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.833, 1.14)
+script = ExtResource("fade")
+
+[node name="North5" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-0.6, 0, 35)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North5"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint36")
+
+[node name="Mass" parent="OuterBlocks/North5" instance=ExtResource("gable")]
+scale = Vector3(1.2, 1.167, 1.14)
+script = ExtResource("fade")
+
+[node name="North6" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(6.4, 0, 35.8)
+rotation_degrees = Vector3(0, 2, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North6"]
+position = Vector3(0, 2.9, 0)
+shape = SubResource("Footprint37")
+
+[node name="Mass" parent="OuterBlocks/North6" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.611, 1.14)
+script = ExtResource("fade")
+
+[node name="North7" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(14.1, 0, 35.6)
+rotation_degrees = Vector3(0, -2, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North7"]
+position = Vector3(0, 2.4, 0)
+shape = SubResource("Footprint34")
+
+[node name="Mass" parent="OuterBlocks/North7" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.333, 1.14)
+script = ExtResource("fade")
+
+[node name="North8" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(21.6, 0, 35)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North8"]
+position = Vector3(0, 3.3, 0)
+shape = SubResource("Footprint38")
+
+[node name="Mass" parent="OuterBlocks/North8" instance=ExtResource("house")]
+scale = Vector3(1.2, 1.833, 1.14)
+script = ExtResource("fade")
+
+[node name="North9" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(28.6, 0, 35.8)
+rotation_degrees = Vector3(0, 2, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/North9"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint32")
+
+[node name="Mass" parent="OuterBlocks/North9" instance=ExtResource("house")]
+scale = Vector3(1.067, 1.167, 1.14)
+script = ExtResource("fade")
+
+[node name="South1" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-26, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South1"]
+position = Vector3(0, 1.75, 0)
+shape = SubResource("Footprint39")
+
+[node name="Mass" parent="OuterBlocks/South1" instance=ExtResource("house")]
+scale = Vector3(1.2, 0.972, 1.16)
+script = ExtResource("fade")
+
+[node name="South2" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-18.2, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South2"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint40")
+
+[node name="Mass" parent="OuterBlocks/South2" instance=ExtResource("house")]
+scale = Vector3(1.167, 1.167, 1.16)
+script = ExtResource("fade")
+
+[node name="South3" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-10.6, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South3"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Footprint41")
+
+[node name="Mass" parent="OuterBlocks/South3" instance=ExtResource("gable")]
+scale = Vector3(1.183, 0.889, 1.16)
+script = ExtResource("fade")
+
+[node name="South4" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(-3.3, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South4"]
+position = Vector3(0, 1.75, 0)
+shape = SubResource("Footprint39")
+
+[node name="Mass" parent="OuterBlocks/South4" instance=ExtResource("house")]
+scale = Vector3(1.2, 0.972, 1.16)
+script = ExtResource("fade")
+
+[node name="South5" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(4, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South5"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint40")
+
+[node name="Mass" parent="OuterBlocks/South5" instance=ExtResource("house")]
+scale = Vector3(1.167, 1.167, 1.16)
+script = ExtResource("fade")
+
+[node name="South6" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(11.6, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South6"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("Footprint41")
+
+[node name="Mass" parent="OuterBlocks/South6" instance=ExtResource("house")]
+scale = Vector3(1.183, 0.889, 1.16)
+script = ExtResource("fade")
+
+[node name="South7" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(19, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South7"]
+position = Vector3(0, 1.75, 0)
+shape = SubResource("Footprint39")
+
+[node name="Mass" parent="OuterBlocks/South7" instance=ExtResource("house")]
+scale = Vector3(1.2, 0.972, 1.16)
+script = ExtResource("fade")
+
+[node name="South8" type="StaticBody3D" parent="OuterBlocks"]
+position = Vector3(26.4, 0, -23.9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Footprint" type="CollisionShape3D" parent="OuterBlocks/South8"]
+position = Vector3(0, 2.1, 0)
+shape = SubResource("Footprint40")
+
+[node name="Mass" parent="OuterBlocks/South8" instance=ExtResource("house")]
+scale = Vector3(1.167, 1.167, 1.16)
+script = ExtResource("fade")
+
+[node name="DistantRoofs" type="Node3D" parent="."]
+
+[node name="Row1House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-67.2, 0, 42)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1, 1.5, 1.12)
+
+[node name="Row1House2" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-60.2, 0, 43.2)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.217, 2.111, 1.22)
+
+[node name="Row1House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-53.2, 0, 41.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.1, 1.333, 1.16)
+
+[node name="Row1House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-46.2, 0, 42.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.167, 1.75, 1.12)
+
+[node name="Row1House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-37.1, 0, 42)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 1.889, 1.22)
+
+[node name="Row1House6" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-30.1, 0, 43.2)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.217, 1.5, 1.16)
+
+[node name="Row1House7" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-23.1, 0, 41.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.1, 2.111, 1.12)
+
+[node name="Row1House8" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-16.1, 0, 42.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.167, 1.333, 1.22)
+
+[node name="Row1House9" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-7, 0, 42)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1, 1.75, 1.16)
+
+[node name="Row1House10" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(0, 0, 43.2)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.217, 1.889, 1.12)
+
+[node name="Row1House11" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(7, 0, 41.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.1, 1.5, 1.22)
+
+[node name="Row1House12" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(14, 0, 42.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.167, 2.111, 1.16)
+
+[node name="Row1House13" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(23.1, 0, 42)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1, 1.333, 1.12)
+
+[node name="Row1House14" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(30.1, 0, 43.2)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.217, 1.75, 1.22)
+
+[node name="Row1House15" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(37.1, 0, 41.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.1, 1.889, 1.16)
+
+[node name="Row1House16" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(44.1, 0, 42.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.167, 1.5, 1.12)
+
+[node name="Row1House17" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(53.2, 0, 42)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 2.111, 1.22)
+
+[node name="Row1House18" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(60.2, 0, 43.2)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.217, 1.333, 1.16)
+
+[node name="Row1House19" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(67.2, 0, 41.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.1, 1.75, 1.12)
+
+[node name="Row2House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-64.6, 0, 52)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.217, 1.472, 1.12)
+
+[node name="Row2House2" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-57.6, 0, 53.2)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.1, 1.889, 1.22)
+
+[node name="Row2House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-50.6, 0, 51.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.167, 2.028, 1.16)
+
+[node name="Row2House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-43.6, 0, 52.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1, 1.639, 1.12)
+
+[node name="Row2House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-34.5, 0, 52)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.217, 2.25, 1.22)
+
+[node name="Row2House6" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-27.5, 0, 53.2)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.1, 1.472, 1.16)
+
+[node name="Row2House7" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-20.5, 0, 51.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.167, 1.889, 1.12)
+
+[node name="Row2House8" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-13.5, 0, 52.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 2.028, 1.22)
+
+[node name="Row2House9" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-4.4, 0, 52)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.217, 1.639, 1.16)
+
+[node name="Row2House10" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(2.6, 0, 53.2)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.1, 2.25, 1.12)
+
+[node name="Row2House11" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(9.6, 0, 51.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.167, 1.472, 1.22)
+
+[node name="Row2House12" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(16.6, 0, 52.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1, 1.889, 1.16)
+
+[node name="Row2House13" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(25.7, 0, 52)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.217, 2.028, 1.12)
+
+[node name="Row2House14" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(32.7, 0, 53.2)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.1, 1.639, 1.22)
+
+[node name="Row2House15" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(39.7, 0, 51.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.167, 2.25, 1.16)
+
+[node name="Row2House16" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(46.7, 0, 52.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1, 1.472, 1.12)
+
+[node name="Row2House17" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(55.8, 0, 52)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.217, 1.889, 1.22)
+
+[node name="Row2House18" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(62.8, 0, 53.2)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.1, 2.028, 1.16)
+
+[node name="Row2House19" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(69.8, 0, 51.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.167, 1.639, 1.12)
+
+[node name="Row3House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-67.2, 0, 64)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.1, 2.167, 1.12)
+
+[node name="Row3House2" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-60.2, 0, 65.2)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.167, 1.778, 1.22)
+
+[node name="Row3House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-53.2, 0, 63.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1, 2.389, 1.16)
+
+[node name="Row3House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-46.2, 0, 64.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.217, 1.611, 1.12)
+
+[node name="Row3House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-37.1, 0, 64)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.1, 2.028, 1.22)
+
+[node name="Row3House6" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-30.1, 0, 65.2)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.167, 2.167, 1.16)
+
+[node name="Row3House7" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(-23.1, 0, 63.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1, 1.778, 1.12)
+
+[node name="Row3House8" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-16.1, 0, 64.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.217, 2.389, 1.22)
+
+[node name="Row3House9" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-7, 0, 64)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.1, 1.611, 1.16)
+
+[node name="Row3House10" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(0, 0, 65.2)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.167, 2.028, 1.12)
+
+[node name="Row3House11" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(7, 0, 63.6)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1, 2.167, 1.22)
+
+[node name="Row3House12" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(14, 0, 64.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.217, 1.778, 1.16)
+
+[node name="Row3House13" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(23.1, 0, 64)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.1, 2.389, 1.12)
+
+[node name="Row3House14" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(30.1, 0, 65.2)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.167, 1.611, 1.22)
+
+[node name="Row3House15" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(37.1, 0, 63.6)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1, 2.028, 1.16)
+
+[node name="Row3House16" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(44.1, 0, 64.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1.217, 2.167, 1.12)
+
+[node name="Row3House17" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(53.2, 0, 64)
+rotation_degrees = Vector3(0, 0, 0)
+scale = Vector3(1.1, 1.778, 1.22)
+
+[node name="Row3House18" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(60.2, 0, 65.2)
+rotation_degrees = Vector3(0, 4, 0)
+scale = Vector3(1.167, 2.389, 1.16)
+
+[node name="Row3House19" parent="DistantRoofs" instance=ExtResource("gable")]
+position = Vector3(67.2, 0, 63.6)
+rotation_degrees = Vector3(0, -4, 0)
+scale = Vector3(1, 1.611, 1.12)
+
+[node name="East1House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-42, 0, -20)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.067, 1.028, 1.34)
+
+[node name="East1House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-42.6, 0, -10)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.2, 1.5, 1.34)
+
+[node name="East1House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-41.4, 0, -1)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.15, 1.75, 1.34)
+
+[node name="East1House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-42, 0, 8)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="East1House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-42.6, 0, 17)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="East1House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-41.4, 0, 26)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="East1House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-42, 0, 34)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="East2House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-52, 0, -17.8)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.2, 1.5, 1.34)
+
+[node name="East2House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-52.6, 0, -7.8)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.15, 1.75, 1.34)
+
+[node name="East2House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-51.4, 0, 1.2)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="East2House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-52, 0, 10.2)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="East2House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-52.6, 0, 19.2)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="East2House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-51.4, 0, 28.2)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="East2House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-52, 0, 36.2)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.2, 1.139, 1.34)
+
+[node name="East3House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-64, 0, -20)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.15, 1.75, 1.34)
+
+[node name="East3House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-64.6, 0, -10)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="East3House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-63.4, 0, -1)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="East3House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-64, 0, 8)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="East3House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-64.6, 0, 17)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="East3House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-63.4, 0, 26)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.2, 1.139, 1.34)
+
+[node name="East3House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-64, 0, 34)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.15, 1.028, 1.34)
+
+[node name="East4House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-76, 0, -17.8)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="East4House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-76.6, 0, -7.8)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="East4House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-75.4, 0, 1.2)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="East4House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-76, 0, 10.2)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="East4House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-76.6, 0, 19.2)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(1.2, 1.139, 1.34)
+
+[node name="East4House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-75.4, 0, 28.2)
+rotation_degrees = Vector3(0, -87, 0)
+scale = Vector3(1.15, 1.028, 1.34)
+
+[node name="East4House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(-76, 0, 36.2)
+rotation_degrees = Vector3(0, -93, 0)
+scale = Vector3(1.067, 1.5, 1.34)
+
+[node name="West1House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(42, 0, -20)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.067, 1.028, 1.34)
+
+[node name="West1House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(42.6, 0, -10)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.2, 1.5, 1.34)
+
+[node name="West1House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(41.4, 0, -1)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.15, 1.75, 1.34)
+
+[node name="West1House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(42, 0, 8)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="West1House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(42.6, 0, 17)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="West1House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(41.4, 0, 26)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="West1House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(42, 0, 34)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="West2House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(52, 0, -17.8)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.2, 1.5, 1.34)
+
+[node name="West2House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(52.6, 0, -7.8)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.15, 1.75, 1.34)
+
+[node name="West2House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(51.4, 0, 1.2)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="West2House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(52, 0, 10.2)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="West2House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(52.6, 0, 19.2)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="West2House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(51.4, 0, 28.2)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="West2House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(52, 0, 36.2)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.2, 1.139, 1.34)
+
+[node name="West3House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(64, 0, -20)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.15, 1.75, 1.34)
+
+[node name="West3House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(64.6, 0, -10)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="West3House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(63.4, 0, -1)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="West3House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(64, 0, 8)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="West3House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(64.6, 0, 17)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="West3House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(63.4, 0, 26)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.2, 1.139, 1.34)
+
+[node name="West3House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(64, 0, 34)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.15, 1.028, 1.34)
+
+[node name="West4House1" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(76, 0, -17.8)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.067, 1.139, 1.34)
+
+[node name="West4House2" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(76.6, 0, -7.8)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.2, 1.028, 1.34)
+
+[node name="West4House3" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(75.4, 0, 1.2)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.15, 1.5, 1.34)
+
+[node name="West4House4" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(76, 0, 10.2)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.067, 1.75, 1.34)
+
+[node name="West4House5" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(76.6, 0, 19.2)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.2, 1.139, 1.34)
+
+[node name="West4House6" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(75.4, 0, 28.2)
+rotation_degrees = Vector3(0, 93, 0)
+scale = Vector3(1.15, 1.028, 1.34)
+
+[node name="West4House7" parent="DistantRoofs" instance=ExtResource("house")]
+position = Vector3(76, 0, 36.2)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(1.067, 1.5, 1.34)

@@ -2,6 +2,7 @@ class_name PawOrderSystem
 extends Node3D
 
 signal order_changed(body: AnimalCharacter, status: StringName, reason: String)
+signal conversation_choice_selected(choice_id: StringName)
 
 enum OrderBlock { NONE, ROUTE, PROGRESS, CONTROL, REACTION, TASK }
 
@@ -17,6 +18,7 @@ class Task:
 	var steps: Array
 	var effect: Callable
 	var validate: Callable
+	var progress: Callable
 	var delay: float
 	var wait_at_end: bool
 
@@ -120,6 +122,7 @@ func configure(
 	_hud = ORDER_HUD.instantiate()
 	add_child(_hud)
 	_hud.set_debug_controls(_debug_controls_enabled)
+	_hud.conversation_choice_selected.connect(conversation_choice_selected.emit)
 	_preview = PawRoutePreview.new()
 	_preview.name = "RoutePreview"
 	add_child(_preview)
@@ -154,6 +157,7 @@ func preview_task(
 	validate: Callable = Callable(),
 	completion_delay: float = 0.0,
 	wait_at_end: bool = true,
+	progress: Callable = Callable(),
 ) -> bool:
 	if not _can_draft(body) or steps.is_empty() or not effect.is_valid():
 		return false
@@ -162,6 +166,7 @@ func preview_task(
 	task.steps = steps.duplicate()
 	task.effect = effect
 	task.validate = validate
+	task.progress = progress
 	task.delay = completion_delay
 	task.wait_at_end = wait_at_end
 	_draft_body = body
@@ -205,6 +210,15 @@ func post_notice(text: String) -> void:
 func set_social_status(prompt: String, alert: String) -> void:
 	if _hud != null and _hud.has_method(&"set_social_status"):
 		_hud.set_social_status(prompt, alert)
+
+
+func set_conversation_caption(speaker: String, line: String, hint: String, choices: Dictionary = {}) -> void:
+	if _hud != null:
+		_hud.set_conversation_caption(speaker, line, hint, choices)
+
+
+func is_pointer_on_conversation_choice() -> bool:
+	return _hud != null and _hud.is_pointer_on_conversation_choice()
 
 
 func _can_draft(body: AnimalCharacter) -> bool:
@@ -479,6 +493,10 @@ func _finish_leg(body: AnimalCharacter, state: ActorState, delta: float) -> void
 	var final_leg := state.task_step == task.steps.size() - 1
 	state.arrival_time += delta
 	if final_leg and state.arrival_time < task.delay:
+		return
+	if task.progress.is_valid() and not task.progress.call(state.task_step, delta):
+		return
+	if state.task != task or state.order_status != &"moving":
 		return
 	var reason: String = task.effect.call(state.task_step)
 	if state.task != task or state.order_status != &"moving":

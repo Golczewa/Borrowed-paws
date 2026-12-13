@@ -1,0 +1,5 @@
+[signal arg="stage|apprentice|thief||accent|false"]
+apprentice (ask): ----------------------
+
+[signal arg="stage|thief|apprentice||accent|true"]
+thief (look): Otworzę gablotę wytrychem.

@@ -1,53 +1,18 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/models/postal/badger.obj" id="mesh"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_animals/badger/badger.glb" id="cutout"]
 [ext_resource type="Script" path="res://scenes/player/wooden_animal.gd" id="wood"]
-[sub_resource type="StandardMaterial3D" id="paw"]
-albedo_color = Color(0.23,0.17,0.15,1)
-[sub_resource type="SphereMesh" id="foot"]
-radius = 0.14
-height = 0.44
-radial_segments = 8
-rings = 4
-material = SubResource("paw")
+
 [node name="Figure" type="Node3D"]
 script = ExtResource("wood")
+
 [node name="Facing" type="Node3D" parent="."]
-[node name="Pose0" type="Node3D" parent="Facing"]
-[node name="Body" type="MeshInstance3D" parent="Facing/Pose0"]
-mesh = ExtResource("mesh")
-[node name="Paw0" type="MeshInstance3D" parent="Facing/Pose0"]
-position = Vector3(-0.455,0.25,0.085)
-rotation_degrees = Vector3(0,0,-13)
-mesh = SubResource("foot")
-[node name="Paw1" type="MeshInstance3D" parent="Facing/Pose0"]
-position = Vector3(0.355,0.25,0.085)
-rotation_degrees = Vector3(0,0,13)
-mesh = SubResource("foot")
-[node name="Paw2" type="MeshInstance3D" parent="Facing/Pose0"]
-position = Vector3(-0.455,0.25,-0.085)
-rotation_degrees = Vector3(0,0,-13)
-mesh = SubResource("foot")
-[node name="Paw3" type="MeshInstance3D" parent="Facing/Pose0"]
-position = Vector3(0.355,0.25,-0.085)
-rotation_degrees = Vector3(0,0,13)
-mesh = SubResource("foot")
-[node name="Pose1" type="Node3D" parent="Facing"]
-[node name="Body" type="MeshInstance3D" parent="Facing/Pose1"]
-mesh = ExtResource("mesh")
-[node name="Paw0" type="MeshInstance3D" parent="Facing/Pose1"]
-position = Vector3(-0.34500000000000003,0.25,0.085)
-rotation_degrees = Vector3(0,0,13)
-mesh = SubResource("foot")
-[node name="Paw1" type="MeshInstance3D" parent="Facing/Pose1"]
-position = Vector3(0.245,0.25,0.085)
-rotation_degrees = Vector3(0,0,-13)
-mesh = SubResource("foot")
-[node name="Paw2" type="MeshInstance3D" parent="Facing/Pose1"]
-position = Vector3(-0.34500000000000003,0.25,-0.085)
-rotation_degrees = Vector3(0,0,13)
-mesh = SubResource("foot")
-[node name="Paw3" type="MeshInstance3D" parent="Facing/Pose1"]
-position = Vector3(0.245,0.25,-0.085)
-rotation_degrees = Vector3(0,0,-13)
-mesh = SubResource("foot")
+
+[node name="Pose0" parent="Facing" instance=ExtResource("cutout")]
+
+[node name="Pose1" parent="Facing" instance=ExtResource("cutout")]
+visible = false
+scale = Vector3(1.018, 0.982, 1)
+
+[node name="CapAnchor" type="Marker3D" parent="Facing"]
+position = Vector3(0.58, 1.21, 0)

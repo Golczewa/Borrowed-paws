@@ -1,0 +1,19 @@
+[signal arg="stage|cat|raccoon||accent|false"]
+cat (briefing_point): Przynieś mi skarb z gabloty na rynku.
+
+[signal arg="stage|raccoon|cat||normal|false"]
+- Od czego zacząć? | [id="lead"]
+	jump lead
+- Gdzie oddać skarb? | [id="return"]
+	jump line_3
+
+label lead
+[signal arg="stage|cat|raccoon||normal|true"]
+cat (briefing_point): Posłuchaj rozmowy przy gablocie.
+jump end
+
+label line_3
+[signal arg="stage|cat|raccoon||accent|true"]
+cat (briefing_satisfied): Przy wózku. Wróć tu ze skarbem jako szop.
+
+label end

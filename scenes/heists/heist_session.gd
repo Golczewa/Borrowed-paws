@@ -71,6 +71,7 @@ func _ready() -> void:
 		body.global_position = markers[member.spawn_id].global_position
 		body.reset_physics_interpolation()
 		var badge := Label3D.new()
+		badge.name = "RoleBadge"
 		badge.text = member.role.display_name
 		badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		badge.position.y = 1.95
@@ -87,6 +88,10 @@ func _ready() -> void:
 		return
 	possession.body_changed.connect(_on_body_changed)
 	possession.setup(cast, bodies[definition.starting_body])
+	if board.has_method("configure_session"):
+		board.configure_session(self)
+		$FieldMenu.configure(self, board.control_help())
+		return
 	var allow_debug_controls := definition.security == null or definition.security.allow_debug_controls
 	orders.configure(possession, board, cast, routines, actor_names, definition.starting_body,
 		allow_debug_controls, initial_routine_pauses)

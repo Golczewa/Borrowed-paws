@@ -4,10 +4,12 @@ extends Node3D
 signal confiscate(body: AnimalCharacter)
 signal request_resolved(request_id: StringName, requester: AnimalCharacter, recipient: AnimalCharacter, variant_id: StringName)
 
+const SHORT_REQUEST := "res://content/conversations/short_request.dtl"
 const TALK_DISTANCE := 2.25
 const APPROACH_DISTANCE := 1.35
 const DISPLAY_VISIBILITY_OFFSET := Vector3.UP * 0.35
 const ITEM_EVENTS: Array[StringName] = [&"theft", &"stash", &"reveal", &"transfer", &"drop", &"carry"]
+const CHOICE_ACTIONS: Array[StringName] = [&"dialogue_reply_1", &"dialogue_reply_2", &"dialogue_reply_3", &"dialogue_reply_4"]
 
 class Conversation:
 	var sender: AnimalCharacter
@@ -16,6 +18,12 @@ class Conversation:
 	var time_left: float
 	var reserved: bool
 	var resolved: bool
+	var runner: DioramaTimeline
+	var short_exchange := false
+	var staged_reply: PawRequestVariant
+	var line_speaker: AnimalCharacter
+	var line_text: String
+	var graph_error: String
 
 var security: PawSecurityDirector
 var last_decision: String
@@ -34,6 +42,7 @@ var _personal: Conversation
 var _selected: int
 var _pending_incidents: Array = []
 var _actions: Array[StringName] = []
+var _pending_choice: StringName
 var _debug: PawSocialDebug
 var _check_badge: Label3D
 var _alert_badge: Label3D
@@ -82,6 +91,8 @@ func configure(session: Node) -> void:
 	security.confiscate.connect(func(body: AnimalCharacter) -> void: confiscate.emit(body))
 	_possession.body_changed.connect(_on_switch)
 	_orders.order_changed.connect(_on_order_changed)
+	_orders.conversation_choice_selected.connect(_queue_personal_choice)
+	_session.attempt_finished.connect(_on_attempt_finished)
 	_debug = PawSocialDebug.new()
 	add_child(_debug)
 	_check_badge = _make_badge(Color("ffc380"))
@@ -141,6 +152,7 @@ func ask(sender: AnimalCharacter, recipient: AnimalCharacter, request: PawReques
 		return false
 	_personal = conversation
 	_reserve(conversation)
+	_start_graph(conversation)
 	return true
 
 
@@ -153,16 +165,26 @@ func preview_request(sender: AnimalCharacter, recipient: AnimalCharacter, reques
 		_orders.post_notice(reason)
 		return false
 	var point := func() -> Vector3: return _approach(sender, recipient)
-	var effect := func(_step: int) -> String: return _finish(conversation)
 	var validate := func(_step: int) -> String:
 		_delegated[sender] = conversation
 		return _validate(conversation, false)
-	return _orders.preview_task(sender, "Rozmowa · " + request.display_name, [point], effect, validate, request.talk_time, false)
+	var title := "Rozmowa · " + request.display_name
+	var progress := func(_step: int, delta: float) -> bool:
+		return _update_delegated_graph(conversation, delta)
+	var graph_result := func(_step: int) -> String: return conversation.graph_error
+	return _orders.preview_task(sender, title, [point], graph_result, validate, 0.0, false, progress)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if security == null or _session.finished:
 		return
+	if _is_personal_choice():
+		var choices := _personal.runner.choices()
+		for index in mini(CHOICE_ACTIONS.size(), choices.size()):
+			if event.is_action_pressed(CHOICE_ACTIONS[index]):
+				_queue_personal_choice(_personal.runner.option_key(choices[index]))
+				get_viewport().set_input_as_handled()
+				return
 	for action: StringName in [&"talk", &"delegated_talk", &"request_cycle", &"debug_heist"]:
 		if event.is_action_pressed(action):
 			_actions.append(action)
@@ -173,6 +195,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if security == null or _session.finished:
 		return
+	if _is_personal_choice() and Input.is_action_just_pressed(&"action_primary") and _orders.is_pointer_on_conversation_choice():
+		for actor in _actors:
+			actor.suppress_primary_action_for_frame()
 	security.perception.update_facing()
 	for event: Array in _pending_incidents:
 		if event[0] == &"swap":
@@ -184,6 +209,7 @@ func _physics_process(delta: float) -> void:
 	if _session.finished:
 		return
 	_update_personal(delta)
+	_pending_choice = &""
 	for action in _actions:
 		_run_action(action)
 	_actions.clear()
@@ -199,6 +225,18 @@ func _on_switch(previous: AnimalCharacter, current: AnimalCharacter) -> void:
 		_pending_incidents.append([&"swap", previous, current, previous.global_position, current.global_position])
 	if _personal != null:
 		_interrupt_personal("Rozmowę przerwała zmiana ciała.")
+	_pending_choice = &""
+
+
+func _on_attempt_finished(_result: Dictionary) -> void:
+	for conversation in _reservations.values():
+		_release(conversation)
+	_personal = null
+	_delegated.clear()
+	_pending_choice = &""
+	_talk_badge.hide()
+	_interrupt_badge.hide()
+	_orders.set_conversation_caption("", "", "")
 
 
 func _on_station_signaled(witness: AnimalCharacter) -> void:
@@ -242,6 +280,9 @@ func _run_action(action: StringName) -> void:
 		return
 	if action == &"request_cycle":
 		_selected = (_selected + 1) % _requests.size()
+		return
+	if action == &"talk" and _personal != null and _personal.runner != null:
+		_update_personal_graph(0.0, true)
 		return
 	var sender := _possession.active_body
 	if sender == null:
@@ -307,9 +348,13 @@ func _close_to_recipient(conversation: Conversation) -> bool:
 
 
 func _validate(conversation: Conversation, require_range: bool) -> String:
+	if conversation.resolved:
+		return ""
 	var reason := _availability(conversation)
 	if not reason.is_empty():
 		return reason
+	if conversation.runner != null:
+		return ""
 	var in_range := _close_to_recipient(conversation)
 	if not in_range and (require_range or conversation.reserved):
 		return "Rozmówca wyszedł poza zasięg."
@@ -333,19 +378,18 @@ func _release(conversation: Conversation) -> void:
 	_reservations.erase(conversation.sender)
 	_reservations.erase(conversation.recipient)
 	security.dialogue_holds.erase(conversation.recipient)
+	if conversation.runner != null:
+		conversation.runner.queue_free()
+		FigurePoses.release(conversation.sender)
+		FigurePoses.release(conversation.recipient)
+		conversation.line_speaker = null
+		conversation.line_text = ""
 
 
 func _update_personal(delta: float) -> void:
 	if _personal == null:
 		return
-	var reason := _validate(_personal, true)
-	if not reason.is_empty():
-		_interrupt_personal(reason)
-		return
-	_personal.time_left -= delta
-	if _personal.time_left <= 0.0:
-		_finish(_personal)
-		_personal = null
+	_update_personal_graph(delta if &"talk" not in _actions else 0.0, false, _pending_choice)
 
 
 func _interrupt_personal(reason: String) -> void:
@@ -356,28 +400,30 @@ func _interrupt_personal(reason: String) -> void:
 	_orders.post_notice(reason)
 
 
-func _finish(conversation: Conversation) -> String:
-	var reason := _validate(conversation, true)
-	if not reason.is_empty():
-		_release(conversation)
-		return reason
-	if conversation.resolved:
-		return ""
-	conversation.resolved = true
-	_release(conversation)
+func _resolve_request(conversation: Conversation) -> PawRequestResolver.Decision:
 	var sender := conversation.sender
 	var recipient := conversation.recipient
-	var trust: int = _trust.get(Vector2i(_actors.find(sender), _actors.find(recipient)), 0)
 	var can_access := func(id: StringName) -> bool:
 		var marker: Marker3D = _markers.get(id)
 		return marker != null and _orders.plan_route(recipient, marker.global_position).is_legal()
-	var decision := PawRequestResolver.resolve(conversation.request, sender.role_id, trust, is_alarm_active(),
+	return PawRequestResolver.resolve(conversation.request, sender.role_id, _trust_between(conversation), is_alarm_active(),
 		security.is_suspected(recipient, sender), security.inspection_pending(), can_access)
+
+
+func _trust_between(conversation: Conversation) -> int:
+	var pair := Vector2i(_actors.find(conversation.sender), _actors.find(conversation.recipient))
+	return _trust.get(pair, 0)
+
+
+func _apply_reply(conversation: Conversation, decision: PawRequestResolver.Decision, show_notice: bool) -> void:
+	if conversation.resolved:
+		return
+	conversation.resolved = true
 	last_decision = decision.details
 	var reply := decision.variant
 	if reply == null:
 		_orders.post_notice("Rozmówca odmawia.")
-		return ""
+		return
 	match reply.effect:
 		PawRequestVariant.Effect.INSPECT:
 			security.begin_inspection(_markers.get(reply.marker_id), reply.duration)
@@ -385,10 +431,144 @@ func _finish(conversation: Conversation) -> String:
 			if reply.fact_id != &"":
 				_session.record_fact(reply.fact_id)
 		PawRequestVariant.Effect.CHECK:
-			security.request_check(sender)
-	_orders.post_notice(reply.text)
-	request_resolved.emit(conversation.request.id, sender, recipient, reply.id)
-	return ""
+			security.request_check(conversation.sender)
+	if show_notice:
+		_orders.post_notice(reply.text)
+	request_resolved.emit(conversation.request.id, conversation.sender, conversation.recipient, reply.id)
+
+
+func _start_graph(conversation: Conversation) -> void:
+	conversation.runner = DioramaTimeline.new()
+	add_child(conversation.runner)
+	conversation.runner.presented.connect(_present_line.bind(conversation))
+	conversation.runner.signal_event.connect(_request_signal.bind(conversation))
+	var timeline := conversation.request.dialogue
+	if timeline == null:
+		timeline = load(SHORT_REQUEST)
+	conversation.short_exchange = timeline.resource_path == SHORT_REQUEST
+	conversation.runner.play(timeline, _graph_context(conversation))
+
+
+func _graph_context(conversation: Conversation) -> Dictionary:
+	var context := {
+		"request_title": conversation.request.display_name,
+		"alarm": is_alarm_active(),
+		"delegated": conversation != _personal,
+		"requester_role": conversation.sender.role_id,
+		"recipient_role": conversation.recipient.role_id,
+		"requester.%s" % conversation.sender.role_id: true,
+		"recipient.%s" % conversation.recipient.role_id: true,
+		"requester_suspected": security.is_suspected(conversation.recipient, conversation.sender),
+		"inspection_pending": security.inspection_pending(),
+		"trust": _trust_between(conversation),
+	}
+	for fact: String in _session.facts:
+		context[fact] = true
+	return context
+
+
+func _is_personal_choice() -> bool:
+	return _personal != null and _personal.runner != null and _personal.runner.awaiting_choice
+
+
+func _queue_personal_choice(choice_id: StringName) -> void:
+	if _is_personal_choice():
+		_pending_choice = choice_id
+
+
+func _update_personal_graph(delta: float, advance: bool = false, choice: StringName = &"") -> void:
+	var conversation := _personal
+	var reason := _validate(conversation, true)
+	if not reason.is_empty():
+		_interrupt_personal(reason)
+		return
+	if _is_personal_choice() and choice != &"":
+		conversation.runner.set_context(_graph_context(conversation))
+		conversation.runner.choose(choice)
+
+
+	if not _tick_graph(conversation, delta, advance) or _personal != conversation:
+		return
+	if not conversation.graph_error.is_empty():
+		_interrupt_personal(conversation.graph_error)
+		return
+	_release(conversation)
+	_personal = null
+
+
+func _update_delegated_graph(conversation: Conversation, delta: float) -> bool:
+	if conversation.runner == null:
+		conversation.graph_error = _validate(conversation, true)
+		if not conversation.graph_error.is_empty():
+			return true
+		_start_graph(conversation)
+	return _tick_graph(conversation, delta)
+
+
+func _tick_graph(conversation: Conversation, delta: float, advance: bool = false) -> bool:
+	var runner := conversation.runner
+	if runner.showing and not runner.awaiting_choice:
+		conversation.time_left -= delta
+		if advance or conversation.time_left <= 0.0:
+			runner.set_context(_graph_context(conversation))
+			runner.advance_line()
+	if runner.ended and not conversation.resolved and conversation.graph_error.is_empty():
+		conversation.graph_error = "Rozmowa dobiegła końca przed odpowiedzią."
+	return runner.ended or not conversation.graph_error.is_empty()
+
+
+func _request_signal(argument: Variant, conversation: Conversation) -> void:
+	var player := conversation.runner
+	if player.is_queued_for_deletion():
+		return
+	if argument == "resolve_request":
+		var reply := _resolve_request(conversation).variant
+		if reply == null:
+			conversation.graph_error = "Brak odpowiedzi."
+			return
+		conversation.staged_reply = reply
+		player.set_context({String(reply.id): reply.text, "request_reply": reply.text, "outcome": String(reply.id)})
+	elif argument == "commit_request":
+		var reason := _validate(conversation, true)
+		var decision := _resolve_request(conversation)
+		if reason.is_empty() and decision.variant != null and decision.variant == conversation.staged_reply:
+			player.set_context({"outcome": "committed"})
+			_apply_reply(conversation, decision, conversation.short_exchange)
+		else:
+			player.set_context({"outcome": "interrupted"})
+			conversation.graph_error = reason if not reason.is_empty() else "Okoliczności rozmowy się zmieniły."
+
+
+func _present_line(conversation: Conversation) -> void:
+	var player := conversation.runner
+	var speaker := _dialogue_actor(conversation, player.speaker)
+	var listener := _dialogue_actor(conversation, player.listener)
+	conversation.line_speaker = speaker if speaker else conversation.sender
+	conversation.line_text = player.words
+	conversation.time_left = clampf(1.0 + player.words.length() / 24.0, 1.5, 5.0)
+	if conversation.short_exchange:
+		# Quick requests show the answer as a notice while the guard starts moving.
+		conversation.time_left = conversation.request.talk_time if speaker == conversation.sender else 0.0
+	if speaker:
+		FigurePoses.apply(speaker, player.pose, listener, player.motion)
+	if listener and not player.listener_pose.is_empty():
+		FigurePoses.apply(listener, player.listener_pose, speaker)
+	if not player.awaiting_choice or conversation == _personal:
+		return
+	var choices := player.choices()
+	for option: Dictionary in choices:
+		if player.option_key(option) == conversation.request.delegated_choice or choices.size() == 1:
+			player.choose(player.option_key(option))
+			return
+	conversation.graph_error = "Zlecona rozmowa wymaga wyboru odpowiedzi."
+
+
+func _dialogue_actor(conversation: Conversation, role: StringName) -> AnimalCharacter:
+	if role == &"requester":
+		return conversation.sender
+	if role == &"recipient" or role == conversation.recipient.role_id:
+		return conversation.recipient
+	return null
 
 
 func _approach(sender: AnimalCharacter, recipient: AnimalCharacter) -> Vector3:
@@ -430,6 +610,8 @@ func _update_hud() -> void:
 	var sender := _possession.active_body
 	var request := _selected_request()
 	var prompt := "" if request == null else "Tab %s   ·   F Zapytaj   ·   R Zleć rozmowę" % request.display_name
+	if _personal != null and _personal.runner != null:
+		prompt = ""
 	var alert := "ALARM" if is_alarm_active() else ""
 	var main_exit: Marker3D = _markers.get(&"cat_main")
 	if is_alarm_active() and security.settings.independent_alarm_station and _session.prep_id != &"side" \
@@ -444,13 +626,36 @@ func _update_hud() -> void:
 	_alert_badge.visible = is_alarm_active() and security.guard != null and not security.guard.is_active_player
 	if _alert_badge.visible:
 		_alert_badge.global_position = security.guard.global_position + Vector3.UP * 2.6
-	_talk_badge.visible = not security.dialogue_holds.is_empty()
-	if _talk_badge.visible:
-		var speaker: AnimalCharacter = security.dialogue_holds.keys().front()
-		_talk_badge.global_position = speaker.global_position + Vector3.UP * 2.65
+	_update_conversation_caption()
 	_interrupt_badge.visible = _interrupt_badge_left > 0.0
 	if _interrupt_badge.visible:
 		_interrupt_badge.global_position = _interrupted_sender.global_position + Vector3.UP * 2.65
 	_orders.set_social_status(prompt, alert)
 	if _debug.enabled:
 		_debug.update_debug(security, _actors, sender, last_decision)
+
+
+func _update_conversation_caption() -> void:
+	var shown: Conversation = _personal if _personal != null and _personal.line_speaker != null else null
+	for recipient in security.dialogue_holds:
+		var conversation := _reservations[recipient]
+		if shown == null and conversation.line_speaker != null:
+			shown = conversation
+	if shown != null:
+		var speaker := shown.line_speaker
+		var choices := {}
+		var hint := ""
+		if shown == _personal:
+			if _is_personal_choice():
+				shown.runner.set_context(_graph_context(shown))
+				for branch: Dictionary in shown.runner.choices():
+					choices[shown.runner.option_key(branch)] = branch.text
+			else:
+				hint = "F  Dalej"
+		_orders.set_conversation_caption(_name_for(speaker), shown.line_text, hint, choices)
+		_talk_badge.text = "…"
+		_talk_badge.global_position = speaker.global_position + Vector3.UP * 2.65
+		_talk_badge.show()
+		return
+	_orders.set_conversation_caption("", "", "")
+	_talk_badge.hide()

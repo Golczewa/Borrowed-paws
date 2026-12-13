@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/social/request_def.gd" id="request"]
 [ext_resource type="Script" path="res://scripts/social/request_variant.gd" id="variant"]
+[ext_resource type="Resource" path="res://content/conversations/exhibition/guard_rounds.dtl" id="dialogue"]
 
 [sub_resource type="Resource" id="clue"]
 script = ExtResource("variant")
@@ -25,3 +26,4 @@ id = &"ask_rounds"
 display_name = "Zapytaj o obchód"
 target_role_ids = Array[StringName]([&"guard"])
 variants = Array[ExtResource("variant")]([SubResource("clue"), SubResource("refusal")])
+dialogue = ExtResource("dialogue")

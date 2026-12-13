@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://content/dialogue/exhibition_rounds.tres" id="rounds"]
 [ext_resource type="Resource" path="res://content/dialogue/exhibition_inspect.tres" id="inspect"]
 [ext_resource type="PackedScene" path="res://scenes/items/loot_bell.tscn" id="bell"]
+[ext_resource type="Resource" path="res://content/conversations/hideout/exhibition_report.dtl" id="debrief"]
 
 [sub_resource type="Resource" id="role_thief"]
 script = ExtResource("role")
@@ -78,6 +79,7 @@ guard_id = &"guard"
 security = ExtResource("security")
 requests = Array[ExtResource("request")]([ExtResource("inspect"), ExtResource("rounds")])
 delivery_tip = "Dzik stojący na pedale w sali podnosi osłonę gabloty w warsztacie. Pracownica może poprosić strażnika przy rampie o oględziny dostawy."
+report_dialogue = ExtResource("debrief")
 board = ExtResource("board")
 starting_body = &"raccoon"
 cast = Array[ExtResource("character")]([SubResource("body_raccoon"), SubResource("body_porter"), SubResource("body_employee"), SubResource("body_guard")])

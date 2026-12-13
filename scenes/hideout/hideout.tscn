@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/hideout/hideout.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/hideout/diorama.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/two_actor_stage.tscn" id="stage"]
+[ext_resource type="StyleBoxFlat" path="res://scenes/dialogue/prompt_style.tres" id="prompt_style"]
 
 [sub_resource type="StyleBoxFlat" id="Sidebar"]
 bg_color = Color(0.088, 0.145, 0.15, 1)
@@ -11,17 +13,6 @@ content_margin_left = 23.0
 content_margin_right = 23.0
 content_margin_top = 19.0
 content_margin_bottom = 19.0
-
-[sub_resource type="StyleBoxFlat" id="Note"]
-bg_color = Color(0.082, 0.146, 0.151, 0.98)
-border_width_left = 3
-border_color = Color(0.84, 0.65, 0.4, 1)
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-content_margin_left = 15.0
-content_margin_right = 15.0
-content_margin_top = 11.0
-content_margin_bottom = 11.0
 
 [sub_resource type="StyleBoxFlat" id="Button"]
 bg_color = Color(0.128, 0.203, 0.205, 1)
@@ -92,36 +83,16 @@ Button/styles/normal = SubResource("Button")
 Button/styles/pressed = SubResource("ButtonHover")
 Label/colors/font_color = Color(0.94, 0.88, 0.77, 1)
 
-[node name="Hideout" type="Node3D"]
+[node name="Hideout" instance=ExtResource("stage")]
 script = ExtResource("1")
+raccoon_path = NodePath("Diorama/Raccoon")
+cat_figure_path = NodePath("Diorama/Cat/Figure")
 
 [node name="Diorama" parent="." instance=ExtResource("2")]
 unique_name_in_owner = true
 
-[node name="HUD" type="CanvasLayer" parent="."]
-
-[node name="Screen" type="Control" parent="HUD"]
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
+[node name="Screen" parent="HUD" index="0"]
 theme = SubResource("Theme")
-
-[node name="Prompt" type="PanelContainer" parent="HUD/Screen"]
-unique_name_in_owner = true
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_top = -62.0
-offset_bottom = -18.0
-grow_horizontal = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Note")
-
-[node name="PromptText" type="Label" parent="HUD/Screen/Prompt"]
-unique_name_in_owner = true
-mouse_filter = 2
-horizontal_alignment = 1
 
 [node name="Note" type="PanelContainer" parent="HUD/Screen"]
 unique_name_in_owner = true
@@ -133,7 +104,7 @@ anchor_bottom = 1.0
 offset_top = -24.0
 offset_bottom = -24.0
 grow_vertical = 0
-theme_override_styles/panel = SubResource("Note")
+theme_override_styles/panel = ExtResource("prompt_style")
 
 [node name="NoteContent" type="VBoxContainer" parent="HUD/Screen/Note"]
 layout_mode = 2
@@ -151,7 +122,9 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 16
 autowrap_mode = 3
 
-[node name="CloseNote" type="Button" parent="HUD/Screen/Note/NoteContent"]
+[node name="Actions" type="HBoxContainer" parent="HUD/Screen/Note/NoteContent"]
+
+[node name="CloseNote" type="Button" parent="HUD/Screen/Note/NoteContent/Actions"]
 unique_name_in_owner = true
 size_flags_horizontal = 0
 text = "Zamknij (Esc)"

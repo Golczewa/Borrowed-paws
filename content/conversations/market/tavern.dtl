@@ -1,0 +1,5 @@
+[signal arg="stage|badger_guest|master||accent|false"]
+badger_guest (ask): Masz krzesiwo?
+
+[signal arg="stage|master|badger_guest||accent|true"]
+master (look): Jest w domu

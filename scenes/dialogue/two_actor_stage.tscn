@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://scenes/hideout/dialogue_stationery.png" id="stationery"]
+[ext_resource type="StyleBoxFlat" path="res://scenes/dialogue/prompt_style.tres" id="prompt_style"]
+
+[sub_resource type="StyleBoxTexture" id="Letter"]
+texture = ExtResource("stationery")
+texture_margin_left = 141.0
+texture_margin_top = 39.0
+texture_margin_right = 40.0
+texture_margin_bottom = 33.0
+axis_stretch_horizontal = 2
+content_margin_left = 44.0
+content_margin_top = 2.0
+content_margin_right = 43.0
+content_margin_bottom = 23.0
+
+[sub_resource type="SystemFont" id="Book"]
+font_names = PackedStringArray("Georgia", "Noto Serif", "Liberation Serif", "DejaVu Serif")
+
+[sub_resource type="FontVariation" id="NameInk"]
+base_font = SubResource("Book")
+variation_embolden = 0.6
+
+[sub_resource type="StyleBoxLine" id="PencilRule"]
+color = Color(0.78, 0.72, 0.60, 1)
+
+[sub_resource type="StyleBoxEmpty" id="Action"]
+content_margin_left = 34.0
+content_margin_right = 4.0
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="Keycap"]
+bg_color = Color(0.93, 0.88, 0.76, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.47, 0.38, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_left = 3
+corner_radius_bottom_right = 3
+
+[sub_resource type="Theme" id="PaperActions"]
+Button/font_sizes/font_size = 14
+Button/colors/font_color = Color(0.31, 0.28, 0.23, 1)
+Button/colors/font_hover_color = Color(0.34, 0.16, 0.38, 1)
+Button/colors/font_pressed_color = Color(0.28, 0.11, 0.31, 1)
+Button/styles/normal = SubResource("Action")
+Button/styles/hover = SubResource("Action")
+Button/styles/pressed = SubResource("Action")
+Label/colors/font_color = Color(0.26, 0.23, 0.19, 1)
+Label/font_sizes/font_size = 12
+
+[node name="DialogueStage" type="Node3D"]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Screen" type="Control" parent="HUD"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Prompt" type="PanelContainer" parent="HUD/Screen"]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -62.0
+offset_bottom = -18.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("prompt_style")
+
+[node name="PromptText" type="Label" parent="HUD/Screen/Prompt"]
+unique_name_in_owner = true
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="HUD/Screen"]
+unique_name_in_owner = true
+visible = false
+anchor_left = 0.10
+anchor_top = 1.0
+anchor_right = 0.90
+anchor_bottom = 1.0
+offset_top = -10.0
+offset_bottom = -10.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Letter")
+
+[node name="Letter" type="VBoxContainer" parent="HUD/Screen/DialoguePanel"]
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="NameMargin" type="MarginContainer" parent="HUD/Screen/DialoguePanel/Letter"]
+custom_minimum_size = Vector2(0, 32)
+mouse_filter = 2
+theme_override_constants/margin_left = 27
+
+[node name="DialogueSpeaker" type="Label" parent="HUD/Screen/DialoguePanel/Letter/NameMargin"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_fonts/font = SubResource("NameInk")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1.0, 0.95, 0.83, 1)
+
+[node name="DialogueWords" type="Label" parent="HUD/Screen/DialoguePanel/Letter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+mouse_filter = 2
+theme_override_fonts/font = SubResource("Book")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.16, 0.16, 0.17, 1)
+theme_override_constants/line_spacing = 1
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="DialogueChoices" type="VBoxContainer" parent="HUD/Screen/DialoguePanel/Letter"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+theme = SubResource("PaperActions")
+theme_override_constants/separation = 2
+
+[node name="Rule" type="HSeparator" parent="HUD/Screen/DialoguePanel/Letter"]
+mouse_filter = 2
+theme_override_styles/separator = SubResource("PencilRule")
+
+[node name="DialogueActions" type="HBoxContainer" parent="HUD/Screen/DialoguePanel/Letter"]
+mouse_filter = 2
+theme = SubResource("PaperActions")
+theme_override_constants/separation = 13
+
+[node name="DialogueContext" type="Label" parent="HUD/Screen/DialoguePanel/Letter/DialogueActions"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 13
+
+[node name="EndDialogue" type="Button" parent="HUD/Screen/DialoguePanel/Letter/DialogueActions"]
+unique_name_in_owner = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Zakończ"
+
+[node name="EndKey" type="Label" parent="HUD/Screen/DialoguePanel/Letter/DialogueActions/EndDialogue"]
+unique_name_in_owner = true
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -9.0
+offset_right = 29.0
+offset_bottom = 9.0
+mouse_filter = 2
+horizontal_alignment = 1
+text = "Esc"
+theme_override_styles/normal = SubResource("Keycap")
+
+[node name="NextLine" type="Button" parent="HUD/Screen/DialoguePanel/Letter/DialogueActions"]
+unique_name_in_owner = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Dalej"
+
+[node name="Key" type="Label" parent="HUD/Screen/DialoguePanel/Letter/DialogueActions/NextLine"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -9.0
+offset_right = 30.0
+offset_bottom = 9.0
+mouse_filter = 2
+horizontal_alignment = 1
+text = "X"
+theme_override_styles/normal = SubResource("Keycap")

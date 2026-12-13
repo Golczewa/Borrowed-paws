@@ -5,7 +5,7 @@ var overlay := ColorRect.new()
 var notes := Label.new()
 var resume_button: Button
 
-func configure(active_session: Node) -> void:
+func configure(active_session: Node, control_help := "") -> void:
 	session = active_session
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	overlay.color = Color("#101722e8")
@@ -27,7 +27,9 @@ func configure(active_session: Node) -> void:
 	objective.text = "Dostarcz kotu: %s. Wróć do ciała szopa." % session.definition.loot_name
 	column.add_child(objective)
 	var help := Label.new()
-	help.text = "WASD  Ruch     Spacja  Skok     E  Przejęcie\nLPM  Zdolność gatunku (szarża dzika, wspinaczka wiewiórki)\nPPM  Rozkaz     Q  Odwołaj     B  Transport\nF  Rozmowa     Tab  Prośba     R  Zleć rozmowę\nX  Podnieś / schowaj / oddaj     C  Odłóż     V  Przekaż"
+	help.text = "WASD  Ruch     Spacja  Skok     E  Przejęcie     Z  Wróć do szopa\nLPM  Zdolność gatunku (szarża dzika, wspinaczka wiewiórki)\nPPM  Rozkaz     Q  Odwołaj     B  Transport\nF  Rozmowa     Tab  Prośba     R  Zleć rozmowę\nX  Podnieś / schowaj / oddaj     C  Odłóż     V  Przekaż"
+	if not control_help.is_empty():
+		help.text = control_help
 	column.add_child(help)
 	notes.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notes.custom_minimum_size.x = 410
@@ -43,7 +45,14 @@ func configure(active_session: Node) -> void:
 		session.attempt_finished.connect(_standalone_result)
 
 func _input(event: InputEvent) -> void:
-	if session == null or session.finished or not event.is_action_pressed("ui_cancel"):
+	if session == null or session.finished:
+		return
+	if session.board.has_method("toggle_journal") and not overlay.visible:
+		if event.is_action_pressed("market_journal") or (event.is_action_pressed("ui_cancel") and session.board.hud.journal.visible):
+			session.board.toggle_journal()
+			get_viewport().set_input_as_handled()
+			return
+	if not event.is_action_pressed("ui_cancel"):
 		return
 	if overlay.visible:
 		_resume()
@@ -55,6 +64,9 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func _refresh_notes() -> void:
+	if session.board.has_method("toggle_journal"):
+		notes.hide()
+		return
 	var known := PackedStringArray()
 	if session.prep_id == &"info":
 		known.append(session.definition.delivery_tip)

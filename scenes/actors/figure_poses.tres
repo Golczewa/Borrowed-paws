@@ -1,0 +1,154 @@
+[gd_resource type="Resource" script_class="FigurePoseCatalog" format=3 uid="uid://cxo2q62yow0r4"]
+
+[ext_resource type="PackedScene" path="res://scenes/actors/postal/badger_cutout.tscn" id="badger"]
+[ext_resource type="PackedScene" uid="uid://cat5gfp6uxc3u" path="res://assets/models/wooden_animals/beaver/beaver.glb" id="beaver"]
+[ext_resource type="PackedScene" uid="uid://bo0cuw2j4cbem" path="res://assets/models/wooden_animals/boar_frame_0/boar_frame_0.glb" id="boar"]
+[ext_resource type="PackedScene" uid="uid://i4mql56h1foe" path="res://assets/models/cat/poses/briefing_idle/briefing_idle.glb" id="briefing_idle"]
+[ext_resource type="PackedScene" uid="uid://d2mb4pls775gc" path="res://assets/models/cat/poses/briefing_point/briefing_point.glb" id="briefing_point"]
+[ext_resource type="PackedScene" uid="uid://dfqhp0p5j5nna" path="res://assets/models/cat/poses/briefing_prepare/briefing_prepare.glb" id="briefing_prepare"]
+[ext_resource type="PackedScene" uid="uid://duv07vkdueq3i" path="res://assets/models/cat/poses/briefing_satisfied/briefing_satisfied.glb" id="briefing_satisfied"]
+[ext_resource type="Script" uid="uid://c16855us63mh5" path="res://scenes/actors/figure_pose_catalog.gd" id="catalog"]
+[ext_resource type="PackedScene" uid="uid://dcb4cuaxwauth" path="res://assets/models/wooden_animals/fox/fox.glb" id="fox"]
+[ext_resource type="Script" uid="uid://de4fndf6yhckh" path="res://scenes/actors/figure_pose_library.gd" id="lib"]
+[ext_resource type="PackedScene" uid="uid://4ajqv81kk4k5" path="res://assets/models/cat/poses/play_bat/play_bat.glb" id="play_bat"]
+[ext_resource type="PackedScene" uid="uid://b2p8ulig5tnwf" path="res://assets/models/cat/poses/play_crouch/play_crouch.glb" id="play_crouch"]
+[ext_resource type="PackedScene" uid="uid://cw0ovi4mwot0g" path="res://assets/models/cat/poses/play_groom/play_groom.glb" id="play_groom"]
+[ext_resource type="PackedScene" uid="uid://brbux0c7c5ot" path="res://assets/models/cat/poses/play_ignore/play_ignore.glb" id="play_ignore"]
+[ext_resource type="PackedScene" uid="uid://kte3ai1jng6x" path="res://assets/models/wooden_raccoon/frame_0/frame_0.glb" id="rac"]
+[ext_resource type="PackedScene" uid="uid://cgaoqrvo4iqab" path="res://assets/models/wooden_raccoon/frame_1/frame_1.glb" id="reach"]
+[ext_resource type="PackedScene" uid="uid://bnfgqdn3n3g6" path="res://assets/models/cat/poses/report_lean/report_lean.glb" id="report_lean"]
+[ext_resource type="PackedScene" uid="uid://bfw225xlx7gf6" path="res://assets/models/cat/poses/report_listen/report_listen.glb" id="report_listen"]
+[ext_resource type="PackedScene" uid="uid://y46ek8in8q2n" path="res://assets/models/cat/poses/report_skeptical/report_skeptical.glb" id="report_skeptical"]
+[ext_resource type="PackedScene" uid="uid://cl6uav8t3ea5r" path="res://assets/models/cat/poses/report_startled/report_startled.glb" id="report_startled"]
+[ext_resource type="PackedScene" uid="uid://d61nxj5adkcw" path="res://assets/models/wooden_animals/squirrel_frame_0/squirrel_frame_0.glb" id="worker"]
+
+[sub_resource type="Resource" id="badger_lib"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"neutral": ExtResource("badger")
+})
+rotations = Dictionary[StringName, Vector3]({
+&"ask": Vector3(3, -10, 7),
+&"look": Vector3(0, 17, -3)
+})
+
+[sub_resource type="Resource" id="beaver_lib"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"neutral": ExtResource("beaver")
+})
+rotations = Dictionary[StringName, Vector3]({
+&"ask": Vector3(3, -10, 7),
+&"look": Vector3(0, 17, -3)
+})
+
+[sub_resource type="Resource" id="boar_lib"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"neutral": ExtResource("boar")
+})
+rotations = Dictionary[StringName, Vector3]({
+&"ask": Vector3(3, -10, 7),
+&"look": Vector3(0, 17, -3)
+})
+
+[sub_resource type="Resource" id="cat"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"briefing_idle": ExtResource("briefing_idle"),
+&"briefing_point": ExtResource("briefing_point"),
+&"briefing_prepare": ExtResource("briefing_prepare"),
+&"briefing_satisfied": ExtResource("briefing_satisfied"),
+&"neutral": ExtResource("briefing_idle"),
+&"play_bat": ExtResource("play_bat"),
+&"play_crouch": ExtResource("play_crouch"),
+&"play_groom": ExtResource("play_groom"),
+&"play_ignore": ExtResource("play_ignore"),
+&"report_lean": ExtResource("report_lean"),
+&"report_listen": ExtResource("report_listen"),
+&"report_skeptical": ExtResource("report_skeptical"),
+&"report_startled": ExtResource("report_startled")
+})
+
+[sub_resource type="Resource" id="fox_lib"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"neutral": ExtResource("fox")
+})
+rotations = Dictionary[StringName, Vector3]({
+&"ask": Vector3(3, -10, 7),
+&"look": Vector3(0, 17, -3)
+})
+
+[sub_resource type="Resource" id="raccoon_lib"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"neutral": ExtResource("rac"),
+&"point": ExtResource("reach")
+})
+rotations = Dictionary[StringName, Vector3]({
+&"ask": Vector3(3, -10, 7),
+&"innocent": Vector3(-3, 9, -8),
+&"look": Vector3(0, 0, 0),
+&"point": Vector3(0, -8, 9)
+})
+
+[sub_resource type="Resource" id="requester_lib"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"neutral": ExtResource("rac")
+})
+rotations = Dictionary[StringName, Vector3]({
+&"ask": Vector3(3, -10, 7),
+&"look": Vector3(0, 17, -3)
+})
+
+[sub_resource type="Resource" id="squirrel_lib"]
+script = ExtResource("lib")
+models = Dictionary[StringName, PackedScene]({
+&"neutral": ExtResource("worker")
+})
+rotations = Dictionary[StringName, Vector3]({
+&"ask": Vector3(3, -10, 7),
+&"look": Vector3(0, 17, -3)
+})
+
+[resource]
+script = ExtResource("catalog")
+libraries = Dictionary[StringName, ExtResource("lib")]({
+&"apprentice": SubResource("badger_lib"),
+&"badger": SubResource("badger_lib"),
+&"beaver": SubResource("beaver_lib"),
+&"boar": SubResource("boar_lib"),
+&"cat": SubResource("cat"),
+&"fox": SubResource("fox_lib"),
+&"guard": SubResource("boar_lib"),
+&"master": SubResource("beaver_lib"),
+&"mayor": SubResource("badger_lib"),
+&"publican": SubResource("fox_lib"),
+&"raccoon": SubResource("raccoon_lib"),
+&"requester": SubResource("requester_lib"),
+&"secretary": SubResource("squirrel_lib"),
+&"squirrel": SubResource("squirrel_lib"),
+&"thief": SubResource("fox_lib"),
+&"visitor": SubResource("badger_lib")
+})
+titles = Dictionary[StringName, String]({
+&"ask": "Pyta",
+&"briefing_idle": "Czeka",
+&"briefing_point": "Wskazuje różdżką",
+&"briefing_prepare": "Przygotowuje plan",
+&"briefing_satisfied": "Unosi różdżkę",
+&"innocent": "Udaje niewinnego",
+&"look": "Spogląda",
+&"neutral": "Neutralna",
+&"play_bat": "Trąca piłkę",
+&"play_crouch": "Przyczaja się",
+&"play_groom": "Myje łapkę",
+&"play_ignore": "Ignoruje piłkę",
+&"point": "Wskazuje",
+&"report_lean": "Zastyga i patrzy",
+&"report_listen": "Nasłuchuje",
+&"report_skeptical": "Opuszcza różdżkę",
+&"report_startled": "Wzdryga się"
+})

@@ -5,6 +5,10 @@ signal body_changed(previous: AnimalCharacter, current: AnimalCharacter)
 signal switch_rejected(reason: StringName)
 
 @export_flags_3d_physics var obstruction_mask: int = 1
+var show_target_marker := true
+var switch_target: AnimalCharacter:
+	get:
+		return _switch_target
 
 var active_body: AnimalCharacter:
 	get:
@@ -14,6 +18,7 @@ var active_body_id: StringName:
 		return _active_body.body_id if is_instance_valid(_active_body) else &""
 
 var _bodies: Array[AnimalCharacter] = []
+var _home_body: AnimalCharacter
 var _active_body: AnimalCharacter
 var _switch_target: AnimalCharacter
 var _target_marker: Label3D
@@ -35,6 +40,7 @@ func _ready() -> void:
 
 func setup(bodies: Array[AnimalCharacter], starting: AnimalCharacter) -> void:
 	_bodies = bodies.duplicate()
+	_home_body = starting if _bodies.has(starting) else null
 	for body in _bodies:
 		body.heist_controlled = true
 		body.is_active_player = false
@@ -46,6 +52,11 @@ func setup(bodies: Array[AnimalCharacter], starting: AnimalCharacter) -> void:
 		_set_active_body(null)
 
 func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed(&"return_to_raccoon") and is_instance_valid(_active_body):
+		if is_instance_valid(_home_body) and _active_body != _home_body:
+			_switch_target = null
+			_set_active_body(_home_body)
+		return
 	var rejection := _select_switch_target()
 	if Input.is_action_just_pressed(&"switch_character"):
 		if _switch_target != null:
@@ -55,7 +66,7 @@ func _physics_process(_delta: float) -> void:
 			switch_rejected.emit(rejection)
 
 func _process(_delta: float) -> void:
-	_target_marker.visible = is_instance_valid(_switch_target)
+	_target_marker.visible = show_target_marker and is_instance_valid(_switch_target)
 	if _target_marker.visible:
 		_target_marker.global_position = _switch_target.get_global_transform_interpolated().origin + Vector3.UP * 2.45
 

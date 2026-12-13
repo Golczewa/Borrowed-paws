@@ -1,0 +1,5 @@
+[signal arg="stage|secretary|mayor||accent|false"]
+secretary (look): Tu jest teczka z przemową.
+
+[signal arg="stage|mayor|secretary||accent|true"]
+mayor (look): Dziękuję. Idę otworzyć gablotę.

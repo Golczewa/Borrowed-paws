@@ -1,0 +1,5 @@
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (report_skeptical): Szukam śladu zaginionych listów.
+
+[signal arg="stage|raccoon|cat|report_lean|normal|true"]
+raccoon (ask): Od czego mam zacząć?

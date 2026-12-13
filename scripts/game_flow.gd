@@ -3,8 +3,11 @@ extends Node
 const FOREST_SCENE_PATH := "res://scenes/legacy/forest_prototype.tscn"
 const HEIST_SCENE_PATH := "res://scenes/heists/heist_session.tscn"
 const HIDEOUT_SCENE_PATH := "res://scenes/hideout/hideout.tscn"
+const SHOWCASE_SCENE_PATH := "res://scenes/dialogue/showcase.tscn"
 const CATALOG_PATH := "res://content/catalog.tres"
 
+@export var start_in_showcase := true
+@export var opening_heist: StringName
 var campaign_path := CampaignSaveStore.DEFAULT_PATH
 var profile: CampaignState
 var catalog: PawCatalog
@@ -28,14 +31,23 @@ func _ready() -> void:
 		set_scene(load(FOREST_SCENE_PATH) as PackedScene)
 		return
 	get_window().title = "Borrowed Paws"
+	if start_in_showcase and "--heist" not in args and "--hideout" not in args and "--market" not in args:
+		set_scene(load(SHOWCASE_SCENE_PATH) as PackedScene)
+		return
 	catalog = load(CATALOG_PATH) as PawCatalog
 	_store = CampaignSaveStore.new(campaign_path)
 	var loaded := _store.load_profile()
 	profile = loaded.profile
 	_load_message = loaded.message
 	_campaign_blocked = loaded.blocked
-	if "--heist" in args and not _campaign_blocked:
+	if "--market" in args and not _campaign_blocked:
+		_start_heist(&"founders_bell", &"info")
+	elif "--heist" in args and not _campaign_blocked:
 		_start_heist(&"night_exhibition", &"info")
+	elif opening_heist != &"" and "--hideout" not in args and not _campaign_blocked:
+		_request_launch(opening_heist, &"info")
+		if _session == null:
+			_open_hideout()
 	else:
 		_open_hideout()
 
@@ -138,12 +150,16 @@ func _commit_result() -> void:
 			_show_save_error(error)
 			return
 		profile = next
+	var market_won := _heist_id == &"founders_bell" and bool(_pending_result.success)
 	_load_message = ""
 	_pending_result = {}
 	if is_instance_valid(_save_error):
 		_save_error.queue_free()
 		_save_error = null
-	_open_hideout(true)
+	if market_won:
+		get_tree().quit()
+	else:
+		_open_hideout(true)
 
 
 func _show_save_error(error: Error) -> void:

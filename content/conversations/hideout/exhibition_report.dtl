@@ -1,0 +1,83 @@
+if {attempt_case_smashed}:
+	jump heard_case
+jump case_opened_quietly
+
+label heard_case
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (report_startled): Słyszałem ten zatrzask aż tutaj.
+jump smashed_question
+
+label case_opened_quietly
+if {attempt_case_opened_quietly}:
+	jump quiet_case
+jump exit_question
+
+label quiet_case
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (briefing_satisfied): Jeden przy pedale, drugi przy dzwonie. Zatrzask cały, a dzwon nasz.
+jump exit_question
+
+label smashed_question
+[signal arg="stage|cat|raccoon|look|still|false"]
+cat (report_lean): Jak się wydostałeś po opuszczeniu kraty?
+- Długa historia. | [id="long_story"]
+	jump tell_long_story
+- Bocznym wyjściem. Dzwon mam. | [if {report_exit_side}] [id="side_exit"]
+	jump tell_side_exit
+- Głównym wyjściem. Dzwon mam. | [if {report_exit_main}] [id="main_exit"]
+	jump tell_main_exit
+- Dzwon jest cały. | [if not {report_exit_known}] [id="bell_safe"]
+	jump tell_bell_safe
+
+label exit_question
+[signal arg="stage|cat|raccoon|look|still|false"]
+cat (neutral): Którędy wróciłeś z wystawy?
+- Długa historia. | [id="long_story"]
+	jump tell_long_story
+- Bocznym wyjściem. Dzwon mam. | [if {report_exit_side}] [id="side_exit"]
+	jump tell_side_exit
+- Głównym wyjściem. Dzwon mam. | [if {report_exit_main}] [id="main_exit"]
+	jump tell_main_exit
+- Dzwon jest cały. | [if not {report_exit_known}] [id="bell_safe"]
+	jump tell_bell_safe
+
+label tell_long_story
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (innocent): Długa historia.
+jump react_long_story
+
+label tell_side_exit
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (point): Bocznym wyjściem. Dzwon mam.
+jump react_side_exit
+
+label tell_main_exit
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (look): Głównym wyjściem. Dzwon mam.
+jump react_main_exit
+
+label tell_bell_safe
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (innocent): Dzwon jest cały.
+jump react_bell_safe
+
+label react_long_story
+[signal arg="stage|cat|raccoon|neutral|still|true"]
+cat (report_lean): To zachowaj ją na dzień, kiedy będziemy mieli więcej czasu.
+jump end
+
+label react_side_exit
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (briefing_point): Warto zapamiętać to przejście.
+jump end
+
+label react_main_exit
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (report_skeptical): Pod główną bramą łatwo wpaść komuś w oko.
+jump end
+
+label react_bell_safe
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (briefing_satisfied): Postawię go tak, żeby nikt go tutaj nie potrącił.
+
+label end

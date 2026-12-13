@@ -5,8 +5,6 @@ extends AnimalCharacter
 
 const CHARGE_TIME := 0.42
 
-var running_from_bunny:=false
-var bunny:VampBunny
 var _charge_left := 0.0
 
 func _ready() -> void:
@@ -45,21 +43,3 @@ func _on_slide_collision(collision: KinematicCollision3D, velocity_before_move: 
 			collider.queue_free()
 		velocity.x = velocity_before_move.x * 0.7
 		velocity.z = velocity_before_move.z * 0.7
-
-func _is_motion_suspended() -> bool:
-	return not heist_controlled and not is_active_player and running_from_bunny and is_instance_valid(bunny) and bunny.is_ring_active
-
-func _get_passive_direction() -> Vector3:
-	if heist_controlled or not running_from_bunny:
-		return super._get_passive_direction()
-	if not is_instance_valid(bunny):
-		running_from_bunny = false
-		return Vector3.ZERO
-
-	var direction := global_position - bunny.global_position
-	direction.z = maxf(direction.z, 0.0)
-	return direction.normalized()
-
-func run_from_bunny(b:VampBunny):
-	running_from_bunny=true
-	bunny=b

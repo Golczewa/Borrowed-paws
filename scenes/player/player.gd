@@ -6,10 +6,8 @@ extends Node3D
 
 @onready var camera: Camera3D = $Camera3D
 
-const MAX_HEALTH:=5
 
 var active_animal: AnimalCharacter
-var health=MAX_HEALTH
 
 func _ready() -> void:
 	for child in get_children():
@@ -22,7 +20,10 @@ func _ready() -> void:
 		_possess_animal(starting_animal)
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("switch_character") and active_animal != null:
+	if Input.is_action_just_pressed(&"return_to_raccoon"):
+		if is_instance_valid(starting_animal) and active_animal != starting_animal:
+			_possess_animal(starting_animal, false)
+	elif Input.is_action_just_pressed("switch_character") and active_animal != null:
 		var target_animal := active_animal.get_closest_swappable_animal()
 		if target_animal != null:
 			_possess_animal(target_animal)
@@ -34,7 +35,7 @@ func _process(delta: float) -> void:
 		var follow_weight := 1.0 - exp(-camera_smooth_speed * delta)
 		camera.global_position = camera.global_position.lerp(target_pos, follow_weight)
 
-func _possess_animal(new_animal: AnimalCharacter) -> void:
+func _possess_animal(new_animal: AnimalCharacter, transfer_momentum := true) -> void:
 	var transferred_velocity := Vector3.ZERO
 	if active_animal != null:
 		transferred_velocity = Vector3(active_animal.velocity.x, 0.0, active_animal.velocity.z)
@@ -44,14 +45,11 @@ func _possess_animal(new_animal: AnimalCharacter) -> void:
 	active_animal = new_animal
 	active_animal.is_active_player = true
 
-	if transferred_velocity.length() > 0.1:
+	if transfer_momentum and transferred_velocity.length() > 0.1:
 		active_animal.velocity.x = transferred_velocity.x
 		active_animal.velocity.z = transferred_velocity.z
 
 	print("Body taken: ", active_animal.name)
-
-func get_boar()->AnimalCharacter:
-	return get_node_or_null("Boar") as AnimalCharacter
 
 func get_animals()->Array[Node]:
 	var animals:Array[Node]=[]
@@ -59,7 +57,3 @@ func get_animals()->Array[Node]:
 		if child is AnimalCharacter:
 			animals.append(child)
 	return animals
-
-func take_dmg(dmg:int)->void:
-	health-=dmg
-	print("player took ",dmg," damage")

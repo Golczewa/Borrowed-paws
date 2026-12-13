@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://scenes/dialogue/two_actor_dialogue.gd"
 
 signal launch_requested(heist_id: StringName, prep_id: StringName)
 
@@ -7,8 +7,12 @@ const BRASS := Color("#e4b871")
 const LINE := Color("#596052")
 const BUTTON := Color("#263534")
 const BUTTON_ACTIVE := Color("#3d4f43")
-const INTERACTION_RADIUS := 1.65
 const WALK_HINT := "WASD  Ruch     Spacja  Skok     Podejdź do kota lub mapy"
+const BRIEFING := preload("res://content/conversations/hideout/briefing.dtl")
+const FAILED_ATTEMPT := preload("res://content/conversations/hideout/failed_attempt.dtl")
+const REPORT_AFTERMATH := preload("res://content/conversations/hideout/report_aftermath.dtl")
+const CAMPAIGN_CLUES := preload("res://content/conversations/hideout/campaign_clues.dtl")
+
 const STATION_PROMPTS := {
 	&"Map": "X   Rozwiń mapę napadów",
 	&"Cat": "X   Porozmawiaj z kotem",
@@ -22,7 +26,6 @@ var campaign_blocked := false
 var show_result := false
 
 @onready var _diorama = %Diorama
-@onready var _raccoon: AnimalCharacter = %Diorama/Raccoon
 @onready var _stations: Node3D = %Diorama/Stations
 @onready var _map_panel: PanelContainer = %MapPanel
 @onready var _map: VBoxContainer = %Map
@@ -33,6 +36,7 @@ var show_result := false
 @onready var _note_title: Label = %NoteTitle
 @onready var _note_body: Label = %NoteBody
 @onready var _notice: Label = %CampaignNotice
+@onready var _cat_station: Marker3D = %Diorama/Stations/Cat
 
 var _selected: PawHeist
 var _prep_id: StringName
@@ -45,6 +49,7 @@ var _explore_hint := WALK_HINT
 
 
 func _ready() -> void:
+	super()
 	if catalog == null:
 		catalog = load("res://content/catalog.tres") as PawCatalog
 	if profile == null:
@@ -92,8 +97,16 @@ func _physics_process(_delta: float) -> void:
 		if Input.is_action_just_pressed(&"ui_cancel") or Input.is_action_just_pressed(&"interact_item"):
 			_close_station()
 		return
+	if _update_dialogue_distance(_cat_station):
+		if Input.is_action_just_pressed(&"ui_cancel"):
+			_close_station()
+		elif _dialogue.awaiting_choice:
+			_read_reply_key()
+		elif Input.is_action_just_pressed(&"interact_item"):
+			_advance_line()
+		return
 	var nearest: StringName = &""
-	var best := INTERACTION_RADIUS * INTERACTION_RADIUS
+	var best := interaction_radius * interaction_radius
 	for station: Marker3D in _stations.get_children():
 		var offset := station.global_position - _raccoon.global_position
 		var distance := Vector2(offset.x, offset.z).length_squared()
@@ -102,7 +115,8 @@ func _physics_process(_delta: float) -> void:
 			best = distance
 	%PromptText.text = STATION_PROMPTS.get(nearest, _explore_hint)
 	if nearest != &"" and Input.is_action_just_pressed(&"interact_item"):
-		_raccoon.is_active_player = false
+		if nearest != &"Cat":
+			_raccoon.is_active_player = false
 		%Prompt.hide()
 		match nearest:
 			&"Map":
@@ -113,16 +127,18 @@ func _physics_process(_delta: float) -> void:
 					%CloseMap.grab_focus()
 			&"Cat":
 				_show_cat()
-				%CloseNote.grab_focus()
 			&"Collection":
 				_show_collection()
 				%CloseNote.grab_focus()
 
 
 func _close_station() -> void:
+	if _map_panel.visible or _note.visible:
+		%Prompt.show()
+	else:
+		super()
 	_map_panel.hide()
 	_note.hide()
-	%Prompt.show()
 	_raccoon.is_active_player = true
 
 
@@ -175,57 +191,44 @@ func _update_launch() -> void:
 
 
 func _show_cat() -> void:
-	_note.show()
 	_explore_hint = WALK_HINT
-	%CloseNote.text = "Zakończ rozmowę (Esc)"
 	var result := profile.latest_result()
-	var lines: PackedStringArray
-	_note_title.text = "Kot"
+	var context := {"report.present": not result.is_empty()}
+	var last_heist: PawHeist
+	%DialogueContext.text = ""
 	if not result.is_empty():
-		var last_heist := catalog.find_heist(StringName(result.heist_id))
+		last_heist = catalog.find_heist(StringName(result.heist_id))
 		if last_heist != null:
-			_note_title.text = "%s  ·  %s" % [
+			%DialogueContext.text = "%s  ·  %s" % [
 				"Łup dostarczony" if result.success else "Próba zakończona",
 				last_heist.display_name,
 			]
-		lines.append(_cat_result(result, last_heist))
-	if profile.has_fact(&"story.returned_letters"):
-		lines.append("Pieczęć otworzyła skrzynię z listami. Jeden był dla nas. „Czekałam całą zimę na wiadomość od brata. Dziś list wreszcie dotarł. Dziękuję. — Zosia z leśnej poczty”")
-	elif profile.has_fact(&"story.postal_tip"):
-		lines.append("Trop ze Składu prowadzi do nocnej sortowni. Zaznaczyłem ją na mapie.")
-	elif profile.owns_loot(&"loot.bell"):
-		lines.append("Znak na dzwonie prowadzi do nocnej sortowni. Zaznaczyłem ją na mapie.")
-	else:
-		lines.append("Szukam śladu zaginionych listów. Zacznij od wystawy albo sprawdź przesyłki w Składzie.")
-	_note_body.text = "\n".join(lines)
+		context["report.success"] = result.success
+		context["loot"] = "Łup" if last_heist == null else last_heist.loot_name
+		context["preparation"] = CampaignPreparation.title(StringName(result.prep_id))
+		var facts: Array = result.facts
+		for fact in facts:
+			context["attempt." + String(fact)] = true
+		context["report.exit_side"] = "exit.side" in facts or "delivered_side" in facts
+		context["report.exit_main"] = "exit.main" in facts or "delivered_main" in facts
+		context["report.exit_known"] = context["report.exit_side"] or context["report.exit_main"]
 
-
-func _cat_result(result: Dictionary, heist: PawHeist) -> String:
-	var facts: Array = result.facts
-	if not result.success:
-		if "alarm" in facts:
-			return "Po alarmie strażnik zamknął obchód. Możemy powtórzyć próbę z tą samą pomocą."
-		return "Wróciłeś bez łupu. Jeśli chcesz, przygotuję tę samą pomoc na kolejną próbę."
-	var loot := "Łup" if heist == null else heist.loot_name
-	var lines := PackedStringArray()
-	if "case_smashed" in facts:
-		lines.append("Słyszałem ten zatrzask aż tutaj. Jak się wydostałeś po opuszczeniu kraty?")
-	elif "case_opened_quietly" in facts:
-		lines.append("Jeden przy pedale, drugi przy dzwonie. Zatrzask cały, a dzwon nasz.")
-	if "recovered" in facts:
-		lines.append("Odzyskałeś łup z depozytu straży.")
-	if "seen_swap" in facts:
-		lines.append("Ktoś widział zmianę ciała.")
-	if "alarm" in facts:
-		lines.append("Wyprowadziłeś łup mimo alarmu.")
+	if result.is_empty():
+		_pending_dialogue.append(BRIEFING)
+	elif not result.success:
+		_pending_dialogue.append(FAILED_ATTEMPT)
 	else:
-		lines.append("Udało się bez alarmu.")
-	if "exit.side" in facts or "delivered_side" in facts:
-		lines.append("Spotkaliśmy się przy bocznym wyjściu.")
-	elif "exit.main" in facts or "delivered_main" in facts:
-		lines.append("Spotkaliśmy się przy głównym wyjściu.")
-	lines.append("%s jest w kolekcji. Wybrano pomoc „%s”." % [loot, CampaignPreparation.title(StringName(result.prep_id))])
-	return " ".join(lines)
+		if last_heist != null and last_heist.report_dialogue != null:
+			_pending_dialogue.append(last_heist.report_dialogue)
+		_pending_dialogue.append(REPORT_AFTERMATH)
+	_pending_dialogue.append(CAMPAIGN_CLUES)
+	var saved := profile.to_dict()
+	for group in ["loot_ids", "discovery_ids", "known_tip_ids", "fact_ids"]:
+		for fact in saved[group]:
+			context[fact] = true
+	for heist_id in saved.completed_heist_ids:
+		context["completed." + str(heist_id)] = true
+	_start_dialogue(context)
 
 
 func _show_collection() -> void:

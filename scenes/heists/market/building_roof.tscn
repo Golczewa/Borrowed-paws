@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/heists/market/occlusion_panel.gd" id="fade"]
+
+[sub_resource type="StandardMaterial3D" id="timber"]
+albedo_color = Color(0.29, 0.31, 0.31, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+size = Vector3(10.86, 0.22, 8.84)
+material = SubResource("timber")
+
+[sub_resource type="StandardMaterial3D" id="slate"]
+albedo_color = Color(0.30, 0.39, 0.43, 1)
+roughness = 1.0
+
+[sub_resource type="PrismMesh" id="FoldedRoof"]
+size = Vector3(8.96, 1.18, 10.95)
+material = SubResource("slate")
+
+[sub_resource type="BoxShape3D" id="CeilingHullHull"]
+size = Vector3(10.45, 0.22, 8.42)
+
+[node name="Roof" type="Node3D"]
+script = ExtResource("fade")
+overhead = true
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("CeilingMesh")
+
+[node name="Pitch" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.59, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("FoldedRoof")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="CeilingHull" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0, 0, 0)
+shape = SubResource("CeilingHullHull")
