@@ -5,4 +5,4 @@
 [node name="Game" type="Node" unique_id=1575047435]
 script = ExtResource("1_game_flow")
 
-[node name="SceneSlot" type="Node" parent="."]
+[node name="SceneSlot" type="Node" parent="." unique_id=2104373813]

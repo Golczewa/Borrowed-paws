@@ -45,6 +45,8 @@ var detained: bool = false:
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _ai_direction: Vector3 = Vector3.ZERO
 var _primary_blocked_frame := -1
+var in_cooldown=false
+var special_action_cooldown=0
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector3.ZERO
@@ -167,3 +169,9 @@ func _update_visuals(direction: Vector3) -> void:
 func perform_special_action(_direction: Vector3) -> void:
 	pass
 
+func remove_cooldown() -> void:
+	in_cooldown=false
+
+func  start_cooldown() -> void:
+	in_cooldown=true
+	timer.start(special_action_cooldown)
