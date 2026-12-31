@@ -11,6 +11,7 @@
 [ext_resource type="Material" path="res://assets/materials/felt/forest_felt.tres" id="9_felt_material"]
 [ext_resource type="Curve3D" path="res://assets/materials/felt/forest_walk_path.tres" id="10_walk_path"]
 [ext_resource type="PackedScene" path="res://scenes/props/wooden_torch.tscn" id="11_torch"]
+[ext_resource type="PackedScene" uid="uid://cyaq4cwve57hl" path="res://assets/models/cat/Cat.glb" id="12_qlpqg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_evdi3"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -175,3 +176,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.148865, 0, 10.344147)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=828738072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.775452, 2.0454102, -3.9638062)
 shape = SubResource("BoxShape3D_gnusc")
+
+[node name="Cat" parent="." unique_id=236389154 instance=ExtResource("12_qlpqg")]
+position = Vector3(18.3, 0.01465, 6.04)
+rotation = Vector3(0, 2.8797933, 0)

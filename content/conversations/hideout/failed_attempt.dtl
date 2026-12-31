@@ -1,0 +1,16 @@
+if {attempt_alarm}:
+	jump closed
+jump empty
+
+label closed
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (report_skeptical): Po alarmie strażnik zamknął obchód. Możemy powtórzyć próbę z tą samą pomocą.
+jump what_next
+
+label empty
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (report_skeptical): Wróciłeś bez łupu. Jeśli chcesz, przygotuję tę samą pomoc na kolejną próbę.
+
+label what_next
+[signal arg="stage|raccoon|cat|report_lean|normal|true"]
+raccoon (ask): Co dalej z listami?

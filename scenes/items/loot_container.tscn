@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wooden_props/chest/chest.glb" id="Chest"]
+
+[sub_resource type="BoxShape3D" id="Shape"]
+size = Vector3(1.06, 0.85, 0.96)
+
+[node name="LootContainer" type="StaticBody3D"]
+
+[node name="Chest" parent="." instance=ExtResource("Chest")]
+position = Vector3(0, 0.02, 0)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.425, 0)
+shape = SubResource("Shape")
+
+[node name="Handle" type="Marker3D" parent="."]
+position = Vector3(0, 0.94, 0)

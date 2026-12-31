@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/heists/felt_hall.tscn" id="hall"]
+[ext_resource type="Script" path="res://scripts/content/board_marker.gd" id="marker"]
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_torch.tscn" id="torch"]
+[ext_resource type="PackedScene" path="res://scenes/heists/art/post_boxes.tscn" id="decor"]
+
+[sub_resource type="NavigationMesh" id="around_furniture"]
+vertices = PackedVector3Array(-9.25,0,-5.25,-5.18,0,-5.25,-0.42,0,-5.25,1.25,0,-5.25,-9.25,0,-1.58,-5.18,0,-1.58,-0.42,0,-1.58,1.25,0,-1.58,-9.25,0,1.58,-5.18,0,1.58,-0.42,0,1.58,1.25,0,1.58,-9.25,0,5.25,-5.18,0,5.25,-0.42,0,5.25,1.25,0,5.25)
+polygons = [PackedInt32Array(0,4,5,1), PackedInt32Array(1,5,6,2), PackedInt32Array(2,6,7,3), PackedInt32Array(4,8,9,5), PackedInt32Array(6,10,11,7), PackedInt32Array(8,12,13,9), PackedInt32Array(9,13,14,10), PackedInt32Array(10,14,15,11)]
+
+[sub_resource type="BoxShape3D" id="stock_shape"]
+size = Vector3(3.66,1.85,2.06)
+
+[node name="SortingOffice" type="Node3D"]
+
+[node name="Layout" parent="." instance=ExtResource("hall")]
+rotation_degrees = Vector3(0,90,0)
+
+[node name="Hall" parent="Layout" index="10"]
+navigation_mesh = SubResource("around_furniture")
+
+[node name="Staff" parent="Layout" index="11"]
+display_name = "archiwum poczty"
+allowed_role_ids = Array[StringName]([&"supervisor"])
+
+[node name="raccoon" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"raccoon"
+position = Vector3(-7,0.02,-2)
+
+[node name="courier" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"courier"
+position = Vector3(-4.9,0.02,-2.1)
+
+[node name="chief" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"chief"
+position = Vector3(6.7,0.02,1.8)
+
+[node name="pedestal" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"pedestal"
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(7.8,0.02,-3.7)
+
+[node name="stash" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"stash"
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(-1.4,0.02,3.6)
+
+[node name="evidence" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"evidence"
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(7.9,0.02,4)
+
+[node name="cat_main" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"cat_main"
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(-8.4,0.02,3.3)
+
+[node name="cat_side" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"cat_side"
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(5,0.02,-4.7)
+
+[node name="prepared_stash" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"prepared_stash"
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(3.4,0.02,-2.9)
+
+[node name="report" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"report"
+position = Vector3(-3.3,0.02,4.1)
+
+[node name="alarm_post" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"alarm_post"
+position = Vector3(5.7,0.02,4.3)
+
+[node name="release" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"release"
+position = Vector3(0,0.02,-2.7)
+
+[node name="delivery" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"delivery"
+position = Vector3(-0.5,0.02,-3)
+
+[node name="ramp" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"ramp"
+position = Vector3(-6,0.02,2.3)
+
+[node name="archive" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"archive"
+position = Vector3(8,0.02,-1)
+
+[node name="watch" type="Marker3D" parent="Layout"]
+script = ExtResource("marker")
+id = &"watch"
+position = Vector3(3.3,0.02,1.2)
+
+[node name="Light1" parent="Layout" instance=ExtResource("torch")]
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(-8,0,4.95)
+
+[node name="Light2" parent="Layout" instance=ExtResource("torch")]
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(8,0,4.95)
+
+[node name="Light3" parent="Layout" instance=ExtResource("torch")]
+rotation_degrees = Vector3(0,-90,0)
+position = Vector3(2,0,4.9)
+
+[node name="Display0" parent="Layout" instance=ExtResource("decor")]
+position = Vector3(-5,0,5.7)
+rotation_degrees = Vector3(0,0,0)
+
+[node name="Display1" parent="Layout" instance=ExtResource("decor")]
+position = Vector3(0.2,0,5.7)
+rotation_degrees = Vector3(0,0,0)
+
+[node name="Display2" parent="Layout" instance=ExtResource("decor")]
+position = Vector3(8.9,0,1.4)
+rotation_degrees = Vector3(0,90,0)
+
+[node name="StaffSign" type="Label3D" parent="Layout"]
+position = Vector3(2,1.65,3)
+billboard = 1
+text = "Archiwum • poczta"
+font_size = 36
+
+[node name="WozekPocztowy" type="StaticBody3D" parent="Layout" groups=["climbable"]]
+position = Vector3(-2.8,0,0)
+
+[node name="Stock" parent="Layout/WozekPocztowy" instance=ExtResource("decor")]
+scale = Vector3(1,1,2.25)
+
+[node name="Shape" type="CollisionShape3D" parent="Layout/WozekPocztowy"]
+position = Vector3(0,0.925,0)
+shape = SubResource("stock_shape")
+
+[editable path="Layout"]

@@ -8,11 +8,14 @@
 /.vscode/
 __pycache__/
 /art/
-/docs/*
+/docs/
+*.[Mm][Dd]
 /scripts/tools/
 [Rr][Ee][Aa][Dd][Mm][Ee]
 [Rr][Ee][Aa][Dd][Mm][Ee].*
-/AGENTS.md
+/Nagraj*.cmd
+/nagrania/
+*.tscn*.tmp
 *.log
 
 # Art source files, backups, archives and captures
@@ -36,7 +39,8 @@ __pycache__/
 *.mp4
 *.webm
 
-# Test and comparison scenes. game.tscn uses player/player.tscn.
+# Local tests and comparison scenes
+/verification/
 tests/
 /scenes/map/3d_test.tscn
 /scenes/map/forest/forest_room2_comparison.tscn
@@ -62,6 +66,11 @@ tests/
 /assets/props/skrzynia.png*
 /assets/props/trawka.png*
 /assets/props/trawy.png*
+
+# Source artwork for the wooden animal models
+/assets/player/bobr_mistrz1.png*
+/assets/player/borsuk1.png*
+/assets/player/lis1.png*
 
 # Working textures and PNGs regenerated from embedded textures in these GLBs
 /assets/models/wooden_animals/*/*_frame_[01]_*.png*

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Lime"]
+albedo_color = Color(0.68, 0.64, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="Slate"]
+albedo_color = Color(0.32, 0.38, 0.42, 1)
+
+[sub_resource type="StandardMaterial3D" id="Recess"]
+albedo_color = Color(0.37, 0.37, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="Wall"]
+material = SubResource("Lime")
+size = Vector3(6, 3.6, 5)
+
+[sub_resource type="PrismMesh" id="Roof"]
+material = SubResource("Slate")
+size = Vector3(5.5, 1.6, 6.35)
+
+[sub_resource type="BoxMesh" id="Door"]
+material = SubResource("Recess")
+size = Vector3(0.95, 1.85, 0.12)
+
+[sub_resource type="BoxMesh" id="Window"]
+material = SubResource("Recess")
+size = Vector3(0.97, 0.84, 0.12)
+
+[sub_resource type="BoxMesh" id="Chimney"]
+material = SubResource("Lime")
+size = Vector3(0.56, 1.25, 0.62)
+
+[node name="House" type="Node3D"]
+
+[node name="Walls" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("Wall")
+
+[node name="FoldedRoof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.4, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Roof")
+
+[node name="Chimney" type="MeshInstance3D" parent="."]
+position = Vector3(1.95, 4.85, 0.7)
+mesh = SubResource("Chimney")
+
+[node name="Entry" type="MeshInstance3D" parent="."]
+position = Vector3(0.65, 0.925, -2.51)
+mesh = SubResource("Door")
+
+[node name="Window" type="MeshInstance3D" parent="."]
+position = Vector3(-1.45, 2.05, -2.51)
+mesh = SubResource("Window")

@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.9,0.66,0.31,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_ink"]
+albedo_color = Color(0.12,0.21,0.25,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_wax"]
+albedo_color = Color(0.63,0.12,0.12,1)
+roughness = 0.91
+
+[sub_resource type="CylinderMesh" id="mesh0"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.18
+radial_segments = 20
+material = SubResource("mat_brass")
+
+[sub_resource type="CylinderMesh" id="mesh1"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.07
+radial_segments = 20
+material = SubResource("mat_ink")
+
+[sub_resource type="CylinderMesh" id="mesh2"]
+top_radius = 0.105
+bottom_radius = 0.105
+height = 0.25
+radial_segments = 20
+material = SubResource("mat_brass")
+
+[sub_resource type="SphereMesh" id="mesh3"]
+radius = 0.18
+height = 0.32
+radial_segments = 12
+rings = 5
+material = SubResource("mat_wax")
+
+[sub_resource type="CylinderMesh" id="mesh4"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.04
+radial_segments = 20
+material = SubResource("mat_brass")
+
+[node name="Pieczec" type="Node3D"]
+
+[node name="Seal" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.12,0)
+mesh = SubResource("mesh0")
+
+[node name="Heel" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.23,0)
+mesh = SubResource("mesh1")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.37,0)
+mesh = SubResource("mesh2")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.55,0)
+mesh = SubResource("mesh3")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.71,0)
+mesh = SubResource("mesh4")

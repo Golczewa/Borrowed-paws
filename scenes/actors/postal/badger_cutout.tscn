@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wooden_animals/badger/badger.glb" id="cutout"]
+
+[node name="Figure" instance=ExtResource("cutout")]

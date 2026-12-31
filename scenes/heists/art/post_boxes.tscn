@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_ink"]
+albedo_color = Color(0.12,0.21,0.25,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_oak"]
+albedo_color = Color(0.56,0.33,0.17,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_walnut"]
+albedo_color = Color(0.28,0.14,0.085,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_parchment"]
+albedo_color = Color(0.86,0.77,0.59,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.9,0.66,0.31,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_sky"]
+albedo_color = Color(0.46,0.61,0.63,1)
+roughness = 0.91
+
+[sub_resource type="StandardMaterial3D" id="mat_copper"]
+albedo_color = Color(0.72,0.4,0.18,1)
+roughness = 0.91
+
+[sub_resource type="BoxMesh" id="mesh0"]
+size = Vector3(3.4,2.32,0.16)
+material = SubResource("mat_ink")
+
+[sub_resource type="BoxMesh" id="mesh1"]
+size = Vector3(0.1,2.34,0.43)
+material = SubResource("mat_oak")
+
+[sub_resource type="BoxMesh" id="mesh2"]
+size = Vector3(3.5,0.12,0.49)
+material = SubResource("mat_walnut")
+
+[sub_resource type="BoxMesh" id="mesh3"]
+size = Vector3(0.55,0.22,0.36)
+material = SubResource("mat_parchment")
+
+[sub_resource type="BoxMesh" id="mesh4"]
+size = Vector3(0.19,0.063,0.025)
+material = SubResource("mat_brass")
+
+[sub_resource type="BoxMesh" id="mesh5"]
+size = Vector3(0.64,0.26,0.36)
+material = SubResource("mat_sky")
+
+[sub_resource type="BoxMesh" id="mesh6"]
+size = Vector3(0.55,0.3,0.36)
+material = SubResource("mat_copper")
+
+[sub_resource type="BoxMesh" id="mesh7"]
+size = Vector3(0.64,0.22,0.36)
+material = SubResource("mat_parchment")
+
+[sub_resource type="BoxMesh" id="mesh8"]
+size = Vector3(0.55,0.26,0.36)
+material = SubResource("mat_sky")
+
+[sub_resource type="BoxMesh" id="mesh9"]
+size = Vector3(0.64,0.3,0.36)
+material = SubResource("mat_copper")
+
+[node name="Skrytki" type="Node3D"]
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.18,0.16)
+mesh = SubResource("mesh0")
+
+[node name="Upright0" type="MeshInstance3D" parent="."]
+position = Vector3(-1.7,1.18,0)
+mesh = SubResource("mesh1")
+
+[node name="Upright1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.85,1.18,0)
+mesh = SubResource("mesh1")
+
+[node name="Upright2" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.18,0)
+mesh = SubResource("mesh1")
+
+[node name="Upright3" type="MeshInstance3D" parent="."]
+position = Vector3(0.8499999999999999,1.18,0)
+mesh = SubResource("mesh1")
+
+[node name="Upright4" type="MeshInstance3D" parent="."]
+position = Vector3(1.7,1.18,0)
+mesh = SubResource("mesh1")
+
+[node name="Shelf0" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.08,0)
+mesh = SubResource("mesh2")
+
+[node name="Shelf1" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.815,0)
+mesh = SubResource("mesh2")
+
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.55,0)
+mesh = SubResource("mesh2")
+
+[node name="Shelf3" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.285,0)
+mesh = SubResource("mesh2")
+
+[node name="Parcel0" type="MeshInstance3D" parent="."]
+position = Vector3(-1.27,0.3,-0.06)
+mesh = SubResource("mesh3")
+
+[node name="Number0" type="MeshInstance3D" parent="."]
+position = Vector3(-1.27,0.085,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42000000000000004,0.3,-0.06)
+mesh = SubResource("mesh5")
+
+[node name="Number1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42000000000000004,0.085,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel2" type="MeshInstance3D" parent="."]
+position = Vector3(0.42999999999999994,0.3,-0.06)
+mesh = SubResource("mesh6")
+
+[node name="Number2" type="MeshInstance3D" parent="."]
+position = Vector3(0.42999999999999994,0.085,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel3" type="MeshInstance3D" parent="."]
+position = Vector3(1.2799999999999998,0.3,-0.06)
+mesh = SubResource("mesh7")
+
+[node name="Number3" type="MeshInstance3D" parent="."]
+position = Vector3(1.2799999999999998,0.085,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel4" type="MeshInstance3D" parent="."]
+position = Vector3(-1.27,1.0350000000000001,-0.06)
+mesh = SubResource("mesh8")
+
+[node name="Number4" type="MeshInstance3D" parent="."]
+position = Vector3(-1.27,0.8200000000000001,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42000000000000004,1.0350000000000001,-0.06)
+mesh = SubResource("mesh9")
+
+[node name="Number5" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42000000000000004,0.8200000000000001,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel6" type="MeshInstance3D" parent="."]
+position = Vector3(0.42999999999999994,1.0350000000000001,-0.06)
+mesh = SubResource("mesh3")
+
+[node name="Number6" type="MeshInstance3D" parent="."]
+position = Vector3(0.42999999999999994,0.8200000000000001,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel7" type="MeshInstance3D" parent="."]
+position = Vector3(1.2799999999999998,1.0350000000000001,-0.06)
+mesh = SubResource("mesh5")
+
+[node name="Number7" type="MeshInstance3D" parent="."]
+position = Vector3(1.2799999999999998,0.8200000000000001,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel8" type="MeshInstance3D" parent="."]
+position = Vector3(-1.27,1.77,-0.06)
+mesh = SubResource("mesh6")
+
+[node name="Number8" type="MeshInstance3D" parent="."]
+position = Vector3(-1.27,1.555,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel9" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42000000000000004,1.77,-0.06)
+mesh = SubResource("mesh7")
+
+[node name="Number9" type="MeshInstance3D" parent="."]
+position = Vector3(-0.42000000000000004,1.555,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel10" type="MeshInstance3D" parent="."]
+position = Vector3(0.42999999999999994,1.77,-0.06)
+mesh = SubResource("mesh8")
+
+[node name="Number10" type="MeshInstance3D" parent="."]
+position = Vector3(0.42999999999999994,1.555,-0.27)
+mesh = SubResource("mesh4")
+
+[node name="Parcel11" type="MeshInstance3D" parent="."]
+position = Vector3(1.2799999999999998,1.77,-0.06)
+mesh = SubResource("mesh9")
+
+[node name="Number11" type="MeshInstance3D" parent="."]
+position = Vector3(1.2799999999999998,1.555,-0.27)
+mesh = SubResource("mesh4")

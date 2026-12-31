@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/felt_floor.gdshader" id="weave"]
+[ext_resource type="Texture2D" path="res://assets/materials/felt/felt_fibers.png" id="fibers"]
+
+[resource]
+shader = ExtResource("weave")
+shader_parameter/felt_fibers = ExtResource("fibers")
+shader_parameter/felt_color = Color(0.48, 0.39, 0.28, 1)
+shader_parameter/tile_meters = 3.8
+shader_parameter/fiber_relief = 0.65

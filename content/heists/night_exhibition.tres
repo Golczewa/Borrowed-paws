@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="PawHeist" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/heist_def.gd" id="heist"]
+[ext_resource type="Script" path="res://scripts/content/character_def.gd" id="character"]
+[ext_resource type="Script" path="res://scripts/content/role_def.gd" id="role"]
+[ext_resource type="PackedScene" path="res://scenes/heists/night_exhibition/board.tscn" id="board"]
+[ext_resource type="Resource" path="res://content/species/raccoon.tres" id="raccoon"]
+[ext_resource type="Resource" path="res://content/species/boar.tres" id="boar"]
+[ext_resource type="Resource" path="res://content/species/squirrel.tres" id="squirrel"]
+[ext_resource type="Script" path="res://scripts/social/request_def.gd" id="request"]
+[ext_resource type="Resource" path="res://content/dialogue/exhibition_security.tres" id="security"]
+[ext_resource type="Resource" path="res://content/dialogue/exhibition_rounds.tres" id="rounds"]
+[ext_resource type="Resource" path="res://content/dialogue/exhibition_inspect.tres" id="inspect"]
+[ext_resource type="PackedScene" path="res://scenes/items/loot_bell.tscn" id="bell"]
+[ext_resource type="Resource" path="res://content/conversations/hideout/exhibition_report.dtl" id="debrief"]
+
+[sub_resource type="Resource" id="role_thief"]
+script = ExtResource("role")
+id = &"thief"
+display_name = "Szop"
+
+[sub_resource type="Resource" id="body_raccoon"]
+script = ExtResource("character")
+body_id = &"raccoon"
+species = ExtResource("raccoon")
+role = SubResource("role_thief")
+spawn_id = &"raccoon"
+routine_stops = Array[StringName]([])
+
+[sub_resource type="Resource" id="role_porter"]
+script = ExtResource("role")
+id = &"porter"
+display_name = "Tragarz"
+
+[sub_resource type="Resource" id="body_porter"]
+script = ExtResource("character")
+body_id = &"porter"
+species = ExtResource("boar")
+role = SubResource("role_porter")
+spawn_id = &"porter"
+routine_stops = Array[StringName]([&"porter_wait", &"foyer"])
+initial_routine_pause = 2.65
+
+[sub_resource type="Resource" id="role_employee"]
+script = ExtResource("role")
+id = &"employee"
+display_name = "Pracownica"
+
+[sub_resource type="Resource" id="body_employee"]
+script = ExtResource("character")
+body_id = &"employee"
+species = ExtResource("squirrel")
+role = SubResource("role_employee")
+spawn_id = &"employee"
+routine_stops = Array[StringName]([&"foyer", &"desk"])
+
+[sub_resource type="Resource" id="role_guard"]
+script = ExtResource("role")
+id = &"guard"
+display_name = "Strażnik"
+
+[sub_resource type="Resource" id="body_guard"]
+script = ExtResource("character")
+body_id = &"guard"
+species = ExtResource("boar")
+role = SubResource("role_guard")
+spawn_id = &"guard"
+routine_stops = Array[StringName]([&"watch", &"archive"])
+
+[resource]
+script = ExtResource("heist")
+id = &"night_exhibition"
+display_name = "Nocna wystawa"
+description = "Pod mosiężnym dzwonem zachował się znak dawnej poczty. Przynieś go kotu, zanim wystawa zostanie zamknięta."
+loot_id = &"loot.bell"
+loot_name = "Dzwon kuriera"
+loot_scene = ExtResource("bell")
+guard_id = &"guard"
+security = ExtResource("security")
+requests = Array[ExtResource("request")]([ExtResource("inspect"), ExtResource("rounds")])
+delivery_tip = "Dzik stojący na pedale w sali podnosi osłonę gabloty w warsztacie. Pracownica może poprosić strażnika przy rampie o oględziny dostawy."
+report_dialogue = ExtResource("debrief")
+board = ExtResource("board")
+starting_body = &"raccoon"
+cast = Array[ExtResource("character")]([SubResource("body_raccoon"), SubResource("body_porter"), SubResource("body_employee"), SubResource("body_guard")])

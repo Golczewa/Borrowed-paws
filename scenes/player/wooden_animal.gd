@@ -27,6 +27,11 @@ const WOOD_REBOUND_ANGLE := deg_to_rad(4.0)
 @onready var player:Player = get_parent().get_parent().get_parent()
 @onready var facing: Node3D = $Facing
 var poses: Array[Node3D] = []
+var _dialogue_stance := Transform3D.IDENTITY
+var _dialogue_cutout: Node3D
+var _dialogue_model: PackedScene
+var _dialogue_accent_left := 0.0
+const DIALOGUE_BEAT := 0.37
 
 var resting_rotation := Vector3.ZERO
 var resting_position := Vector3.ZERO
@@ -51,7 +56,8 @@ func _ready() -> void:
 	resting_position = facing.position
 	turn_progress = 1.0 if sprite.flip_h else 0.0
 	for pose: Node3D in facing.get_children():
-		poses.append(pose)
+		if not pose is Marker3D:
+			poses.append(pose)
 	for mesh: MeshInstance3D in poses[0].find_children("*", "MeshInstance3D", true, false):
 		var bounds := (facing.global_transform.affine_inverse() * mesh.global_transform) * mesh.get_aabb()
 		topple_pivot.z = maxf(topple_pivot.z, maxf(bounds.end.z, -bounds.position.z))
@@ -86,6 +92,22 @@ func _process(delta: float) -> void:
 	_update_facing(delta)
 	_sync_visuals()
 
+
+func set_dialogue_stance(stance: Transform3D, model: PackedScene, accent := false) -> void:
+	_dialogue_stance = stance
+	_dialogue_accent_left = DIALOGUE_BEAT if accent else 0.0
+	if model != _dialogue_model:
+		if _dialogue_cutout:
+			_dialogue_cutout.hide()
+			_dialogue_cutout.queue_free()
+			_dialogue_cutout = null
+		_dialogue_model = model
+		if model:
+			_dialogue_cutout = model.instantiate() as Node3D
+			facing.add_child(_dialogue_cutout)
+			_dialogue_cutout.transform = poses[0].transform
+	_sync_visuals()
+
 func _update_facing(delta: float) -> void:
 	var local_velocity := global_basis.orthonormalized().inverse() * character.velocity
 	var movement := Vector2(local_velocity.x, local_velocity.z)
@@ -114,12 +136,22 @@ func _update_facing(delta: float) -> void:
 	facing.basis = topple * Basis.from_euler(rotation)
 	var hop := (turn_arc * TURN_HOP_HEIGHT + step_height * step_weight) * upright
 	facing.position = resting_position + topple_pivot - topple * topple_pivot + Vector3.UP * hop
+	if character.is_active_player and (speed > MOVEMENT_THRESHOLD or jump_airborne):
+		_dialogue_accent_left = 0.0
+		return
+	facing.transform *= _dialogue_stance
+	if _dialogue_accent_left > 0.0:
+		_dialogue_accent_left = maxf(0.0, _dialogue_accent_left - delta)
+		var beat := sin(PI * _dialogue_accent_left / DIALOGUE_BEAT)
+		facing.rotate_object_local(Vector3.BACK, deg_to_rad(3.0) * beat)
+		facing.position.y += beat * 0.07
 
 func _update_topple(delta: float) -> Basis:
-	var target := 1.0 if player.dead else 0.0
-	var duration := STAND_DURATION if character.is_active_player else TOPPLE_DURATION
+	var should_stand := character.is_active_player or (character.heist_controlled and not character.detained)
+	var target := 0.0 if should_stand else 1.0
+	var duration := STAND_DURATION if should_stand else TOPPLE_DURATION
 	var previous_progress := topple_progress
-	if character.is_active_player or character.is_on_floor():
+	if should_stand or character.is_on_floor():
 		topple_progress = move_toward(topple_progress, target, delta / duration)
 	rebound_remaining = maxf(0.0, rebound_remaining - delta)
 	if previous_progress < 1.0 and topple_progress == 1.0:
@@ -159,5 +191,9 @@ func _sync_visuals() -> void:
 		frame_index = mini(1, poses.size() - 1) if previous_vertical_speed > 0.0 else 0
 	if topple_progress > 0.2:
 		frame_index = 0
+	var show_cutout := _dialogue_cutout != null and not jump_airborne and topple_progress < 0.2 \
+		and Vector2(character.velocity.x, character.velocity.z).length() < MOVEMENT_THRESHOLD
 	for index in range(poses.size()):
-		poses[index].visible = index == frame_index
+		poses[index].visible = index == frame_index and not show_cutout
+	if _dialogue_cutout:
+		_dialogue_cutout.visible = show_cutout

@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="PawHeist" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/heist_def.gd" id="heist"]
+[ext_resource type="Script" path="res://scripts/content/character_def.gd" id="character"]
+[ext_resource type="Script" path="res://scripts/content/role_def.gd" id="role"]
+[ext_resource type="PackedScene" path="res://scenes/heists/market/market.tscn" id="board"]
+[ext_resource type="PackedScene" path="res://scenes/heists/market/silver_bell.tscn" id="bell"]
+[ext_resource type="Resource" path="res://content/species/raccoon.tres" id="raccoon"]
+[ext_resource type="Resource" path="res://content/species/fox.tres" id="fox"]
+[ext_resource type="Resource" path="res://content/species/squirrel.tres" id="squirrel"]
+[ext_resource type="Resource" path="res://content/species/badger.tres" id="badger"]
+[ext_resource type="Resource" path="res://content/species/beaver.tres" id="beaver"]
+[ext_resource type="Resource" path="res://content/species/boar.tres" id="boar"]
+
+[sub_resource type="Resource" id="role_raccoon"]
+script = ExtResource("role")
+id = &"raccoon"
+display_name = "Szop"
+
+[sub_resource type="Resource" id="actor_raccoon"]
+script = ExtResource("character")
+body_id = &"raccoon"
+species = ExtResource("raccoon")
+role = SubResource("role_raccoon")
+spawn_id = &"raccoon"
+
+[sub_resource type="Resource" id="role_thief"]
+script = ExtResource("role")
+id = &"thief"
+display_name = "Ślusarz"
+
+[sub_resource type="Resource" id="actor_thief"]
+script = ExtResource("character")
+body_id = &"thief"
+species = ExtResource("fox")
+role = SubResource("role_thief")
+spawn_id = &"thief"
+routine_stops = Array[StringName]([&"workshop_door", &"thief"])
+
+[sub_resource type="Resource" id="role_secretary"]
+script = ExtResource("role")
+id = &"secretary"
+display_name = "Sekretarka"
+
+[sub_resource type="Resource" id="actor_secretary"]
+script = ExtResource("character")
+body_id = &"secretary"
+species = ExtResource("squirrel")
+role = SubResource("role_secretary")
+spawn_id = &"secretary"
+routine_stops = Array[StringName]([&"inn_steps", &"secretary"])
+
+[sub_resource type="Resource" id="role_mayor"]
+script = ExtResource("role")
+id = &"mayor"
+display_name = "Burmistrz"
+
+[sub_resource type="Resource" id="actor_mayor"]
+script = ExtResource("character")
+body_id = &"mayor"
+species = ExtResource("badger")
+role = SubResource("role_mayor")
+spawn_id = &"mayor"
+
+[sub_resource type="Resource" id="role_master"]
+script = ExtResource("role")
+id = &"master"
+display_name = "Bóbr"
+
+[sub_resource type="Resource" id="actor_master"]
+script = ExtResource("character")
+body_id = &"master"
+species = ExtResource("beaver")
+role = SubResource("role_master")
+spawn_id = &"master"
+routine_stops = Array[StringName]([&"inn_bench", &"master"])
+
+[sub_resource type="Resource" id="role_guard"]
+script = ExtResource("role")
+id = &"guard"
+display_name = "Strażnik"
+
+[sub_resource type="Resource" id="actor_guard"]
+script = ExtResource("character")
+body_id = &"guard"
+species = ExtResource("boar")
+role = SubResource("role_guard")
+spawn_id = &"guard"
+routine_stops = Array[StringName]([&"west_watch", &"guard"])
+
+[sub_resource type="Resource" id="role_deputy"]
+script = ExtResource("role")
+id = &"deputy"
+display_name = "Klucznik"
+
+[sub_resource type="Resource" id="actor_deputy"]
+script = ExtResource("character")
+body_id = &"deputy"
+species = ExtResource("boar")
+role = SubResource("role_deputy")
+spawn_id = &"deputy"
+routine_stops = Array[StringName]([&"east_watch", &"deputy"])
+
+[resource]
+script = ExtResource("heist")
+id = &"founders_bell"
+display_name = "Skarb założycieli"
+description = "Trwa święto miasteczka. Na środku rynku błyszczy skarb, a kot już czeka przy wózku."
+starting_body = &"raccoon"
+guard_id = &"guard"
+loot_id = &"loot.founders_bell"
+loot_name = "Skarb założycieli"
+loot_scene = ExtResource("bell")
+board = ExtResource("board")
+cast = Array[ExtResource("character")]([SubResource("actor_raccoon"), SubResource("actor_thief"), SubResource("actor_secretary"), SubResource("actor_mayor"), SubResource("actor_master"), SubResource("actor_guard"), SubResource("actor_deputy")])
+preparation_ids = Array[StringName]([&"info"])
+delivery_tip = "Na rynku posłuchaj straży. W karczmie i w kryjówce przy różowym szyldzie usłyszysz inne pomysły. Kot odbiera skarb od szopa."

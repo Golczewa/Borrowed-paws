@@ -1,0 +1,41 @@
+[signal arg="stage|cat|raccoon|look|normal|false"]
+cat (briefing_satisfied): Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+[signal arg="stage|raccoon|cat|report_listen|normal|false"]
+raccoon (ask): Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+
+[signal arg="stage|cat|raccoon|look|still|false"]
+cat (report_lean): Quis nostrud exercitation?
+- Ut enim ad minim veniam. | [id="short"]
+	jump short
+- Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. | [id="long"]
+	jump long
+
+label short
+[signal arg="stage|raccoon|cat|report_skeptical|normal|false"]
+raccoon (innocent): Ut enim ad minim veniam.
+jump consider
+
+label long
+[signal arg="stage|raccoon|cat|briefing_idle|normal|false"]
+raccoon (point): Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+jump surprise
+
+label consider
+[signal arg="stage|cat|raccoon|point|normal|false"]
+cat (briefing_prepare): Aliquam erat volutpat.
+jump aside
+
+label surprise
+[signal arg="stage|cat|raccoon|innocent|normal|false"]
+cat (report_startled): Quid nunc?
+
+label aside
+[signal arg="stage|raccoon|cat|play_crouch|normal|false"]
+raccoon (neutral): Aenean commodo ligula eget dolor.
+
+[signal arg="stage|cat|raccoon|look|normal|false"]
+cat (briefing_point): Excepteur sint occaecat cupidatat non proident.
+
+[signal arg="stage|raccoon|cat|play_groom|normal|true"]
+raccoon (look): Et cetera.

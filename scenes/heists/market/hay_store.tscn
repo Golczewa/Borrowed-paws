@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/content/board_marker.gd" id="marker"]
+
+[sub_resource type="StandardMaterial3D" id="Straw"]
+albedo_color = Color(0.78, 0.49, 0.12, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Twine"]
+albedo_color = Color(0.31, 0.19, 0.085, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Bale"]
+top_radius = 0.6
+bottom_radius = 0.6
+height = 1.65
+radial_segments = 12
+rings = 1
+material = SubResource("Straw")
+
+[sub_resource type="CylinderMesh" id="Band"]
+top_radius = 0.61
+bottom_radius = 0.61
+height = 0.065
+radial_segments = 12
+rings = 1
+material = SubResource("Twine")
+
+[sub_resource type="BoxShape3D" id="StackShape"]
+size = Vector3(3.45, 1.13, 1.62)
+
+[sub_resource type="StandardMaterial3D" id="Flame"]
+albedo_color = Color(1, 0.28, 0.035, 1)
+emission_enabled = true
+emission = Color(1, 0.22, 0.025, 1)
+
+[node name="HayStore" type="Node3D"]
+
+[node name="Stack" type="StaticBody3D" parent="."]
+
+[node name="Collision" type="CollisionShape3D" parent="Stack"]
+position = Vector3(0, 0.58, 0)
+shape = SubResource("StackShape")
+
+[node name="Left" type="MeshInstance3D" parent="Stack"]
+position = Vector3(-1.15, 0.6, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Bale")
+
+[node name="Band0" type="MeshInstance3D" parent="Stack/Left"]
+position = Vector3(0, -0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Band1" type="MeshInstance3D" parent="Stack/Left"]
+position = Vector3(0, 0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Middle" type="MeshInstance3D" parent="Stack"]
+position = Vector3(0, 0.6, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Bale")
+
+[node name="Band0" type="MeshInstance3D" parent="Stack/Middle"]
+position = Vector3(0, -0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Band1" type="MeshInstance3D" parent="Stack/Middle"]
+position = Vector3(0, 0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Right" type="MeshInstance3D" parent="Stack"]
+position = Vector3(1.15, 0.6, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Bale")
+
+[node name="Band0" type="MeshInstance3D" parent="Stack/Right"]
+position = Vector3(0, -0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Band1" type="MeshInstance3D" parent="Stack/Right"]
+position = Vector3(0, 0.51, 0)
+mesh = SubResource("Band")
+
+[node name="TopLeft" type="MeshInstance3D" parent="Stack"]
+position = Vector3(-0.575, 1.61, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Bale")
+
+[node name="Band0" type="MeshInstance3D" parent="Stack/TopLeft"]
+position = Vector3(0, -0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Band1" type="MeshInstance3D" parent="Stack/TopLeft"]
+position = Vector3(0, 0.51, 0)
+mesh = SubResource("Band")
+
+[node name="TopRight" type="MeshInstance3D" parent="Stack"]
+position = Vector3(0.575, 1.61, 0)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Bale")
+
+[node name="Band0" type="MeshInstance3D" parent="Stack/TopRight"]
+position = Vector3(0, -0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Band1" type="MeshInstance3D" parent="Stack/TopRight"]
+position = Vector3(0, 0.51, 0)
+mesh = SubResource("Band")
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(0, 3.1, 0)
+pixel_size = 0.009
+billboard = 1
+font_size = 28
+outline_size = 5
+text = "Skład siana"
+
+[node name="hay" type="Marker3D" parent="."]
+position = Vector3(0, 0.04, -1.65)
+script = ExtResource("marker")
+id = &"hay"
+
+[node name="GuardSpot" type="Marker3D" parent="."]
+position = Vector3(2.5, 0, -0.5)
+
+[node name="DeputySpot" type="Marker3D" parent="."]
+position = Vector3(-0.6, 0, -2.65)
+
+[node name="Fire" type="Node3D" parent="."]
+visible = false
+
+[node name="Left" type="CSGPolygon3D" parent="Fire"]
+position = Vector3(-1.09, 0.61, -0.84)
+scale = Vector3(0.95, 0.95, 1)
+polygon = PackedVector2Array(-0.36, 0.12, -0.4, 0.54, -0.27, 0.91, -0.15, 0.72, 0, 1.49, 0.18, 1.04, 0.15, 0.74, 0.37, 0.94, 0.4, 0.52, 0.31, 0.16, 0, 0)
+depth = 0.06
+material = SubResource("Flame")
+
+[node name="Center" type="CSGPolygon3D" parent="Fire"]
+position = Vector3(-0.34, 1.47, -0.85)
+scale = Vector3(1.08, 1.08, 1)
+polygon = PackedVector2Array(-0.36, 0.12, -0.4, 0.54, -0.27, 0.91, -0.15, 0.72, 0, 1.49, 0.18, 1.04, 0.15, 0.74, 0.37, 0.94, 0.4, 0.52, 0.31, 0.16, 0, 0)
+depth = 0.06
+material = SubResource("Flame")
+
+[node name="Right" type="CSGPolygon3D" parent="Fire"]
+position = Vector3(0.85, 1.21, -0.84)
+scale = Vector3(0.83, 0.83, 1)
+polygon = PackedVector2Array(-0.36, 0.12, -0.4, 0.54, -0.27, 0.91, -0.15, 0.72, 0, 1.49, 0.18, 1.04, 0.15, 0.74, 0.37, 0.94, 0.4, 0.52, 0.31, 0.16, 0, 0)
+depth = 0.06
+material = SubResource("Flame")
+
+[node name="Glow" type="OmniLight3D" parent="Fire"]
+position = Vector3(0, 1.55, -1.15)
+light_color = Color(1, 0.46, 0.12, 1)
+light_energy = 2.4
+omni_range = 6.0

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/felt/felt_fibers.png" id="2_fiber"]
+
+[sub_resource type="StandardMaterial3D" id="RedFelt"]
+albedo_color = Color(0.76, 0.09, 0.15, 1)
+albedo_texture = ExtResource("2_fiber")
+roughness = 1.0
+metallic_specular = 0.05
+uv1_triplanar = true
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="SphereMesh" id="Ball"]
+material = SubResource("RedFelt")
+radius = 0.102
+height = 0.204
+radial_segments = 20
+rings = 12
+
+[node name="CatToyBall" type="Node3D"]
+
+[node name="Felt" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.102, 0)
+mesh = SubResource("Ball")

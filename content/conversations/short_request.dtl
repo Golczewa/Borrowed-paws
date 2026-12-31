@@ -1,0 +1,4 @@
+requester (ask): {request_title}
+[signal arg="resolve_request"]
+recipient (look): {request_reply}
+[signal arg="commit_request"]

@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/items/loot_hud.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.067, 0.092, 0.116, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.4, 0.29, 0.75)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[node name="LootHud" type="CanvasLayer"]
+script = ExtResource("script")
+
+[node name="Card" type="PanelContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -348.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Lines" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.82, 0.55, 1.0)
+theme_override_font_sizes/font_size = 17
+
+[node name="Status" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.9, 1.0)
+theme_override_font_sizes/font_size = 14
+
+[node name="Goal" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.83, 0.82, 1.0)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="Prompt" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.77, 0.76, 1.0)
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+
+[node name="Notice" type="Label" parent="Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.7, 0.55, 1.0)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2

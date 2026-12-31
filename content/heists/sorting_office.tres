@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="PawHeist" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/heist_def.gd" id="heist"]
+[ext_resource type="Script" path="res://scripts/content/character_def.gd" id="character"]
+[ext_resource type="Script" path="res://scripts/content/role_def.gd" id="role"]
+[ext_resource type="PackedScene" path="res://scenes/heists/sorting_office/board.tscn" id="board"]
+[ext_resource type="PackedScene" path="res://scenes/heists/art/postal_seal.tscn" id="loot"]
+[ext_resource type="Resource" path="res://content/species/raccoon.tres" id="raccoon"]
+[ext_resource type="Resource" path="res://content/species/marten.tres" id="marten"]
+[ext_resource type="Resource" path="res://content/species/badger.tres" id="badger"]
+[ext_resource type="Script" path="res://scripts/social/request_def.gd" id="request"]
+[ext_resource type="Resource" path="res://content/dialogue/sorting_office_security.tres" id="security"]
+[ext_resource type="Resource" path="res://content/dialogue/sorting_office_inspect.tres" id="inspect"]
+[ext_resource type="Resource" path="res://content/dialogue/sorting_office_rounds.tres" id="rounds"]
+
+[sub_resource type="Resource" id="r_thief"]
+script = ExtResource("role")
+id = &"thief"
+display_name = "Szop"
+
+[sub_resource type="Resource" id="b_raccoon"]
+script = ExtResource("character")
+body_id = &"raccoon"
+role = SubResource("r_thief")
+species = ExtResource("raccoon")
+spawn_id = &"raccoon"
+routine_stops = Array[StringName]([])
+
+[sub_resource type="Resource" id="r_courier"]
+script = ExtResource("role")
+id = &"courier"
+display_name = "Kurier"
+
+[sub_resource type="Resource" id="b_courier"]
+script = ExtResource("character")
+body_id = &"courier"
+role = SubResource("r_courier")
+species = ExtResource("badger")
+spawn_id = &"courier"
+routine_stops = Array[StringName]([&"ramp", &"delivery"])
+
+[sub_resource type="Resource" id="r_supervisor"]
+script = ExtResource("role")
+id = &"supervisor"
+display_name = "Kierowniczka"
+
+[sub_resource type="Resource" id="b_chief"]
+script = ExtResource("character")
+body_id = &"chief"
+role = SubResource("r_supervisor")
+species = ExtResource("marten")
+spawn_id = &"chief"
+routine_stops = Array[StringName]([&"archive", &"delivery", &"watch"])
+
+[resource]
+script = ExtResource("heist")
+id = &"sorting_office"
+board = ExtResource("board")
+starting_body = &"raccoon"
+cast = Array[ExtResource("character")]([SubResource("b_raccoon"), SubResource("b_courier"), SubResource("b_chief")])
+display_name = "Nocna sortownia"
+description = "Uszkodzone listy trafiają do archiwum. Pieczęć kierowniczki pozwoli kotu odczytać znaki zwrotu."
+loot_id = &"loot.postal_seal"
+loot_name = "Mosiężna pieczęć"
+loot_scene = ExtResource("loot")
+guard_id = &"chief"
+unlock_any = Array[StringName]([&"loot.bell", &"story.postal_tip"])
+discoveries = Array[StringName]([&"story.returned_letters"])
+security = ExtResource("security")
+requests = Array[ExtResource("request")]([ExtResource("inspect"), ExtResource("rounds")])
+delivery_tip = "Pieczęć jest za przegrodą archiwum. Kierowniczka wychodzi do rampy na obchód."

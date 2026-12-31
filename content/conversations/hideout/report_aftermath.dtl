@@ -1,0 +1,62 @@
+if {attempt_recovered}:
+	jump recovered
+jump was_swap_seen
+
+label recovered
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (briefing_satisfied): Odzyskałeś łup z depozytu straży.
+
+label was_swap_seen
+if {attempt_seen_swap}:
+	jump swap_seen
+jump has_alarm
+
+label swap_seen
+[signal arg="stage|cat|raccoon|neutral|still|false"]
+cat (report_lean): Ktoś widział zmianę ciała.
+
+label has_alarm
+if {attempt_alarm}:
+	jump alarm
+jump no_alarm
+
+label alarm
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (report_skeptical): Wyprowadziłeś łup mimo alarmu.
+jump case_smashed
+
+label no_alarm
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (briefing_satisfied): Udało się bez alarmu.
+
+label case_smashed
+if {attempt_case_smashed}:
+	jump has_side_exit
+jump well_done
+
+label well_done
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (ask): I jak mi poszło?
+
+label has_side_exit
+if {report_exit_side}:
+	jump side_exit
+jump has_main_exit
+
+label side_exit
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (briefing_point): Spotkaliśmy się przy bocznym wyjściu.
+jump collection
+
+label has_main_exit
+if {report_exit_main}:
+	jump main_exit
+jump collection
+
+label main_exit
+[signal arg="stage|cat|raccoon|neutral|normal|false"]
+cat (briefing_point): Spotkaliśmy się przy głównym wyjściu.
+
+label collection
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (briefing_satisfied): {loot} jest w kolekcji. Wybrano pomoc „{preparation}”.

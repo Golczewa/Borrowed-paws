@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/heists/market/blockout_house.tscn" id="house"]
+
+[sub_resource type="StandardMaterial3D" id="Clay"]
+albedo_color = Color(0.46, 0.40, 0.35, 1)
+
+[sub_resource type="PrismMesh" id="CrossGable"]
+material = SubResource("Clay")
+size = Vector3(6.4, 2.4, 5.4)
+
+[node name="GableHouse" instance=ExtResource("house")]
+
+[node name="FoldedRoof" parent="." index="1"]
+position = Vector3(0, 4.8, 0)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("CrossGable")
+
+[node name="Chimney" parent="." index="2"]
+position = Vector3(1.15, 5.55, 1.5)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PawSecurity" format=3]
+
+[ext_resource type="Script" path="res://scripts/social/security_def.gd" id="security"]
+[ext_resource type="Script" path="res://scripts/social/relationship_def.gd" id="relationship"]
+[ext_resource type="AudioStream" path="res://assets/audio/exhibition_bell.wav" id="alarm_bell"]
+
+[sub_resource type="Resource" id="trusted_employee"]
+script = ExtResource("relationship")
+requester_id = &"employee"
+target_id = &"guard"
+trust = 20
+
+[sub_resource type="Resource" id="familiar_porter"]
+script = ExtResource("relationship")
+requester_id = &"porter"
+target_id = &"guard"
+trust = 5
+
+[resource]
+script = ExtResource("security")
+independent_alarm_station = true
+alarm_sound = ExtResource("alarm_bell")
+allow_debug_controls = false
+witness_role_ids = Array[StringName]([&"employee", &"porter"])
+authorized_carrier_roles = Array[StringName]([&"porter", &"guard"])
+relationships = Array[ExtResource("relationship")]([SubResource("trusted_employee"), SubResource("familiar_porter")])

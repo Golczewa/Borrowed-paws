@@ -1,0 +1,21 @@
+label question
+[signal arg="stage|requester|guard|look|accent|false"]
+requester (ask): Którędy dziś pójdziesz na obchód?
+
+label resolve
+[signal arg="resolve_request"]
+if {outcome} == "exhibition.rounds.clue":
+	jump clue
+jump refusal
+
+label clue
+[signal arg="stage|guard|requester|neutral|normal|false"]
+guard (look): {exhibition_rounds_clue}
+jump commit
+
+label refusal
+[signal arg="stage|guard|requester|look|still|false"]
+guard (neutral): {exhibition_rounds_refuse}
+
+label commit
+[signal arg="commit_request"]

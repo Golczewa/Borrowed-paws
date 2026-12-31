@@ -7,12 +7,10 @@ class_name Player extends Node3D
 @onready var camera: Camera3D = $Camera3D
 @onready var animal_buttons:Array[Node] = $animal_buttons/HBoxContainer.get_children()
 
-const MAX_HEALTH:=5
 
 var active_animal: AnimalCharacter
-var health:=MAX_HEALTH
-var dead:=false
-var animals:Array[AnimalCharacter]
+
+var animals
 
 func _ready() -> void:
 	var i:=0
@@ -32,12 +30,22 @@ func _ready() -> void:
 		_possess_animal(starting_animal)
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(&"return_to_raccoon"):
+		if is_instance_valid(starting_animal) and active_animal != starting_animal:
+			_possess_animal(starting_animal, false)
+	elif Input.is_action_just_pressed("switch_character") and active_animal != null:
+		var target_animal := active_animal.get_closest_swappable_animal()
+		if target_animal != null:
+			_possess_animal(target_animal)
+		else:
+			print("Come closer to another animal.")
+			
 	if active_animal != null:
 		var target_pos := active_animal.get_global_transform_interpolated().origin + camera_offset
 		var follow_weight := 1.0 - exp(-camera_smooth_speed * delta)
 		camera.global_position = camera.global_position.lerp(target_pos, follow_weight)
 
-func _possess_animal(new_animal: AnimalCharacter) -> void:
+func _possess_animal(new_animal: AnimalCharacter, transfer_momentum := true) -> void:
 	var transferred_velocity := Vector3.ZERO
 	if active_animal != null:
 		transferred_velocity = Vector3(active_animal.velocity.x, 0.0, active_animal.velocity.z)
@@ -47,29 +55,15 @@ func _possess_animal(new_animal: AnimalCharacter) -> void:
 	active_animal = new_animal
 	active_animal.is_active_player = true
 
-	if transferred_velocity.length() > 0.1:
+	if transfer_momentum and transferred_velocity.length() > 0.1:
 		active_animal.velocity.x = transferred_velocity.x
 		active_animal.velocity.z = transferred_velocity.z
 
 	print("Body taken: ", active_animal.name)
 
-func get_boar()->AnimalCharacter:
-	return get_node_or_null("Boar") as AnimalCharacter
-
-func get_animals()->Array[AnimalCharacter]:
+func get_animals()->Array[Node]:
+	var animals:Array[Node]=[]
+	for child in get_children():
+		if child is AnimalCharacter:
+			animals.append(child)
 	return animals
-
-func take_dmg(dmg:int)->void:
-	health-=dmg
-	if health<0:
-		dead=true
-	print("player took ",dmg," damage")
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if active_animal == null:
-		return
-	if event is InputEventKey and event.pressed and not event.echo:
-		var index:int = event.keycode - KEY_1
-		if index >= 0 and index < animals.size():
-			_possess_animal(animals[index])

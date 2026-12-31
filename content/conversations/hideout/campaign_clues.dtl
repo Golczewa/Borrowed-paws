@@ -1,0 +1,43 @@
+if {story_returned_letters}:
+	jump letter
+jump has_depot_tip
+
+label letter
+[signal arg="stage|cat|raccoon|neutral|normal|{report_present}"]
+cat (briefing_prepare): Pieczęć otworzyła skrzynię z listami. Jeden był dla nas. „Czekałam całą zimę na wiadomość od brata. Dziś list wreszcie dotarł. Dziękuję. — Zosia z leśnej poczty”
+jump finish_report
+
+label has_depot_tip
+if {story_postal_tip}:
+	jump depot_tip
+jump has_bell
+
+label depot_tip
+[signal arg="stage|cat|raccoon|neutral|normal|{report_present}"]
+cat (briefing_point): Trop ze Składu prowadzi do nocnej sortowni. Zaznaczyłem ją na mapie.
+jump finish_report
+
+label has_bell
+if {loot_bell}:
+	jump bell_tip
+jump first_tip
+
+label bell_tip
+[signal arg="stage|cat|raccoon|neutral|normal|{report_present}"]
+cat (briefing_point): Znak na dzwonie prowadzi do nocnej sortowni. Zaznaczyłem ją na mapie.
+jump finish_report
+
+label first_tip
+[signal arg="stage|cat|raccoon|neutral|normal|{report_present}"]
+cat (briefing_point): Zacznij od wystawy albo sprawdź przesyłki w Składzie.
+
+label finish_report
+if {report_present}:
+	jump end
+jump briefing_close
+
+label briefing_close
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (briefing_satisfied): Tę część zostawiam w twoich łapach.
+
+label end

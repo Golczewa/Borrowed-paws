@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/heists/heist_session.gd" id="root"]
+[ext_resource type="Resource" path="res://content/catalog.tres" id="catalog"]
+[ext_resource type="Script" path="res://scenes/actors/possession_controller.gd" id="possess"]
+[ext_resource type="Script" path="res://scenes/actors/camera_rig.gd" id="camera"]
+[ext_resource type="Script" path="res://scripts/ai/order_system.gd" id="orders"]
+[ext_resource type="Script" path="res://scripts/social/social_system.gd" id="social"]
+[ext_resource type="Script" path="res://scripts/items/loot_system.gd" id="loot"]
+[ext_resource type="Script" path="res://scenes/heists/field_menu.gd" id="menu"]
+
+[node name="HeistSession" type="Node3D"]
+script = ExtResource("root")
+catalog = ExtResource("catalog")
+
+[node name="Cast" type="Node3D" parent="."]
+
+[node name="Possession" type="Node" parent="."]
+script = ExtResource("possess")
+
+[node name="CameraRig" type="Camera3D" parent="."]
+current = true
+script = ExtResource("camera")
+
+[node name="Orders" type="Node3D" parent="."]
+script = ExtResource("orders")
+target_collision_mask = 1048576
+
+[node name="Social" type="Node3D" parent="."]
+script = ExtResource("social")
+
+[node name="Loot" type="Node3D" parent="."]
+script = ExtResource("loot")
+
+[node name="FieldMenu" type="CanvasLayer" parent="."]
+layer = 8
+script = ExtResource("menu")

@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/heists/market/occlusion_panel.gd" id="fade"]
+
+[sub_resource type="StandardMaterial3D" id="latte"]
+albedo_color = Color(0.68, 0.64, 0.55, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="WestMesh"]
+size = Vector3(3.66, 3.6, 0.2)
+material = SubResource("latte")
+
+[sub_resource type="BoxMesh" id="LintelMesh"]
+size = Vector3(3.14, 0.94, 0.2)
+material = SubResource("latte")
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.36, 0.39, 0.39, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="WestPaneFrontMesh"]
+size = Vector3(1.31, 0.84, 0.045)
+material = SubResource("glass")
+
+[sub_resource type="BoxMesh" id="PanelBackMesh"]
+size = Vector3(10.4, 3.6, 0.2)
+material = SubResource("latte")
+
+[sub_resource type="BoxMesh" id="PanelLeftMesh"]
+size = Vector3(8.24, 3.6, 0.2)
+material = SubResource("latte")
+
+[sub_resource type="BoxShape3D" id="BackHull"]
+size = Vector3(10.45, 3.6, 0.24)
+
+[sub_resource type="BoxShape3D" id="WestHull"]
+size = Vector3(0.24, 3.6, 8.45)
+
+[sub_resource type="BoxShape3D" id="FrontLeftHull"]
+size = Vector3(3.7, 3.6, 0.24)
+
+[sub_resource type="BoxShape3D" id="LintelHull"]
+size = Vector3(3.1, 0.94, 0.24)
+
+[node name="Walls" type="Node3D"]
+
+[node name="Front" type="Node3D" parent="."]
+position = Vector3(0, 0, -4.12)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("fade")
+
+[node name="West" type="MeshInstance3D" parent="Front"]
+position = Vector3(-3.37, 1.8, 0)
+mesh = SubResource("WestMesh")
+
+[node name="East" type="MeshInstance3D" parent="Front"]
+position = Vector3(3.37, 1.8, 0)
+mesh = SubResource("WestMesh")
+
+[node name="Lintel" type="MeshInstance3D" parent="Front"]
+position = Vector3(0, 3.13, 0)
+mesh = SubResource("LintelMesh")
+
+[node name="WestPaneFront" type="MeshInstance3D" parent="Front"]
+position = Vector3(-3.432, 1.99, -0.105)
+mesh = SubResource("WestPaneFrontMesh")
+
+[node name="EastPaneFront" type="MeshInstance3D" parent="Front"]
+position = Vector3(3.432, 1.99, -0.105)
+mesh = SubResource("WestPaneFrontMesh")
+
+[node name="Back" type="Node3D" parent="."]
+position = Vector3(0, 0, 4.08)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("fade")
+
+[node name="PanelBack" type="MeshInstance3D" parent="Back"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("PanelBackMesh")
+
+[node name="Left" type="Node3D" parent="."]
+position = Vector3(-5.13, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("fade")
+
+[node name="PanelLeft" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("PanelLeftMesh")
+
+[node name="WestPaneLeft" type="MeshInstance3D" parent="Left"]
+position = Vector3(-2.7192, 1.99, -0.105)
+mesh = SubResource("WestPaneFrontMesh")
+
+[node name="EastPaneLeft" type="MeshInstance3D" parent="Left"]
+position = Vector3(2.7192, 1.99, -0.105)
+mesh = SubResource("WestPaneFrontMesh")
+
+[node name="Right" type="Node3D" parent="."]
+position = Vector3(5.13, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("fade")
+
+[node name="PanelRight" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, 1.8, 0)
+mesh = SubResource("PanelLeftMesh")
+
+[node name="WestPaneRight" type="MeshInstance3D" parent="Right"]
+position = Vector3(-2.7192, 1.99, -0.105)
+mesh = SubResource("WestPaneFrontMesh")
+
+[node name="EastPaneRight" type="MeshInstance3D" parent="Right"]
+position = Vector3(2.7192, 1.99, -0.105)
+mesh = SubResource("WestPaneFrontMesh")
+
+[node name="Solids" type="StaticBody3D" parent="."]
+
+[node name="Back" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 1.8, 4.08)
+shape = SubResource("BackHull")
+
+[node name="West" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-5.13, 1.8, 0)
+shape = SubResource("WestHull")
+
+[node name="East" type="CollisionShape3D" parent="Solids"]
+position = Vector3(5.13, 1.8, 0)
+shape = SubResource("WestHull")
+
+[node name="FrontLeft" type="CollisionShape3D" parent="Solids"]
+position = Vector3(-3.39, 1.8, -4.12)
+shape = SubResource("FrontLeftHull")
+
+[node name="FrontRight" type="CollisionShape3D" parent="Solids"]
+position = Vector3(3.39, 1.8, -4.12)
+shape = SubResource("FrontLeftHull")
+
+[node name="Lintel" type="CollisionShape3D" parent="Solids"]
+position = Vector3(0, 3.13, -4.12)
+shape = SubResource("LintelHull")

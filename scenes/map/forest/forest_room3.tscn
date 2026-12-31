@@ -6,9 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b52g0q605qn7c" path="res://scenes/map/breakable_wall.tscn" id="3_g7p82"]
 [ext_resource type="PackedScene" uid="uid://b2rybtarsuty5" path="res://scenes/props/magic_wall.tscn" id="4_7ch0j"]
 [ext_resource type="PackedScene" uid="uid://dq23tqc7yiy22" path="res://scenes/props/weight_button.tscn" id="5_q3mlr"]
-[ext_resource type="PackedScene" uid="uid://620jrp4k4bt8" path="res://scenes/props/magic_ball.tscn" id="6_bpvy7"]
 [ext_resource type="PackedScene" uid="uid://x7lovax3oney" path="res://scenes/props/floor_generator.tscn" id="7_njtbm"]
-[ext_resource type="Script" uid="uid://cdkst6hryimas" path="res://scenes/props/magic_ball.gd" id="8_j35h0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_is4nn"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -105,8 +103,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.738861, 0, -9.241333)
 required_weight = "low"
 
 [node name="Node3D3" parent="puzzle" unique_id=1710892061 node_paths=PackedStringArray("triggers") instance=ExtResource("4_7ch0j")]
-transform = Transform3D(-2.2, 0, -3.3219078e-07, 0, 2.2, 0, 3.3219078e-07, 0, -2.2, -0.51175594, -0.37200928, 22.105385)
-triggers = [NodePath("../Node3D4")]
+transform = Transform3D(-2.1, 0, -3.1709118e-07, 0, 2.1, 0, 3.1709118e-07, 0, -2.1, -0.62020874, -0.37200928, 20.57605)
+triggers = [NodePath("../RaccoonButton")]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="puzzle/Node3D3" unique_id=1836591174]
 transform = Transform3D(0.28284273, 0, -0.28284273, 0, 0.4, 0, 0.28284273, 0, 0.28284273, -0.36952686, 0.21635742, -0.034259796)
@@ -115,9 +113,8 @@ light_energy = 8.008
 light_size = 1.945
 omni_range = 9.287825
 
-[node name="Node3D4" parent="puzzle" unique_id=1092872962 instance=ExtResource("6_bpvy7")]
+[node name="RaccoonButton" parent="puzzle" unique_id=1092872962 instance=ExtResource("5_q3mlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.347351, 0, -8.809692)
-script = ExtResource("8_j35h0")
 
 [node name="Node3D" parent="." unique_id=1137934851 instance=ExtResource("7_njtbm")]
 transform = Transform3D(32.02879, 0, 0, 0, 1, 0, 0, 0, 35.37489, 0.7717924, 0, 1.6521606)

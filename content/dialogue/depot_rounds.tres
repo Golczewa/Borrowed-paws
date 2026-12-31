@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="PawRequest" format=3]
+[ext_resource type="Script" path="res://scripts/social/request_def.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/social/request_variant.gd" id="v"]
+
+[ext_resource type="Resource" path="res://content/conversations/short_request.dtl" id="timeline"]
+
+[sub_resource type="Resource" id="alarm"]
+script = ExtResource("v")
+id = &"on_alert"
+requires_alarm = 2
+text = "Wszyscy na stanowiska. Porozmawiamy po alarmie."
+
+[sub_resource type="Resource" id="accepted"]
+script = ExtResource("v")
+id = &"night_shift"
+requester_role_ids = Array[StringName]([&"loader"])
+minimum_trust = 10
+requires_alarm = 1
+requires_clear_record = true
+requires_no_delivery_order = true
+fact_id = &"clue.depot_rounds"
+effect = 2
+text = "Po zamknięciu biura schodzę na dół, do dostawy."
+
+[sub_resource type="Resource" id="fallback"]
+script = ExtResource("v")
+id = &"refused"
+text = "Przyślij ładowacza z listą przewozową."
+
+[resource]
+dialogue = ExtResource("timeline")
+script = ExtResource("main")
+id = &"rounds"
+display_name = "Kiedy rusza obchód?"
+target_role_ids = Array[StringName]([&"foreman"])
+variants = Array[ExtResource("v")]([SubResource("alarm"), SubResource("accepted"), SubResource("fallback")])

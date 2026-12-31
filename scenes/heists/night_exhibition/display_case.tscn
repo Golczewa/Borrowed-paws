@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exhibition/display_case.gd" id="case"]
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.47, 0.26, 0.12, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="BluePaint"]
+albedo_color = Color(0.12, 0.27, 0.30, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Velvet"]
+albedo_color = Color(0.35, 0.16, 0.21, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Copper"]
+albedo_color = Color(0.73, 0.43, 0.18, 1)
+metallic = 0.24
+roughness = 0.64
+
+[sub_resource type="StandardMaterial3D" id="GreenLamp"]
+albedo_color = Color(0.58, 0.84, 0.35, 1)
+emission_enabled = true
+emission = Color(0.59, 0.94, 0.30, 1)
+
+[sub_resource type="StandardMaterial3D" id="RedLamp"]
+albedo_color = Color(0.82, 0.31, 0.14, 1)
+emission_enabled = true
+emission = Color(0.76, 0.20, 0.06, 1)
+
+[sub_resource type="BoxMesh" id="Base"]
+material = SubResource("Oak")
+size = Vector3(1.68, 0.16, 1.05)
+
+[sub_resource type="BoxMesh" id="Plinth"]
+material = SubResource("BluePaint")
+size = Vector3(1.52, 0.59, 0.92)
+
+[sub_resource type="BoxMesh" id="Shelf"]
+material = SubResource("Oak")
+size = Vector3(1.70, 0.125, 1.05)
+
+[sub_resource type="BoxMesh" id="Cushion"]
+material = SubResource("Velvet")
+size = Vector3(1.30, 0.045, 0.92)
+
+[sub_resource type="BoxMesh" id="Backing"]
+material = SubResource("BluePaint")
+size = Vector3(1.55, 0.73, 0.10)
+
+[sub_resource type="BoxMesh" id="Post"]
+material = SubResource("Oak")
+size = Vector3(0.105, 0.73, 0.11)
+
+[sub_resource type="BoxMesh" id="Canopy"]
+material = SubResource("Oak")
+size = Vector3(1.73, 0.10, 1.10)
+
+[sub_resource type="BoxMesh" id="Rail"]
+material = SubResource("Copper")
+size = Vector3(1.40, 0.07, 0.09)
+
+[sub_resource type="BoxMesh" id="Slat"]
+material = SubResource("Copper")
+size = Vector3(0.085, 0.65, 0.075)
+
+[sub_resource type="BoxMesh" id="SideRail"]
+material = SubResource("Copper")
+size = Vector3(0.085, 0.075, 0.78)
+
+[sub_resource type="BoxMesh" id="Latch"]
+material = SubResource("Copper")
+size = Vector3(1.50, 0.12, 0.24)
+
+[sub_resource type="BoxMesh" id="LatchBlock"]
+material = SubResource("Copper")
+size = Vector3(0.34, 0.34, 0.24)
+
+[sub_resource type="SphereMesh" id="LampOpen"]
+material = SubResource("GreenLamp")
+radius = 0.105
+height = 0.16
+
+[sub_resource type="SphereMesh" id="LampClosed"]
+material = SubResource("RedLamp")
+radius = 0.092
+height = 0.14
+
+[sub_resource type="BoxShape3D" id="BaseShape"]
+size = Vector3(1.68, 0.89, 1.05)
+
+[sub_resource type="BoxShape3D" id="LatchShape"]
+size = Vector3(1.46, 0.36, 0.26)
+
+[node name="DisplayCase" type="StaticBody3D" groups=["paw_display_case"]]
+script = ExtResource("case")
+
+[node name="ItemRest" type="Marker3D" parent="."]
+position = Vector3(0, 0.92, 0.20)
+
+[node name="PickupApproach" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.32)
+
+[node name="LatchShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.85, -0.55)
+shape = SubResource("LatchShape")
+
+[node name="Plinth" type="StaticBody3D" parent="."]
+
+[node name="Foot" type="MeshInstance3D" parent="Plinth"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Base")
+
+[node name="Cabinet" type="MeshInstance3D" parent="Plinth"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("Plinth")
+
+[node name="Shelf" type="MeshInstance3D" parent="Plinth"]
+position = Vector3(0, 0.82, 0)
+mesh = SubResource("Shelf")
+
+[node name="Cushion" type="MeshInstance3D" parent="Plinth"]
+position = Vector3(0, 0.898, 0)
+mesh = SubResource("Cushion")
+
+[node name="Collision" type="CollisionShape3D" parent="Plinth"]
+position = Vector3(0, 0.445, 0)
+shape = SubResource("BaseShape")
+
+[node name="Backing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.25, -0.47)
+mesh = SubResource("Backing")
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.74, 1.25, 0.46)
+mesh = SubResource("Post")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.74, 1.25, 0.46)
+mesh = SubResource("Post")
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.65, 0)
+mesh = SubResource("Canopy")
+
+[node name="Door" type="Node3D" parent="."]
+position = Vector3(0, 1.61, 0.49)
+
+[node name="Rail" type="MeshInstance3D" parent="Door"]
+position = Vector3(0, -0.65, 0)
+mesh = SubResource("Rail")
+
+[node name="SlatFarLeft" type="MeshInstance3D" parent="Door"]
+position = Vector3(-0.64, -0.33, 0)
+mesh = SubResource("Slat")
+
+[node name="SlatLeft" type="MeshInstance3D" parent="Door"]
+position = Vector3(-0.32, -0.33, 0)
+mesh = SubResource("Slat")
+
+[node name="SlatMiddle" type="MeshInstance3D" parent="Door"]
+position = Vector3(0, -0.33, 0)
+mesh = SubResource("Slat")
+
+[node name="SlatRight" type="MeshInstance3D" parent="Door"]
+position = Vector3(0.32, -0.33, 0)
+mesh = SubResource("Slat")
+
+[node name="SlatFarRight" type="MeshInstance3D" parent="Door"]
+position = Vector3(0.64, -0.33, 0)
+mesh = SubResource("Slat")
+
+[node name="LeftShutter" type="Node3D" parent="."]
+position = Vector3(-0.73, 1.54, 0)
+
+[node name="NearSlat" type="MeshInstance3D" parent="LeftShutter"]
+position = Vector3(0, -0.33, 0.22)
+mesh = SubResource("Slat")
+
+[node name="BackSlat" type="MeshInstance3D" parent="LeftShutter"]
+position = Vector3(0, -0.33, -0.16)
+mesh = SubResource("Slat")
+
+[node name="Rail" type="MeshInstance3D" parent="LeftShutter"]
+position = Vector3(0, -0.61, 0)
+mesh = SubResource("SideRail")
+
+[node name="RightShutter" type="Node3D" parent="."]
+position = Vector3(0.73, 1.54, 0)
+
+[node name="NearSlat" type="MeshInstance3D" parent="RightShutter"]
+position = Vector3(0, -0.33, 0.22)
+mesh = SubResource("Slat")
+
+[node name="BackSlat" type="MeshInstance3D" parent="RightShutter"]
+position = Vector3(0, -0.33, -0.16)
+mesh = SubResource("Slat")
+
+[node name="Rail" type="MeshInstance3D" parent="RightShutter"]
+position = Vector3(0, -0.61, 0)
+mesh = SubResource("SideRail")
+
+[node name="Latch" type="Node3D" parent="."]
+
+[node name="Bar" type="MeshInstance3D" parent="Latch"]
+position = Vector3(0, 0.87, -0.55)
+mesh = SubResource("Latch")
+
+[node name="Block" type="MeshInstance3D" parent="Latch"]
+position = Vector3(0, 0.87, -0.66)
+mesh = SubResource("LatchBlock")
+
+[node name="Label" type="Label3D" parent="Latch"]
+position = Vector3(0.89, 0.62, -0.82)
+billboard = 1
+font_size = 24
+pixel_size = 0.005
+outline_size = 6
+modulate = Color(1, 0.83, 0.55, 1)
+text = "Zatrzask"
+
+[node name="BrokenLatch" type="Node3D" parent="."]
+visible = false
+
+[node name="Bar" type="MeshInstance3D" parent="BrokenLatch"]
+position = Vector3(-0.15, 0.10, -0.92)
+rotation_degrees = Vector3(12, -24, -7)
+mesh = SubResource("Latch")
+
+[node name="Block" type="MeshInstance3D" parent="BrokenLatch"]
+position = Vector3(0.43, 0.12, -1.04)
+rotation_degrees = Vector3(58, 27, 7)
+mesh = SubResource("LatchBlock")
+
+[node name="LampBase" type="MeshInstance3D" parent="."]
+position = Vector3(0.54, 1.76, 0.03)
+mesh = SubResource("LampClosed")
+
+[node name="OpenIndicator" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0.54, 1.76, 0.03)
+mesh = SubResource("LampOpen")

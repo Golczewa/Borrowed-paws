@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="PawRequest" format=3]
+
+[ext_resource type="Script" path="res://scripts/social/request_def.gd" id="request"]
+[ext_resource type="Script" path="res://scripts/social/request_variant.gd" id="variant"]
+
+[ext_resource type="Resource" path="res://content/conversations/short_request.dtl" id="timeline"]
+
+[sub_resource type="Resource" id="check_suspect"]
+script = ExtResource("variant")
+id = &"exhibition.inspect.check"
+requires_suspect = true
+text = "Chwileczkę. Gdzie cię już dzisiaj widziałem?"
+effect = 3
+
+[sub_resource type="Resource" id="inspect"]
+script = ExtResource("variant")
+id = &"exhibition.inspect.agree"
+requester_role_ids = Array[StringName]([&"employee", &"porter"])
+minimum_trust = 5
+requires_alarm = 1
+requires_clear_record = true
+requires_access_marker_id = &"delivery"
+requires_no_delivery_order = true
+text = "Już idę. Sprawdzę skrzynię przy dostawie."
+effect = 1
+marker_id = &"delivery"
+duration = 7.0
+
+[sub_resource type="Resource" id="refusal"]
+script = ExtResource("variant")
+id = &"exhibition.inspect.refuse"
+text = "Sprawy dostawy załatwiam z nocną zmianą."
+
+[resource]
+dialogue = ExtResource("timeline")
+script = ExtResource("request")
+id = &"inspect_delivery"
+display_name = "Sprawdź dostawę"
+target_role_ids = Array[StringName]([&"guard"])
+variants = Array[ExtResource("variant")]([SubResource("check_suspect"), SubResource("inspect"), SubResource("refusal")])

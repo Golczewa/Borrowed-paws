@@ -15,10 +15,27 @@ extends CharacterBody3D
 @export var push_force: float = 2.0
 @export_enum("low", "medium", "high") var weight_class: String = "medium"
 
+@export_group("Heist Identity")
+@export var body_id: StringName
+@export var species_id: StringName
+@export var role_id: StringName
+@export var can_be_possessed: bool = true
 
 @export_group("Animal Capabilities")
-@export var is_active_player: bool = false
-@export var special_action_cooldown: float = 1.0
+@export var is_active_player: bool = false:
+	set(value):
+		if is_active_player and not value and heist_controlled:
+			_stop_intent()
+		is_active_player = value
+
+var heist_controlled: bool = false
+# A captive follows the escort even while the player still occupies this body.
+var is_escorted := false
+var detained: bool = false:
+	set(value):
+		if value and not detained:
+			_stop_intent()
+		detained = value
 
 @onready var visuals: Node3D = $Visuals
 @onready var sprite: AnimatedSprite3D = $Visuals/AnimatedSprite3D
@@ -26,27 +43,54 @@ extends CharacterBody3D
 @onready var timer:Timer=$Timer
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var in_cooldown:bool=false
+var _ai_direction: Vector3 = Vector3.ZERO
+var _primary_blocked_frame := -1
 
 func _physics_process(delta: float) -> void:
-	_apply_gravity(delta)
-	
-	if is_active_player:
-		if Input.is_action_just_pressed("jump") and is_on_floor():
-			velocity.y = jump_velocity
-			
-		var input_dir := _get_input_direction()
-		_handle_movement(input_dir, delta)
-		_update_visuals(input_dir)
-		
-		if Input.is_action_just_pressed("action_primary"):
-			perform_special_action()
+	var direction := Vector3.ZERO
+	var jump_pressed := false
+	var action_pressed := false
+	if detained:
+		velocity.x = 0.0
+		velocity.z = 0.0
+	elif is_active_player and not is_escorted:
+		direction = _get_input_direction()
+		jump_pressed = Input.is_action_just_pressed("jump")
+		action_pressed = Engine.get_physics_frames() != _primary_blocked_frame and Input.is_action_just_pressed("action_primary")
 	else:
-		_handle_movement(Vector3.ZERO, delta)
-			
+		direction = _ai_direction if heist_controlled else Vector3.ZERO
+
+	_apply_movement_intent(direction, jump_pressed, action_pressed, delta)
 	var velocity_before_move := velocity
 	move_and_slide()
-	_handle_collisions(velocity_before_move)
+	if not detained:
+		_handle_collisions(velocity_before_move)
+
+func set_ai_direction(direction: Vector3) -> void:
+	_ai_direction = Vector3.ZERO if detained else Vector3(direction.x, 0.0, direction.z).limit_length(1.0)
+
+
+func suppress_primary_action_for_frame() -> void:
+	_primary_blocked_frame = Engine.get_physics_frames()
+
+func _stop_intent() -> void:
+	set_ai_direction(Vector3.ZERO)
+	velocity.x = 0.0
+	velocity.z = 0.0
+	_on_intent_stopped()
+
+func _on_intent_stopped() -> void:
+	pass
+
+func _apply_movement_intent(direction: Vector3, jump_pressed: bool, action_pressed: bool, delta: float) -> void:
+	_apply_gravity(delta)
+	if jump_pressed and is_on_floor():
+		velocity.y = jump_velocity
+	_handle_movement(direction, delta)
+	if is_active_player or heist_controlled:
+		_update_visuals(direction)
+	if action_pressed:
+		perform_special_action(direction)
 
 func _handle_collisions(velocity_before_move: Vector3) -> void:
 	for i in get_slide_collision_count():
@@ -58,6 +102,8 @@ func _handle_collisions(velocity_before_move: Vector3) -> void:
 			if abs(normal.y) < 0.3:
 				var push_dir := Vector3(-normal.x, 0.0, -normal.z).normalized()
 				collider.apply_central_impulse(push_dir * push_force * 0.15)
+		if heist_controlled:
+			_on_slide_collision(collision, velocity_before_move)
 
 func _on_slide_collision(_collision: KinematicCollision3D, _velocity_before_move: Vector3) -> void:
 	pass
@@ -77,7 +123,9 @@ func get_closest_swappable_animal() -> AnimalCharacter:
 	return closest_animal
 
 func _get_input_direction() -> Vector3:
-	var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	return _camera_relative_direction(Input.get_vector("move_left", "move_right", "move_up", "move_down"))
+
+func _camera_relative_direction(raw_input: Vector2) -> Vector3:
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return Vector3(raw_input.x, 0.0, raw_input.y)
@@ -99,11 +147,12 @@ func _handle_movement(direction: Vector3, delta: float) -> void:
 	if direction != Vector3.ZERO:
 		velocity.x = move_toward(velocity.x, direction.x * max_speed, current_accel * delta)
 		velocity.z = move_toward(velocity.z, direction.z * max_speed, current_accel * delta)
-		$Visuals/AnimatedSprite3D.play("walk")
+		if sprite.sprite_frames.has_animation(&"walk"):
+			sprite.play(&"walk")
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, current_friction * delta)
 		velocity.z = move_toward(velocity.z, 0.0, current_friction * delta)
-		$Visuals/AnimatedSprite3D.stop()
+		sprite.stop()
 
 func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
@@ -115,12 +164,6 @@ func _update_visuals(direction: Vector3) -> void:
 	elif direction.x > 0.05:
 		sprite.flip_h = false
 		
-func perform_special_action() -> void:
+func perform_special_action(_direction: Vector3) -> void:
 	pass
 
-func remove_cooldown() -> void:
-	in_cooldown=false
-
-func  start_cooldown() -> void:
-	in_cooldown=true
-	timer.start(special_action_cooldown)
