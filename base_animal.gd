@@ -1,8 +1,6 @@
 class_name AnimalCharacter
 extends CharacterBody3D
 
-@export var icon:=Texture2D
-
 @export_group("Movement Stats")
 @export var max_speed: float = 5.0
 @export var acceleration: float = 30.0
@@ -40,13 +38,10 @@ var detained: bool = false:
 @onready var visuals: Node3D = $Visuals
 @onready var sprite: AnimatedSprite3D = $Visuals/AnimatedSprite3D
 @onready var swap_area: Area3D = $SwapArea
-@onready var timer:Timer=$Timer
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _ai_direction: Vector3 = Vector3.ZERO
 var _primary_blocked_frame := -1
-var in_cooldown=false
-var special_action_cooldown=0
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector3.ZERO
@@ -104,7 +99,7 @@ func _handle_collisions(velocity_before_move: Vector3) -> void:
 			if abs(normal.y) < 0.3:
 				var push_dir := Vector3(-normal.x, 0.0, -normal.z).normalized()
 				collider.apply_central_impulse(push_dir * push_force * 0.15)
-		if heist_controlled:
+		if heist_controlled or is_active_player:
 			_on_slide_collision(collision, velocity_before_move)
 
 func _on_slide_collision(_collision: KinematicCollision3D, _velocity_before_move: Vector3) -> void:
@@ -168,10 +163,3 @@ func _update_visuals(direction: Vector3) -> void:
 		
 func perform_special_action(_direction: Vector3) -> void:
 	pass
-
-func remove_cooldown() -> void:
-	in_cooldown=false
-
-func  start_cooldown() -> void:
-	in_cooldown=true
-	timer.start(special_action_cooldown)

@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/wooden_animals/beaver/beaver.glb" id="cutout"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_animals/beaver_step/beaver_step.glb" id="step"]
 [ext_resource type="Script" path="res://scenes/player/wooden_animal.gd" id="wood"]
 
 [node name="Figure" type="Node3D"]
@@ -10,9 +11,9 @@ script = ExtResource("wood")
 
 [node name="Pose0" parent="Facing" instance=ExtResource("cutout")]
 
-[node name="Pose1" parent="Facing" instance=ExtResource("cutout")]
+[node name="Pose1" parent="Facing" instance=ExtResource("step")]
 visible = false
-scale = Vector3(1.018, 0.982, 1)
 
 [node name="CapAnchor" type="Marker3D" parent="Facing"]
-position = Vector3(0.4, 1.48, 0)
+position = Vector3(-0.034, 1.52, 0)
+scale = Vector3(0.94, 1, 0.94)

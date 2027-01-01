@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/content/character_def.gd" id="character"]
 [ext_resource type="Script" path="res://scripts/content/role_def.gd" id="role"]
 [ext_resource type="PackedScene" path="res://scenes/heists/market/market.tscn" id="board"]
-[ext_resource type="PackedScene" path="res://scenes/heists/market/silver_bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://scenes/heists/market/diamond.tscn" id="diamond"]
 [ext_resource type="Resource" path="res://content/species/raccoon.tres" id="raccoon"]
 [ext_resource type="Resource" path="res://content/species/fox.tres" id="fox"]
 [ext_resource type="Resource" path="res://content/species/squirrel.tres" id="squirrel"]
@@ -27,7 +27,7 @@ spawn_id = &"raccoon"
 [sub_resource type="Resource" id="role_thief"]
 script = ExtResource("role")
 id = &"thief"
-display_name = "Ślusarz"
+display_name = "Złodziej"
 
 [sub_resource type="Resource" id="actor_thief"]
 script = ExtResource("character")
@@ -101,17 +101,55 @@ role = SubResource("role_deputy")
 spawn_id = &"deputy"
 routine_stops = Array[StringName]([&"east_watch", &"deputy"])
 
+[sub_resource type="Resource" id="role_innkeeper"]
+script = ExtResource("role")
+id = &"innkeeper"
+display_name = "Karczmarz"
+
+[sub_resource type="Resource" id="actor_innkeeper"]
+script = ExtResource("character")
+body_id = &"innkeeper"
+species = ExtResource("fox")
+role = SubResource("role_innkeeper")
+spawn_id = &"innkeeper"
+
+[sub_resource type="Resource" id="role_smith"]
+script = ExtResource("role")
+id = &"smith"
+display_name = "Kowal"
+
+[sub_resource type="Resource" id="actor_smith"]
+script = ExtResource("character")
+body_id = &"smith"
+species = ExtResource("badger")
+role = SubResource("role_smith")
+spawn_id = &"smith"
+
+[sub_resource type="Resource" id="actor_hall_guard"]
+script = ExtResource("character")
+body_id = &"hall_guard"
+species = ExtResource("boar")
+role = SubResource("role_guard")
+spawn_id = &"hall_guard"
+
+[sub_resource type="Resource" id="actor_hall_deputy"]
+script = ExtResource("character")
+body_id = &"hall_deputy"
+species = ExtResource("boar")
+role = SubResource("role_guard")
+spawn_id = &"hall_deputy"
+
 [resource]
 script = ExtResource("heist")
 id = &"founders_bell"
-display_name = "Skarb założycieli"
-description = "Trwa święto miasteczka. Na środku rynku błyszczy skarb, a kot już czeka przy wózku."
+display_name = "Diament z gór"
+description = "Burmistrz wystawił na rynku diament znaleziony w górach. Wśród turystów kręcą się też inni złodzieje. Uprzedź ich i zanieś kamień kotu."
 starting_body = &"raccoon"
 guard_id = &"guard"
 loot_id = &"loot.founders_bell"
-loot_name = "Skarb założycieli"
-loot_scene = ExtResource("bell")
+loot_name = "Diament z gór"
+loot_scene = ExtResource("diamond")
 board = ExtResource("board")
-cast = Array[ExtResource("character")]([SubResource("actor_raccoon"), SubResource("actor_thief"), SubResource("actor_secretary"), SubResource("actor_mayor"), SubResource("actor_master"), SubResource("actor_guard"), SubResource("actor_deputy")])
+cast = Array[ExtResource("character")]([SubResource("actor_raccoon"), SubResource("actor_thief"), SubResource("actor_secretary"), SubResource("actor_mayor"), SubResource("actor_master"), SubResource("actor_guard"), SubResource("actor_deputy"), SubResource("actor_innkeeper"), SubResource("actor_smith"), SubResource("actor_hall_guard"), SubResource("actor_hall_deputy")])
 preparation_ids = Array[StringName]([&"info"])
-delivery_tip = "Na rynku posłuchaj straży. W karczmie i w kryjówce przy różowym szyldzie usłyszysz inne pomysły. Kot odbiera skarb od szopa."
+delivery_tip = "Podsłuchaj rozmowy przy gablocie i w karczmie. Na jej zapleczu poszukaj włazu do piwnicy. Kot odbierze diament od szopa przy wózku."

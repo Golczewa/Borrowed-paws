@@ -6,6 +6,9 @@ class_name Room
 var level:Level
 
 func _ready() -> void:
+	if get_parent() == get_tree().root:
+		Level.play_standalone.call_deferred(get_tree(), scene_file_path)
+		return
 	level=get_parent()
 	exit.body_entered.connect(on_body_entered)
 

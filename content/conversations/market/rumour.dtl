@@ -1,5 +1,5 @@
 [signal arg="stage|visitor|guard||accent|false"]
-visitor (ask): Do kogo mam iść po klucz do gabloty?
+visitor (ask): Naprawdę znaleźli taki diament w naszych górach? Kto go zamyka na noc?
 
 [signal arg="stage|guard|visitor||accent|true"]
-guard (look): Do burmistrza. Tylko on może otworzyć gablotę.
+guard (look): Sam burmistrz. Tylko on ma klucz do gabloty. O tej porze siedzi w ratuszu.

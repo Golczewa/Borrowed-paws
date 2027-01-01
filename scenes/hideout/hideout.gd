@@ -9,6 +9,8 @@ const BUTTON := Color("#263534")
 const BUTTON_ACTIVE := Color("#3d4f43")
 const WALK_HINT := "WASD  Ruch     Spacja  Skok     Podejdź do kota lub mapy"
 const BRIEFING := preload("res://content/conversations/hideout/briefing.dtl")
+const MARKET_REPORT := preload("res://content/conversations/hideout/market_report.dtl")
+const MARKET := &"founders_bell"
 const FAILED_ATTEMPT := preload("res://content/conversations/hideout/failed_attempt.dtl")
 const REPORT_AFTERMATH := preload("res://content/conversations/hideout/report_aftermath.dtl")
 const CAMPAIGN_CLUES := preload("res://content/conversations/hideout/campaign_clues.dtl")
@@ -49,6 +51,10 @@ var _explore_hint := WALK_HINT
 
 
 func _ready() -> void:
+	# F6 needs the campaign owner to handle launch requests and saves.
+	if get_parent() == get_tree().root:
+		get_tree().change_scene_to_file.call_deferred("res://scenes/game.tscn")
+		return
 	super()
 	if catalog == null:
 		catalog = load("res://content/catalog.tres") as PawCatalog
@@ -58,10 +64,12 @@ func _ready() -> void:
 	_notice.text = campaign_message
 	_notice.visible = not campaign_message.is_empty()
 
-	for heist in catalog.heists:
+	for heist in catalog.map_entries():
 		if not profile.is_available(heist):
 			continue
 		var title := heist.display_name
+		if heist.id == MARKET:
+			title = "1 · " + title
 		if profile.completed(heist.id):
 			title += "  ·  ukończony"
 		var button := _choice(title, _map_choices)
@@ -88,6 +96,10 @@ func _ready() -> void:
 	%CloseMap.pressed.connect(_close_station)
 	%CloseNote.pressed.connect(_close_station)
 	%PromptText.text = _explore_hint
+	if show_result and not result.is_empty() and result.heist_id == MARKET and result.success:
+		_raccoon.global_position = _cat_station.global_position + Vector3(-1.25, 0.06, -0.35)
+		_raccoon.reset_physics_interpolation()
+		_show_cat()
 
 
 func _physics_process(_delta: float) -> void:
@@ -148,6 +160,8 @@ func _select_heist(heist: PawHeist) -> void:
 	_selected = heist
 	_heist_buttons[heist.id].set_pressed_no_signal(true)
 	_description.text = heist.description
+	%PreparationTitle.visible = heist.board != null
+	%PrepDetail.visible = heist.board != null
 	_prep_id = &""
 	for previous in _preparations.get_children():
 		_preparations.remove_child(previous)
@@ -156,8 +170,12 @@ func _select_heist(heist: PawHeist) -> void:
 
 	for id in heist.preparation_ids:
 		var text := CampaignPreparation.title(id)
+		var detail := CampaignPreparation.description(id)
+		if heist.id == MARKET and id == &"info":
+			text = "Wskazówka z rynku"
+			detail = heist.delivery_tip
 		var button := _choice(text, _prep_choices)
-		button.tooltip_text = CampaignPreparation.description(id)
+		button.tooltip_text = detail
 		button.pressed.connect(_select_preparation.bind(id))
 		_prep_buttons[id] = button
 		_preparations.add_child(button)
@@ -168,7 +186,7 @@ func _select_heist(heist: PawHeist) -> void:
 func _select_preparation(id: StringName) -> void:
 	_prep_id = id
 	_prep_buttons[id].set_pressed_no_signal(true)
-	%PrepDetail.text = CampaignPreparation.description(id)
+	%PrepDetail.text = _prep_buttons[id].tooltip_text
 	_update_launch()
 
 
@@ -181,6 +199,10 @@ func _request_launch() -> void:
 
 
 func _update_launch() -> void:
+	if _selected != null and _selected.board == null:
+		_launch.disabled = true
+		_launch.text = "Cel odblokowany · poziom w przygotowaniu"
+		return
 	_launch.disabled = _selected == null or _prep_id == &"" or campaign_blocked or _requested
 	var result := profile.latest_result()
 	if _selected != null and show_result and not result.is_empty() and not result.success \
@@ -192,6 +214,7 @@ func _update_launch() -> void:
 
 func _show_cat() -> void:
 	_explore_hint = WALK_HINT
+	%AceOfSpades.hide()
 	var result := profile.latest_result()
 	var context := {"report.present": not result.is_empty()}
 	var last_heist: PawHeist
@@ -215,13 +238,16 @@ func _show_cat() -> void:
 
 	if result.is_empty():
 		_pending_dialogue.append(BRIEFING)
-	elif not result.success:
-		_pending_dialogue.append(FAILED_ATTEMPT)
+	elif result.heist_id == MARKET:
+		_pending_dialogue.append(MARKET_REPORT)
 	else:
-		if last_heist != null and last_heist.report_dialogue != null:
-			_pending_dialogue.append(last_heist.report_dialogue)
-		_pending_dialogue.append(REPORT_AFTERMATH)
-	_pending_dialogue.append(CAMPAIGN_CLUES)
+		if not result.success:
+			_pending_dialogue.append(FAILED_ATTEMPT)
+		else:
+			if last_heist != null and last_heist.report_dialogue != null:
+				_pending_dialogue.append(last_heist.report_dialogue)
+			_pending_dialogue.append(REPORT_AFTERMATH)
+		_pending_dialogue.append(CAMPAIGN_CLUES)
 	var saved := profile.to_dict()
 	for group in ["loot_ids", "discovery_ids", "known_tip_ids", "fact_ids"]:
 		for fact in saved[group]:
@@ -229,6 +255,12 @@ func _show_cat() -> void:
 	for heist_id in saved.completed_heist_ids:
 		context["completed." + str(heist_id)] = true
 	_start_dialogue(context)
+	_dialogue.signal_event.connect(_on_story_cue)
+
+
+func _on_story_cue(cue: Variant) -> void:
+	if cue == "market_ace":
+		%AceOfSpades.show()
 
 
 func _show_collection() -> void:
@@ -238,7 +270,7 @@ func _show_collection() -> void:
 	var items := PackedStringArray()
 	for heist in catalog.heists:
 		if _diorama.exhibited.has(heist.loot_id):
-			items.append(heist.loot_name)
+			items.append("Szklany diament i as pik" if heist.id == MARKET else heist.loot_name)
 	_note_body.text = "Na półce jest miejsce na łupy z napadów." if items.is_empty() else "  ·  ".join(items)
 
 

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/heists/board_preview.gd" id="preview"]
+
 [ext_resource type="Script" path="res://scripts/content/board_marker.gd" id="marker"]
 [ext_resource type="Script" path="res://scripts/ai/role_access_region.gd" id="zone"]
 [ext_resource type="Script" path="res://scripts/ai/navigation_gate.gd" id="gate"]
@@ -273,6 +275,7 @@ size = Vector3(0.98, 0.78, 0.83)
 size = Vector3(3.88, 1.64, 0.42)
 
 [node name="NightExhibition" type="Node3D"]
+script = ExtResource("preview")
 
 [node name="World" type="WorldEnvironment" parent="."]
 environment = SubResource("Night")

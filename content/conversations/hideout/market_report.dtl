@@ -1,0 +1,50 @@
+if not {report_success}:
+	jump retry
+if {attempt_market_mayor}:
+	jump mayor
+if {attempt_market_lockpick}:
+	jump lockpick
+if {attempt_market_hay_fire}:
+	jump fire
+jump glass
+
+label mayor
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (innocent): Jako burmistrz otworzyłem gablotę na oczach straży. Jeszcze mi zasalutowali!
+jump glass
+
+label lockpick
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (look): Złodziej miał rację. Wystarczył jeden obrót wytrycha, a gablota stanęła otworem!
+jump glass
+
+label fire
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (point): Straż pobiegła gasić siano, a ja w tym czasie dobrałem się do diamentu.
+
+label glass
+[signal arg="stage|cat|raccoon|look|still|false"]
+cat (report_skeptical): Podaj mi lupę… Widzisz ten pęcherzyk powietrza? To szkło. Diament jest fałszywy!
+
+[signal arg="market_ace"]
+[signal arg="stage|raccoon|cat|report_startled|normal|false"]
+raccoon (ask): A co to za karta przywiązana do kamienia? As pik?
+
+[signal arg="stage|cat|raccoon|look|normal|false"]
+cat (report_lean): Znak gildii złodziei. Zabrali prawdziwy diament, a nam zostawili swoją wizytówkę.
+
+[signal arg="stage|raccoon|cat|neutral|normal|false"]
+raccoon (point): Jedziemy do miasta. Odpłacimy im za tę sztuczkę i odzyskamy diament. I nasz złodziejski honor!
+
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (briefing_point): Zaznaczyłem na mapie dwa tropy. Na komisariacie mają akta gildii, a tę kartę poznaję z kasyna.
+jump end
+
+label retry
+[signal arg="stage|cat|raccoon|look|normal|false"]
+cat (report_lean): Wróciłeś bez diamentu. Spróbujemy jeszcze raz?
+
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (briefing_point): Posłuchaj, co mówią przy gablocie i w karczmie. Może ktoś już obmyślił, jak ją otworzyć.
+
+label end

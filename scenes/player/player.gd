@@ -1,30 +1,20 @@
-class_name Player extends Node3D
+extends Node3D
 
 @export var starting_animal: AnimalCharacter
 @export var camera_offset: Vector3 = Vector3(0, 4, 6)
 @export var camera_smooth_speed: float = 8.0
 
 @onready var camera: Camera3D = $Camera3D
-@onready var animal_buttons:Array[Node] = $animal_buttons/HBoxContainer.get_children()
 
 
 var active_animal: AnimalCharacter
 
-var animals
-
 func _ready() -> void:
-	var i:=0
 	for child in get_children():
 		if child is AnimalCharacter:
-			animals.append(child)
-			animal_buttons[i].pressed.connect(_possess_animal.bind(child))
-			animal_buttons[i].text=str(i+1)
-			if child.icon:
-				animal_buttons[i].icon=child.icon
 			child.is_active_player = false
 			if active_animal == null and starting_animal == null:
 				starting_animal = child
-			i+=1
 				
 	if starting_animal:
 		_possess_animal(starting_animal)
@@ -61,8 +51,8 @@ func _possess_animal(new_animal: AnimalCharacter, transfer_momentum := true) -> 
 
 	print("Body taken: ", active_animal.name)
 
-func get_animals()->Array[Node]:
-	var animals:Array[Node]=[]
+func get_animals() -> Array[AnimalCharacter]:
+	var animals: Array[AnimalCharacter] = []
 	for child in get_children():
 		if child is AnimalCharacter:
 			animals.append(child)

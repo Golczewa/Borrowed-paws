@@ -1,7 +1,7 @@
 {
   "@path": "res://addons/dialogic/Resources/character.gd",
   "@subpath": "",
-  "display_name": "Ślusarz",
+  "display_name": "Złodziej",
   "color": Color(0.95, 0.84, 0.63, 1),
   "portraits": {
     "look": {"scene": "", "export_overrides": {}, "scale": 1.0, "offset": Vector2(0, 0), "mirror": false}

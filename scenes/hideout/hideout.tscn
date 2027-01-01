@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hideout/diorama.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/two_actor_stage.tscn" id="stage"]
 [ext_resource type="StyleBoxFlat" path="res://scenes/dialogue/prompt_style.tres" id="prompt_style"]
+[ext_resource type="Texture2D" path="res://scenes/hideout/ace_of_spades.svg" id="ace"]
 
 [sub_resource type="StyleBoxFlat" id="Sidebar"]
 bg_color = Color(0.088, 0.145, 0.15, 1)
@@ -93,6 +94,26 @@ unique_name_in_owner = true
 
 [node name="Screen" parent="HUD" index="0"]
 theme = SubResource("Theme")
+
+[node name="CardAnchor" type="Control" parent="HUD/Screen/DialoguePanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AceOfSpades" type="TextureRect" parent="HUD/Screen/DialoguePanel/CardAnchor"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -76.0
+offset_top = -126.0
+offset_right = 12.0
+offset_bottom = -2.0
+rotation = 0.15
+pivot_offset = Vector2(44, 62)
+mouse_filter = 2
+texture = ExtResource("ace")
+expand_mode = 1
 
 [node name="Note" type="PanelContainer" parent="HUD/Screen"]
 unique_name_in_owner = true
@@ -187,6 +208,7 @@ mouse_filter = 2
 color = Color(0.32, 0.34, 0.28, 1)
 
 [node name="PreparationTitle" type="Label" parent="HUD/Screen/MapPanel/SidebarContent/Scroll/Entries"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "Pomoc Kota"

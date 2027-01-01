@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Walnut"]
+albedo_color = Color(0.38, 0.19, 0.11, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.65, 0.37, 0.18, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.94, 0.65, 0.27, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.12, 0.19, 0.24, 1)
+roughness = 0.79
+
+[sub_resource type="BoxMesh" id="Shaft"]
+material = SubResource("Oak")
+size = Vector3(0.09, 0.86, 0.09)
+
+[sub_resource type="BoxMesh" id="Grip"]
+material = SubResource("Walnut")
+size = Vector3(0.123, 0.3, 0.123)
+
+[sub_resource type="BoxMesh" id="Pommel"]
+material = SubResource("Brass")
+size = Vector3(0.14, 0.059, 0.14)
+
+[sub_resource type="BoxMesh" id="Head"]
+material = SubResource("Steel")
+size = Vector3(0.69, 0.29, 0.275)
+
+[sub_resource type="BoxMesh" id="Hoop"]
+material = SubResource("Brass")
+size = Vector3(0.071, 0.306, 0.287)
+
+[node name="Hammer" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Shaft")
+
+[node name="Grip" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.27, 0)
+mesh = SubResource("Grip")
+
+[node name="End" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.43, 0)
+mesh = SubResource("Pommel")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.41, 0)
+mesh = SubResource("Head")
+
+[node name="Binding1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.21, 0.41, 0)
+mesh = SubResource("Hoop")
+
+[node name="Binding2" type="MeshInstance3D" parent="."]
+position = Vector3(0.21, 0.41, 0)
+mesh = SubResource("Hoop")

@@ -10,9 +10,24 @@ signal journal_requested
 @onready var journal: Control = $Journal
 @onready var action_card: PanelContainer = $Action
 @onready var swap_card: PanelContainer = $Swap
+@onready var risk: Label = $Watch/Row/Risk
+@onready var timer: Label = $Watch/Row/Timer
+@onready var alert: Label = $Alert
+
+var last_notice := ""
+var notice_left := 0.0
+var pips: Array[ColorRect] = []
 
 
 func _ready() -> void:
+	for index in 3:
+		var pip := ColorRect.new()
+		pip.custom_minimum_size = Vector2(13, 7)
+		pip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		$Watch/Row.add_child(pip)
+		pips.append(pip)
+	$Watch/Row.move_child(timer, -1)
 	$NotesButton.pressed.connect(func(): journal_requested.emit())
 	$Journal/Paper/Pages/Close.pressed.connect(func(): journal_requested.emit())
 	$Journal/Paper/Pages/Goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -25,9 +40,30 @@ func _ready() -> void:
 
 
 func _size_journal() -> void:
+	alert.custom_minimum_size.x = minf(530, size.x - 32)
+	alert.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var page: Control = $Journal/Paper
 	page.size = Vector2(minf(510, size.x - 32), minf(440, size.y - 28))
 	page.position = ((size - page.size) / 2).round()
+
+
+func notice(message: String) -> void:
+	last_notice = message
+	notice_left = 3.2
+
+
+func watch(points: int, zone: String, countdown: String, delta: float) -> void:
+	notice_left = maxf(0, notice_left - delta)
+	risk.text = "Podejrzenie  %d/3" % points
+	var color := Color("#ff8074") if points == 3 else Color("#ffca65")
+	risk.modulate = color if points == 3 else Color.WHITE
+	for index in pips.size():
+		pips[index].color = color if index < points else Color("#536768")
+	timer.visible = not countdown.is_empty()
+	timer.text = "   " + countdown
+	$Watch.reset_size()
+	alert.text = last_notice if notice_left > 0 else zone
+	alert.visible = not alert.text.is_empty()
 
 
 func show_journal(open: bool, objective: String, clues: Dictionary) -> void:
@@ -132,13 +168,12 @@ func _hint(card: PanelContainer, text: String, point: Vector2, avoid: Array[Rect
 			_fit(card, Vector2(card.position.x, rect.end.y + 5))
 
 
-func hints(camera: Camera3D, target: Node3D, verb: String, swap: AnimalCharacter, role: String) -> void:
-	var avoid: Array[Rect2] = [$Identity.get_rect(), $NotesButton.get_rect()]
+func hints(camera: Camera3D, target: Node3D, verb: String, swap: AnimalCharacter, swap_text: String) -> void:
+	var avoid: Array[Rect2] = [$Identity.get_rect(), $Watch.get_rect(), $NotesButton.get_rect()]
 	if bubble.visible:
 		avoid.append(bubble.get_rect())
 	if listener_tag.visible:
 		avoid.append(listener_tag.get_rect())
-	var swap_text := "E  Przejmij · " + role
 	if target != null and target == swap and not verb.is_empty():
 		verb += "     " + swap_text
 		swap = null
@@ -146,5 +181,5 @@ func hints(camera: Camera3D, target: Node3D, verb: String, swap: AnimalCharacter
 	if action_card.visible:
 		avoid.append(action_card.get_rect())
 	var feet := _project(camera, swap, 0.0)
-	var below := listener_tag.visible and feet.is_finite()
+	var below := bubble.visible and feet.is_finite()
 	_hint(swap_card, swap_text, feet if below else _project(camera, swap, 2.0), avoid, below)

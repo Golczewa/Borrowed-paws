@@ -1,5 +1,11 @@
 [signal arg="stage|cat|raccoon|neutral|normal|false"]
-cat (report_skeptical): Szukam śladu zaginionych listów.
+cat (report_skeptical): Sprawa zaginionych listów może poczekać. W górach znaleziono diament i podarowano go naszej wsi.
 
-[signal arg="stage|raccoon|cat|report_lean|normal|true"]
-raccoon (ask): Od czego mam zacząć?
+[signal arg="stage|raccoon|cat|report_lean|normal|false"]
+raccoon (ask): Ten z rynku? Burmistrz wystawił go na pokaz, żeby przyciągnąć turystów.
+
+[signal arg="stage|cat|raccoon|look|normal|false"]
+cat (briefing_point): A na zawodową ochronę go nie stać. Ukradniemy kamień, zanim inni złodzieje wpadną na ten sam pomysł.
+
+[signal arg="stage|cat|raccoon|neutral|normal|true"]
+cat (briefing_satisfied): Wybierz na mapie „Diament z gór”. Zaczekam przy wózku na rynku. I miej oko na konkurencję.

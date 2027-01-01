@@ -3,10 +3,8 @@ extends Node
 const FOREST_SCENE_PATH := "res://scenes/legacy/forest_prototype.tscn"
 const HEIST_SCENE_PATH := "res://scenes/heists/heist_session.tscn"
 const HIDEOUT_SCENE_PATH := "res://scenes/hideout/hideout.tscn"
-const SHOWCASE_SCENE_PATH := "res://scenes/dialogue/showcase.tscn"
 const CATALOG_PATH := "res://content/catalog.tres"
 
-@export var start_in_showcase := true
 @export var opening_heist: StringName
 var campaign_path := CampaignSaveStore.DEFAULT_PATH
 var profile: CampaignState
@@ -31,10 +29,14 @@ func _ready() -> void:
 		set_scene(load(FOREST_SCENE_PATH) as PackedScene)
 		return
 	get_window().title = "Borrowed Paws"
-	if start_in_showcase and "--heist" not in args and "--hideout" not in args and "--market" not in args:
-		set_scene(load(SHOWCASE_SCENE_PATH) as PackedScene)
-		return
 	catalog = load(CATALOG_PATH) as PawCatalog
+	if opening_heist != &"" and "--hideout" not in args and "--market" not in args and "--heist" not in args:
+		var heist := catalog.find_heist(opening_heist)
+		if heist != null and heist.board != null:
+			# F6 previews can enter locked boards. Keep results in memory for the whole run.
+			profile = CampaignState.new()
+			_start_heist(opening_heist, &"info")
+			return
 	_store = CampaignSaveStore.new(campaign_path)
 	var loaded := _store.load_profile()
 	profile = loaded.profile
@@ -44,10 +46,6 @@ func _ready() -> void:
 		_start_heist(&"founders_bell", &"info")
 	elif "--heist" in args and not _campaign_blocked:
 		_start_heist(&"night_exhibition", &"info")
-	elif opening_heist != &"" and "--hideout" not in args and not _campaign_blocked:
-		_request_launch(opening_heist, &"info")
-		if _session == null:
-			_open_hideout()
 	else:
 		_open_hideout()
 
@@ -83,7 +81,7 @@ func _request_launch(heist_id: StringName, prep_id: StringName) -> void:
 	if _campaign_blocked or is_instance_valid(_session):
 		return
 	var heist := catalog.find_heist(heist_id)
-	if heist == null or not profile.is_available(heist) or not heist.preparation_ids.has(prep_id):
+	if heist == null or heist.board == null or not profile.is_available(heist) or not heist.preparation_ids.has(prep_id):
 		return
 	_start_heist(heist_id, prep_id)
 
@@ -145,21 +143,17 @@ func _commit_result() -> void:
 		push_error("Nieprawidłowy łup w wyniku próby.")
 		return
 	if next != profile:
-		var error := _store.save_profile(next)
+		var error := _store.save_profile(next) if _store != null else OK
 		if error != OK:
 			_show_save_error(error)
 			return
 		profile = next
-	var market_won := _heist_id == &"founders_bell" and bool(_pending_result.success)
 	_load_message = ""
 	_pending_result = {}
 	if is_instance_valid(_save_error):
 		_save_error.queue_free()
 		_save_error = null
-	if market_won:
-		get_tree().quit()
-	else:
-		_open_hideout(true)
+	_open_hideout(true)
 
 
 func _show_save_error(error: Error) -> void:

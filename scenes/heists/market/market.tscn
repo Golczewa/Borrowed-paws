@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://di5mkot5eh4ie"]
 
 [ext_resource type="PackedScene" uid="uid://y0ted8y3pikq" path="res://assets/models/wooden_animals/badger/badger.glb" id="badger"]
-[ext_resource type="PackedScene" path="res://scenes/heists/market/silver_bell.tscn" id="bell"]
+[ext_resource type="PackedScene" path="res://scenes/heists/market/diamond.tscn" id="diamond"]
 [ext_resource type="PackedScene" uid="uid://bo0cuw2j4cbem" path="res://assets/models/wooden_animals/boar_frame_0/boar_frame_0.glb" id="boar"]
 [ext_resource type="PackedScene" path="res://scenes/props/wooden_bush.tscn" id="bush"]
 [ext_resource type="PackedScene" uid="uid://cyaq4cwve57hl" path="res://assets/models/cat/Cat.glb" id="cat"]
 [ext_resource type="Script" uid="uid://cplwvifxh3a58" path="res://scenes/items/collector_cat_idle.gd" id="cat_idle"]
-[ext_resource type="AudioStream" uid="uid://3vjj8cjwk612" path="res://scenes/heists/market/silver_chime.wav" id="chime"]
 [ext_resource type="PackedScene" path="res://scenes/heists/market/market_district.tscn" id="district"]
 [ext_resource type="Material" path="res://assets/materials/felt/forest_felt.tres" id="felt"]
-[ext_resource type="PackedScene" uid="uid://dcb4cuaxwauth" path="res://assets/models/wooden_animals/fox/fox.glb" id="fox"]
+[ext_resource type="PackedScene" path="res://scenes/heists/market/hammer.tscn" id="hammer"]
+[ext_resource type="PackedScene" path="res://scenes/heists/market/hatch.tscn" id="hatch"]
 [ext_resource type="Script" uid="uid://4g2ad3p41qp0" path="res://scenes/heists/market/market.gd" id="game"]
 [ext_resource type="Shader" uid="uid://b1t4127848tqv" path="res://scenes/hideout/workshop_wood.gdshader" id="grain"]
 [ext_resource type="PackedScene" path="res://scenes/heists/market/hay_store.tscn" id="hay_store"]
@@ -106,9 +106,9 @@ albedo_color = Color(0.68, 0.52, 0.28, 1)
 material = SubResource("Flat_gold")
 size = Vector3(0.046, 0.84, 0.046)
 
-[sub_resource type="BoxMesh" id="Shape47"]
-material = SubResource("Flat_edge")
-size = Vector3(1.48, 0.08, 1.48)
+[sub_resource type="BoxMesh" id="LidTrim"]
+material = SubResource("Flat_gold")
+size = Vector3(1.45, 0.05, 0.05)
 
 [sub_resource type="BoxMesh" id="Shape48"]
 material = SubResource("Flat_wood")
@@ -218,15 +218,15 @@ size = Vector3(0.16, 0.026, 0.15)
 
 [sub_resource type="BoxMesh" id="StairsSignBoardMesh40"]
 material = SubResource("Flat_jade")
-size = Vector3(2.58, 0.53, 0.08)
+size = Vector3(3.33, 0.78, 0.08)
 
 [sub_resource type="BoxMesh" id="Shape29"]
 material = SubResource("Flat_edge")
-size = Vector3(1.04, 1.25, 0.08)
+size = Vector3(1.92, 2.10, 0.08)
 
 [sub_resource type="BoxMesh" id="Shape30"]
-material = SubResource("Flat_red")
-size = Vector3(0.91, 1.1, 0.08)
+material = SubResource("Flat_paper")
+size = Vector3(1.75, 1.91, 0.08)
 
 [sub_resource type="ConvexPolygonShape3D" id="StairRamp"]
 points = PackedVector3Array(-1.025, -0.62, -4, -1.025, -0.62, 2.14, -1.025, 3.6, 2.14, -1.025, 3.65, 1.96, -1.025, -0.518, -4, 1.025, -0.62, -4, 1.025, -0.62, 2.14, 1.025, 3.6, 2.14, 1.025, 3.65, 1.96, 1.025, -0.518, -4)
@@ -242,13 +242,6 @@ size = Vector3(0.095, 0.97, 0.095)
 [sub_resource type="BoxMesh" id="StairRailMesh"]
 material = SubResource("Flat_wood")
 size = Vector3(0.12, 0.13, 6.3328)
-
-[sub_resource type="BoxShape3D" id="RestrictedStairsShape"]
-size = Vector3(2.05, 4.5, 5.21)
-
-[sub_resource type="BoxMesh" id="StairGateMesh"]
-material = SubResource("Flat_red")
-size = Vector3(2.05, 0.15, 0.12)
 
 [sub_resource type="StandardMaterial3D" id="dark"]
 albedo_color = Color(0.037028514, 0.023103556, 0.032875918, 1)
@@ -306,14 +299,14 @@ size = Vector3(0.18, 1.38, 0.18)
 
 [sub_resource type="BoxMesh" id="BarMesh53"]
 material = SubResource("Flat_wood")
-size = Vector3(3.58, 1.16, 0.8)
+size = Vector3(3.2, 1.16, 0.8)
 
 [sub_resource type="BoxShape3D" id="BarHull10"]
-size = Vector3(3.58, 1.16, 0.8)
+size = Vector3(3.2, 1.16, 0.8)
 
 [sub_resource type="BoxMesh" id="BarTopMesh54"]
 material = SubResource("Flat_edge")
-size = Vector3(3.84, 0.13, 0.95)
+size = Vector3(3.4, 0.13, 0.95)
 
 [sub_resource type="CylinderMesh" id="TableEastFootMesh57"]
 material = SubResource("Flat_wood")
@@ -360,26 +353,30 @@ size = Vector3(1.38, 0.7, 0.98)
 [sub_resource type="BoxShape3D" id="Storage0Hull13"]
 size = Vector3(1.38, 0.7, 0.98)
 
-[sub_resource type="StandardMaterial3D" id="Flat_pink"]
-albedo_color = Color(0.58, 0.4, 0.44, 1)
+[sub_resource type="BoxMesh" id="LadderRail"]
+material = SubResource("wood")
+size = Vector3(0.13, 3.5, 0.13)
 
-[sub_resource type="BoxMesh" id="ThievesDenSignMesh"]
-material = SubResource("Flat_pink")
-size = Vector3(2.95, 0.56, 0.18)
+[sub_resource type="BoxMesh" id="LadderStep"]
+material = SubResource("Flat_gold")
+size = Vector3(1.13, 0.09, 0.15)
 
-[sub_resource type="BoxMesh" id="ThievesDenPostMesh"]
-material = SubResource("Flat_wood")
-size = Vector3(0.18, 1.38, 0.18)
+[sub_resource type="StandardMaterial3D" id="Crimson"]
+albedo_color = Color(0.89, 0.23, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="RestrictedBorder"]
+material = SubResource("Crimson")
+size = Vector3(3.43, 0.01, 0.10)
+
+[sub_resource type="BoxMesh" id="RestrictedStairsEdge"]
+material = SubResource("Crimson")
+size = Vector3(2.07, 0.02, 0.11)
 
 [node name="FoundersMarket" type="Node3D" unique_id=2087165038]
 script = ExtResource("game")
 
 [node name="Dusk" type="WorldEnvironment" parent="." unique_id=1876977412]
 environment = SubResource("Evening")
-
-[node name="Chime" type="AudioStreamPlayer" parent="." unique_id=262772921]
-stream = ExtResource("chime")
-volume_db = -9.0
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1058798416]
 transform = Transform3D(0.88294756, 0.3488854, -0.3141378, 0, 0.66913056, 0.74314487, 0.46947157, -0.656158, 0.5908072, 0, 0, 0)
@@ -473,10 +470,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69, 0.42, 0.69)
 mesh = SubResource("Shape46")
 
 [node name="Top" type="MeshInstance3D" parent="Case/Lid" unique_id=1082701957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
-mesh = SubResource("Shape47")
+position = Vector3(0, 0.855, -0.69)
+mesh = SubResource("LidTrim")
 
-[node name="Bell" parent="." unique_id=2092107542 instance=ExtResource("bell")]
+[node name="BackRim" type="MeshInstance3D" parent="Case/Lid"]
+position = Vector3(0, 0.855, 0.69)
+mesh = SubResource("LidTrim")
+
+[node name="LeftRim" type="MeshInstance3D" parent="Case/Lid"]
+position = Vector3(0.69, 0.855, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("LidTrim")
+
+[node name="RightRim" type="MeshInstance3D" parent="Case/Lid"]
+position = Vector3(-0.69, 0.855, 0)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("LidTrim")
+
+[node name="Bell" parent="." unique_id=2092107542 instance=ExtResource("diamond")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.15, 1)
 
 [node name="Cage" type="Node3D" parent="." unique_id=737768684]
@@ -832,16 +843,29 @@ mesh = SubResource("SpeechMesh37")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.05, -0.1)
 mesh = SubResource("SealMesh38")
 
-[node name="StairsSignBoard" type="MeshInstance3D" parent="Reception" unique_id=1039685424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 2.1, 3.6)
+[node name="StairsSign" type="Node3D" parent="Reception"]
+script = ExtResource("panel")
+
+[node name="StairsSignBoard" type="MeshInstance3D" parent="Reception/StairsSign" unique_id=1039685424]
+position = Vector3(-2.85, 3.02, -2.52)
 mesh = SubResource("StairsSignBoardMesh40")
 
-[node name="StairsSignText" type="Label3D" parent="Reception" unique_id=2126331376]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 2.1, 3.525)
+[node name="HookLeft" type="MeshInstance3D" parent="Reception/StairsSign"]
+position = Vector3(-4.18, 3.49, -2.52)
+scale = Vector3(1, 0.5, 1)
+mesh = SubResource("Shape46")
+
+[node name="HookRight" type="MeshInstance3D" parent="Reception/StairsSign"]
+position = Vector3(-1.52, 3.49, -2.52)
+scale = Vector3(1, 0.5, 1)
+mesh = SubResource("Shape46")
+
+[node name="StairsSignText" type="Label3D" parent="Reception/StairsSign" unique_id=2126331376]
+position = Vector3(-2.85, 3.02, -2.77)
 pixel_size = 0.009
 billboard = 1
 modulate = Color(1, 0.91, 0.72, 1)
-text = "II   ↑   Gabinet"
+text = "II   ↑   GABINET\nBurmistrz i sekretarka"
 font_size = 27
 outline_size = 5
 
@@ -866,25 +890,39 @@ script = ExtResource("marker")
 id = &"hall_door"
 
 [node name="PortraitFrame" type="MeshInstance3D" parent="Reception" unique_id=1057061568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.76, 3.66)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.98, 3.66)
 mesh = SubResource("Shape29")
 
 [node name="PortraitPaper" type="MeshInstance3D" parent="Reception" unique_id=335766266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.76, 3.59)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.98, 3.59)
 mesh = SubResource("Shape30")
 
 [node name="Portrait" type="Label3D" parent="Reception" unique_id=1223064727]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.38, 3.47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.28, 3.28)
 pixel_size = 0.009
 billboard = 1
 modulate = Color(1, 0.91, 0.7, 1)
 outline_modulate = Color(0.07, 0.1, 0.12, 1)
-text = "★  PRACOWNICA MIESIĄCA"
+text = "★ PRACOWNICA MIESIĄCA ★\nSEKRETARKA"
 font_size = 18
 outline_size = 5
 
 [node name="PortraitFigure" parent="Reception" unique_id=1418198639 instance=ExtResource("portrait")]
-transform = Transform3D(-0.48, 0, -6.993822e-09, 0, 0.48, 0, 4.196293e-08, 0, -0.08, 1.55, 1.45, 3.46)
+transform = Transform3D(-0.8, 0, -6.993822e-09, 0, 0.8, 0, 4.196293e-08, 0, -0.08, 1.55, 1.49, 3.46)
+
+[node name="hall_guard" type="Marker3D" parent="Reception"]
+position = Vector3(-1, 0.04, -1.7)
+script = ExtResource("marker")
+id = &"hall_guard"
+
+[node name="hall_deputy" type="Marker3D" parent="Reception"]
+position = Vector3(-4.29, 0.04, -3.08)
+script = ExtResource("marker")
+id = &"hall_deputy"
+
+[node name="StairLine" type="MeshInstance3D" parent="Reception"]
+position = Vector3(-2.85, 0.04, -3.39)
+mesh = SubResource("RestrictedStairsEdge")
 
 [node name="Staircase" type="StaticBody3D" parent="Reception" unique_id=1080892337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0, 0)
@@ -995,16 +1033,6 @@ mesh = SubResource("BanisterPost0Mesh48")
 [node name="Rail" type="MeshInstance3D" parent="Reception/Staircase" unique_id=1335831026]
 transform = Transform3D(1, 0, 0, 0, 0.8227, 0.5684757, 0, -0.5684757, 0.8227, -1, 2.69, -0.645)
 mesh = SubResource("StairRailMesh")
-
-[node name="RestrictedStairsBody" type="StaticBody3D" parent="Reception" unique_id=1317616844]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 2.25, -0.645)
-
-[node name="Shape" type="CollisionShape3D" parent="Reception/RestrictedStairsBody" unique_id=2002553532]
-shape = SubResource("RestrictedStairsShape")
-
-[node name="StairGate" type="MeshInstance3D" parent="Reception" unique_id=1136324380]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.73, -3.25)
-mesh = SubResource("StairGateMesh")
 
 [node name="StreetSign" type="Node3D" parent="Reception" unique_id=1278902992]
 script = ExtResource("panel")
@@ -1123,43 +1151,43 @@ light_energy = 0.85
 omni_range = 6.5
 
 [node name="Bar" type="MeshInstance3D" parent="Taproom" unique_id=994702348]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.6125984)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.3)
 mesh = SubResource("BarMesh53")
 
 [node name="BarBody" type="StaticBody3D" parent="Taproom" unique_id=1936671253]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 2.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 1.3)
 
 [node name="Collision" type="CollisionShape3D" parent="Taproom/BarBody" unique_id=134550567]
 shape = SubResource("BarHull10")
 
 [node name="BarTop" type="MeshInstance3D" parent="Taproom" unique_id=993047412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19, 1.6125984)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.19, 1.3)
 mesh = SubResource("BarTopMesh54")
 
 [node name="TableEastFoot" type="MeshInstance3D" parent="Taproom" unique_id=1877410693]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.33, 0.42, 1.84)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.88, 0.42, -2.63)
 mesh = SubResource("TableEastFootMesh57")
 
 [node name="TableEastTop" type="MeshInstance3D" parent="Taproom" unique_id=1410641626]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.33, 0.87, 1.84)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.88, 0.87, -2.63)
 mesh = SubResource("TableEastTopMesh58")
 
 [node name="TableEastBody" type="StaticBody3D" parent="Taproom" unique_id=665419870]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.33, 0.44, 1.84)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.88, 0.44, -2.63)
 
 [node name="Collision" type="CollisionShape3D" parent="Taproom/TableEastBody" unique_id=1196895193]
 shape = SubResource("TableEastHull11")
 
 [node name="TableWestFoot" type="MeshInstance3D" parent="Taproom" unique_id=1602194747]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.28, 0.42, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.88, 0.42, -2.63)
 mesh = SubResource("TableEastFootMesh57")
 
 [node name="TableWestTop" type="MeshInstance3D" parent="Taproom" unique_id=1919782782]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.28, 0.87, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.88, 0.87, -2.63)
 mesh = SubResource("TableEastTopMesh58")
 
 [node name="TableWestBody" type="StaticBody3D" parent="Taproom" unique_id=1655551458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.28, 0.44, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.88, 0.44, -2.63)
 
 [node name="Collision" type="CollisionShape3D" parent="Taproom/TableWestBody" unique_id=431064830]
 shape = SubResource("TableEastHull11")
@@ -1199,11 +1227,68 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -5)
 script = ExtResource("marker")
 id = &"inn_door"
 
-[node name="Publican" parent="Taproom" unique_id=321613045 groups=["market_bystander"] instance=ExtResource("fox")]
-transform = Transform3D(1.18, 0, 0, 0, 1.18, 0, 0, 0, 1.18, 0.2, 0, 3.38)
+[node name="smith" type="Marker3D" parent="Taproom"]
+position = Vector3(-3.95, 0.04, -1.15)
+script = ExtResource("marker")
+id = &"smith"
 
-[node name="BadgerGuest" parent="Taproom" unique_id=2118410553 groups=["market_bystander"] instance=ExtResource("badger")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.12, 0, 0.8)
+[node name="innkeeper" type="Marker3D" parent="Taproom"]
+position = Vector3(1.85, 0.04, 2.4)
+script = ExtResource("marker")
+id = &"innkeeper"
+
+[node name="den_door" type="Marker3D" parent="Taproom" unique_id=874066210]
+position = Vector3(-2.85, 0.04, 2.85)
+script = ExtResource("marker")
+id = &"den_door"
+
+[node name="den_return" type="Marker3D" parent="Taproom"]
+position = Vector3(-3.25, 0.04, 1.35)
+script = ExtResource("marker")
+id = &"den_return"
+
+[node name="back_exit" type="Marker3D" parent="Taproom"]
+position = Vector3(-3.85, 0.04, 0.45)
+script = ExtResource("marker")
+id = &"back_exit"
+
+[node name="back_exit_right" type="Marker3D" parent="Taproom"]
+position = Vector3(3.85, 0.04, 0.45)
+script = ExtResource("marker")
+id = &"back_exit_right"
+
+[node name="Hammer" parent="Taproom" instance=ExtResource("hammer")]
+position = Vector3(0.62, 0.99, -0.29)
+rotation_degrees = Vector3(0, 0, -26)
+
+[node name="Hatch" parent="Taproom" instance=ExtResource("hatch")]
+position = Vector3(-2.85, 0.03, 2.85)
+
+[node name="StaffLineLeft" type="MeshInstance3D" parent="Taproom"]
+position = Vector3(-3.32, 0.035, 1.3)
+mesh = SubResource("RestrictedBorder")
+
+[node name="StaffLineRight" type="MeshInstance3D" parent="Taproom"]
+position = Vector3(3.32, 0.035, 1.3)
+mesh = SubResource("RestrictedBorder")
+
+[node name="BackRoomLabel" type="Label3D" parent="Taproom"]
+position = Vector3(0, 0.85, 0.84)
+pixel_size = 0.01
+billboard = 1
+text = "ZAPLECZE  ·  TYLKO OBSŁUGA"
+font_size = 19
+modulate = Color(1, 0.89, 0.66, 1)
+outline_size = 6
+
+[node name="TrapdoorLabel" type="Label3D" parent="Taproom"]
+position = Vector3(-2.85, 0.46, 3.73)
+pixel_size = 0.01
+billboard = 1
+text = "↓ PIWNICA"
+font_size = 21
+modulate = Color(1, 0.89, 0.66, 1)
+outline_size = 6
 
 [node name="BoarGuest" type="Node3D" parent="Taproom" unique_id=430847199 groups=["market_bystander"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.12, 0, 0.8)
@@ -1298,33 +1383,74 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -3.25)
 script = ExtResource("marker")
 id = &"den_exit"
 
-[node name="den_door" type="Marker3D" parent="ThievesDen" unique_id=874066210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -5)
-script = ExtResource("marker")
-id = &"den_door"
-
 [node name="Apprentice" parent="ThievesDen" unique_id=1005139143 groups=["market_bystander"] instance=ExtResource("badger")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0, 2.7)
+position = Vector3(2.65, 0, 2.7)
+rotation_degrees = Vector3(0, 90, 0)
 
-[node name="StreetSign" type="Node3D" parent="ThievesDen" unique_id=1614270767]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.45)
+[node name="SealedFront" type="Node3D" parent="ThievesDen"]
 script = ExtResource("panel")
 
-[node name="ThievesDenSign" type="MeshInstance3D" parent="ThievesDen/StreetSign" unique_id=268825082]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.95, 1.47, -4.6)
-mesh = SubResource("ThievesDenSignMesh")
+[node name="Panelling" type="MeshInstance3D" parent="ThievesDen/SealedFront"]
+position = Vector3(0, 1.335, -4.12)
+mesh = SubResource("UpperFrontPanel")
 
-[node name="ThievesDenPost" type="MeshInstance3D" parent="ThievesDen/StreetSign" unique_id=439646700]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.69, -4.6)
-mesh = SubResource("ThievesDenPostMesh")
+[node name="Wall" type="StaticBody3D" parent="ThievesDen/SealedFront"]
+position = Vector3(0, 1.335, -4.12)
 
-[node name="StreetName" type="Label3D" parent="ThievesDen/StreetSign" unique_id=1140937604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.18, 1.52, -4.6)
-pixel_size = 0.012
+[node name="Shape" type="CollisionShape3D" parent="ThievesDen/SealedFront/Wall"]
+shape = SubResource("UpperFrontShape")
+
+[node name="Ladder" type="Node3D" parent="ThievesDen"]
+position = Vector3(0, 0, -3.84)
+
+[node name="Left" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(-0.51, 1.75, 0)
+mesh = SubResource("LadderRail")
+
+[node name="Right" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0.51, 1.75, 0)
+mesh = SubResource("LadderRail")
+
+[node name="Rung1" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 0.32, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="Rung2" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 0.74, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="Rung3" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 1.16, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="Rung4" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 1.58, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="Rung5" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 2.00, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="Rung6" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 2.42, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="Rung7" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 2.84, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="Rung8" type="MeshInstance3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 3.26, 0.015)
+mesh = SubResource("LadderStep")
+
+[node name="ExitLabel" type="Label3D" parent="ThievesDen/Ladder"]
+position = Vector3(0, 2.65, 0.92)
+pixel_size = 0.01
 billboard = 1
-text = "WARSZTAT ŚLUSARZA"
-font_size = 25
-outline_size = 7
+text = "↑ KARCZMA"
+font_size = 23
+modulate = Color(1, 0.89, 0.66, 1)
+outline_size = 6
 
 [node name="Roof" parent="ThievesDen" unique_id=1953844900 instance=ExtResource("roof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)

@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Walnut"]
+albedo_color = Color(0.38, 0.19, 0.11, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="Oak"]
+albedo_color = Color(0.65, 0.37, 0.18, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.94, 0.65, 0.27, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.12, 0.19, 0.24, 1)
+roughness = 0.79
+
+[sub_resource type="StandardMaterial3D" id="Shadow"]
+albedo_color = Color(0.024, 0.013, 0.017, 1)
+roughness = 0.79
+
+[sub_resource type="BoxMesh" id="Opening"]
+material = SubResource("Shadow")
+size = Vector3(2.1, 0.032, 1.77)
+
+[sub_resource type="BoxMesh" id="Side"]
+material = SubResource("Oak")
+size = Vector3(0.11, 0.09, 1.84)
+
+[sub_resource type="BoxMesh" id="Lip"]
+material = SubResource("Oak")
+size = Vector3(2.22, 0.09, 0.11)
+
+[sub_resource type="BoxMesh" id="Board"]
+material = SubResource("Walnut")
+size = Vector3(0.385, 0.07, 1.62)
+
+[sub_resource type="BoxMesh" id="Band"]
+material = SubResource("Steel")
+size = Vector3(1.985, 0.05, 0.12)
+
+[sub_resource type="BoxMesh" id="Hinge"]
+material = SubResource("Brass")
+size = Vector3(0.15, 0.064, 0.24)
+
+[sub_resource type="BoxMesh" id="Sign"]
+material = SubResource("Brass")
+size = Vector3(0.39, 0.055, 0.38)
+
+[sub_resource type="BoxMesh" id="Slot"]
+material = SubResource("Steel")
+size = Vector3(0.065, 0.02, 0.17)
+
+[sub_resource type="TorusMesh" id="Ring"]
+material = SubResource("Brass")
+inner_radius = 0.12
+outer_radius = 0.19
+rings = 12
+ring_segments = 5
+
+[node name="Hatch" type="Node3D"]
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("Opening")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-1.05, 0.045, 0)
+mesh = SubResource("Side")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(1.05, 0.045, 0)
+mesh = SubResource("Side")
+
+[node name="Front" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.045, -0.88)
+mesh = SubResource("Lip")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.045, 0.88)
+mesh = SubResource("Lip")
+
+[node name="Lid" type="Node3D" parent="."]
+position = Vector3(0, 0.065, 0)
+
+[node name="Board0" type="MeshInstance3D" parent="Lid"]
+position = Vector3(-0.8, 0, 0)
+mesh = SubResource("Board")
+
+[node name="Board1" type="MeshInstance3D" parent="Lid"]
+position = Vector3(-0.4, 0, 0)
+mesh = SubResource("Board")
+
+[node name="Board2" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Board")
+
+[node name="Board3" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0.4, 0, 0)
+mesh = SubResource("Board")
+
+[node name="Board4" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0.8, 0, 0)
+mesh = SubResource("Board")
+
+[node name="Upper" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, 0.04, 0.55)
+mesh = SubResource("Band")
+
+[node name="Lower" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, 0.04, -0.55)
+mesh = SubResource("Band")
+
+[node name="LeftHinge" type="MeshInstance3D" parent="Lid"]
+position = Vector3(-0.65, 0.07, 0.74)
+mesh = SubResource("Hinge")
+
+[node name="RightHinge" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0.65, 0.07, 0.74)
+mesh = SubResource("Hinge")
+
+[node name="Lock" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, 0.07, -0.56)
+mesh = SubResource("Sign")
+
+[node name="Keyhole" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, 0.1, -0.56)
+mesh = SubResource("Slot")
+
+[node name="Handle" type="MeshInstance3D" parent="Lid"]
+position = Vector3(0, 0.1, 0.1)
+rotation_degrees = Vector3(-25, 0, 0)
+mesh = SubResource("Ring")

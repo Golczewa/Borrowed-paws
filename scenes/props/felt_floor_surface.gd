@@ -4,6 +4,8 @@ const BASE_HEIGHT := 0.018432617
 
 func _ready() -> void:
 	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	_seat_wooden_visuals(get_parent())
 
 func _seat_wooden_visuals(node: Node) -> void:

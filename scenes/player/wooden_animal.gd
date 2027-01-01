@@ -24,7 +24,6 @@ const WOOD_REBOUND_ANGLE := deg_to_rad(4.0)
 
 @onready var sprite: AnimatedSprite3D = get_node("../AnimatedSprite3D")
 @onready var character: AnimalCharacter = get_parent().get_parent() as AnimalCharacter
-#@onready var player:Player = get_parent().get_parent().get_parent()
 @onready var facing: Node3D = $Facing
 var poses: Array[Node3D] = []
 var _dialogue_stance := Transform3D.IDENTITY

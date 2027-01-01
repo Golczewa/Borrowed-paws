@@ -3,5 +3,4 @@
 [ext_resource type="PackedScene" path="res://scenes/game.tscn" id="game"]
 
 [node name="MarketGame" instance=ExtResource("game")]
-start_in_showcase = false
 opening_heist = &"founders_bell"

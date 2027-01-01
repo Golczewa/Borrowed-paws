@@ -53,9 +53,7 @@ func setup(bodies: Array[AnimalCharacter], starting: AnimalCharacter) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed(&"return_to_raccoon") and is_instance_valid(_active_body):
-		if is_instance_valid(_home_body) and _active_body != _home_body:
-			_switch_target = null
-			_set_active_body(_home_body)
+		return_home()
 		return
 	var rejection := _select_switch_target()
 	if Input.is_action_just_pressed(&"switch_character"):
@@ -64,6 +62,15 @@ func _physics_process(_delta: float) -> void:
 			_switch_target = null
 		else:
 			switch_rejected.emit(rejection)
+
+func return_home() -> void:
+	if not is_instance_valid(_home_body) or _home_body == _active_body:
+		return
+	if not _home_body.can_be_possessed or _home_body.detained:
+		switch_rejected.emit(&"target_ineligible")
+		return
+	_switch_target = null
+	_set_active_body(_home_body)
 
 func _process(_delta: float) -> void:
 	_target_marker.visible = show_target_marker and is_instance_valid(_switch_target)

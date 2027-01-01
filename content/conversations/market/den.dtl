@@ -1,5 +1,5 @@
 [signal arg="stage|apprentice|thief||accent|false"]
-apprentice (ask): ----------------------
+apprentice (ask): Wyciągniesz diament, zanim straż cię dopadnie?
 
 [signal arg="stage|thief|apprentice||accent|true"]
-thief (look): Otworzę gablotę wytrychem.
+thief (look): Otworzę gablotę wytrychem. Jak mnie zwiną, ty zgarniesz kamień. Tylko zdąż, zanim wrócą!

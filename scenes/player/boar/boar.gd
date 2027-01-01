@@ -1,6 +1,6 @@
 extends AnimalCharacter
 
-@export var break_speed_threshold: float = 6.0
+@export var break_speed_threshold: float = 4.0
 @export var dash_impulse: float = 5.5 
 
 const CHARGE_TIME := 0.42
@@ -11,8 +11,6 @@ func _ready() -> void:
 	max_speed = 3.0
 	weight = 3.0
 	push_force = 8.0
-	timer.timeout.connect(remove_cooldown)
-
 
 func perform_special_action(direction: Vector3) -> void:
 	var dir := direction
@@ -20,7 +18,7 @@ func perform_special_action(direction: Vector3) -> void:
 		dir = Vector3(-1.0 if sprite.flip_h else 1.0, 0.0, 0.0)
 	velocity.x = dir.x * dash_impulse
 	velocity.z = dir.z * dash_impulse
-	if heist_controlled and is_active_player and not detained:
+	if is_active_player and not detained:
 		_charge_left = CHARGE_TIME
 
 func _apply_movement_intent(direction: Vector3, jump_pressed: bool, action_pressed: bool, delta: float) -> void:
@@ -38,7 +36,10 @@ func _on_slide_collision(collision: KinematicCollision3D, velocity_before_move: 
 			_charge_left = 0.0
 		return
 	
-	if collider is Node and not collider.is_queued_for_deletion() and collider.is_in_group("breakable") and horizontal_speed >= break_speed_threshold:
+	if _charge_left <= 0.0 or horizontal_speed < break_speed_threshold:
+		return
+	if collider is Node and not collider.is_queued_for_deletion() and collider.is_in_group("breakable"):
+		_charge_left = 0.0
 		if collider.has_method("destroy"):
 			collider.destroy()
 		else:

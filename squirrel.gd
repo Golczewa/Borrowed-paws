@@ -7,7 +7,6 @@ var climb_normal: Vector3 = Vector3.ZERO
 func _ready() -> void:
 	weight = 0.3 
 	push_force = 0.5
-	timer.timeout.connect(remove_cooldown)
 
 func _apply_movement_intent(direction: Vector3, jump_pressed: bool, action_pressed: bool, delta: float) -> void:
 	var touching_climbable := _is_near_climbable_wall()

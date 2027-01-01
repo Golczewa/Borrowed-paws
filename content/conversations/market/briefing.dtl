@@ -1,19 +1,26 @@
 [signal arg="stage|cat|raccoon||accent|false"]
-cat (briefing_point): Przynieś mi skarb z gabloty na rynku.
+cat (briefing_point): Widzisz ten diament? Burmistrz chciał przyciągnąć turystów, a ściągnął tu połowę złodziei z okolicy.
 
 [signal arg="stage|raccoon|cat||normal|false"]
 - Od czego zacząć? | [id="lead"]
 	jump lead
-- Gdzie oddać skarb? | [id="return"]
+- Co ze strażą? | [id="watch"]
+	jump watch
+- Gdzie oddać diament? | [id="return"]
 	jump line_3
 
 label lead
 [signal arg="stage|cat|raccoon||normal|true"]
-cat (briefing_point): Posłuchaj rozmowy przy gablocie.
+cat (briefing_point): Posłuchaj rozmowy przy gablocie. Potem zajrzyj do karczmy. Ktoś tam też ma chrapkę na ten kamień.
+jump end
+
+label watch
+[signal arg="stage|cat|raccoon||normal|true"]
+cat (briefing_point): Straż zapamiętuje pysk. Przy trzech punktach podejrzeń wystarczy, że cię zobaczą. W razie kłopotów wróć do szopa klawiszem Z.
 jump end
 
 label line_3
 [signal arg="stage|cat|raccoon||accent|true"]
-cat (briefing_satisfied): Przy wózku. Wróć tu ze skarbem jako szop.
+cat (briefing_satisfied): Tu, przy wózku. Podejdź do szopa, przekaż mu diament klawiszem V i wróć do mnie jako szop.
 
 label end

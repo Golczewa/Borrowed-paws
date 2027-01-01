@@ -1,8 +1,9 @@
-extends Node3D
+extends "res://scenes/heists/board_preview.gd"
 ## Local rules for the festival. The session owns the cast, possession and campaign result.
 
 const OcclusionPanel := preload("res://scenes/heists/market/occlusion_panel.gd")
 enum Event { FAIR, ESCORT, HAY_FIRE, GUARDS_RETURN }
+const Security := preload("res://scenes/heists/market/market_security.gd")
 const REACH := 2.05
 const TALK_RANGE := 2.9
 const LISTEN_RANGE := 4.3
@@ -10,28 +11,34 @@ const OVERHEARD := [&"rumour", &"den", &"tavern", &"secretary_chat"]
 const ESCORT_SECONDS := 17.0
 const FIRE_SECONDS := 20.0
 const GUARD_CLEARANCE := 5.0
-const HATS := {
+const OFFENCES := {&"den_door": 1, &"house": 1, &"hay": 2, &"pedestal": 3}
+const ROLE_COLORS := {
 	&"thief": Color("#ed83ae"), &"master": Color("#ffc64f"),
 	&"secretary": Color("#dc555d"), &"mayor": Color("#5ba16c"),
 	&"guard": Color("#598bce"), &"deputy": Color("#598bce"),
+	&"hall_guard": Color("#598bce"), &"hall_deputy": Color("#598bce"),
 }
 const PLACES := [&"pedestal", &"cat_main", &"portrait", &"stairs", &"office_exit", &"office_entry",
 	&"house", &"workshop_exit", &"workshop_entry", &"flint", &"hay", &"cage", &"tavern", &"den", &"rumour",
-	&"hall_door", &"hall_exit", &"inn_door", &"inn_exit", &"den_door", &"den_exit"]
+	&"hall_door", &"hall_exit", &"inn_door", &"inn_exit", &"den_door", &"den_exit", &"den_return", &"back_exit", &"back_exit_right"]
 const Dialogue := preload("res://scenes/heists/market/market_dialogue.gd")
 const CLUES := {
-	&"rumour": "Klucz do gabloty ma burmistrz z ratusza.",
-	&"portrait": "Sekretarka w czerwonej czapce jest w karczmie.",
-	&"secretary_chat": "Teczka z przemową została w sekretariacie.",
-	&"den": "Ślusarz ma wytrych. Razem ze wspólnikiem planuje kradzież skarbu.",
-	&"tavern": "Bóbr zostawił krzesiwo na stole w swoim domu.",
+	&"rumour": "Burmistrz ma klucz do gabloty. Szukaj go w ratuszu.",
+	&"portrait": "Wiewiórka z plakatu to sekretarka burmistrza. Może wejść na II piętro. Znajdę ją w karczmie.",
+	&"secretary_chat": "Sekretarka może wejść do gabinetu burmistrza. Na jej biurku leży przemowa.",
+	&"den": "Lis z piwnicy ma wytrych. Gdy straż odprowadzi go do klatki, inne zwierzę może zabrać diament.",
+	&"tavern": "Bóbr trzyma krzesiwo w domu. Kowal ma młotek. Pożar siana odciągnąłby straż.",
+	&"hatch": "Właz za szynkwasem prowadzi do piwnicy. Karczmarz ma klucz, kowal może rozbić zamek.",
 }
 const ACTIONS := {
-	&"pedestal": "Gablota", &"cat_main": "Porozmawiaj z kotem", &"portrait": "Obejrzyj portret i teczkę",
+	&"pedestal": "Obejrzyj gablotę", &"cat_main": "Porozmawiaj z kotem", &"portrait": "Obejrzyj plakat",
 	&"stairs": "Przeczytaj zasady wstępu", &"house": "Otwórz drzwi",
-	&"flint": "Weź krzesiwo", &"hay": "Skład siana",
-	&"audience": "Wręcz przemowę", &"transfer": "Przekaż skarb szopowi",
+	&"flint": "Weź krzesiwo", &"hay": "Obejrzyj skład siana",
+	&"den_door": "Obejrzyj właz", &"den_exit": "Wróć do karczmy",
+	&"audience": "Wręcz przemowę", &"transfer": "Przekaż diament szopowi",
 }
+var security := Security.new()
+var hatch_open := false
 var session
 var state := Event.FAIR
 var elapsed := 0.0
@@ -46,7 +53,7 @@ var ambient := Dialogue.new()
 var direct := Dialogue.new()
 var clues := {}
 var heard_briefing := false
-var names := {&"cat": "Kot", &"visitor": "Gość", &"badger_guest": "Borsuk", &"boar_guest": "Dzik", &"apprentice": "Wspólnik"}
+var names := {&"cat": "Kot", &"visitor": "Gość", &"boar_guest": "Dzik", &"apprentice": "Wspólnik"}
 var remark := ""
 var remark_author: Node3D
 var remark_name := ""
@@ -56,15 +63,16 @@ var action: StringName
 var invitations := {}
 @onready var folder: MeshInstance3D = $Reception/Desk/Speech
 @onready var flint: MeshInstance3D = $Workshop/Flint
-var bell_home: Vector3
+@onready var flint_home := flint.transform
+var diamond_home: Vector3
 var roles := {}
 var routines: Array[PawCharacter] = []
 var fair_time := 0.0
 var cutaway_panels: Array[OcclusionPanel] = []
 @onready var office: Node3D = $Reception/Office
-@onready var stair_barrier: StaticBody3D = $Reception/RestrictedStairsBody
 
-@onready var bell: Node3D = $Bell
+@onready var diamond: Node3D = $Bell
+@onready var visitor_home: Vector3 = $Visitor.global_position
 @onready var fire: Node3D = $HayStore/Fire
 @onready var lid: Node3D = $Case/Lid
 @onready var hud = $HUD/Interface
@@ -73,14 +81,7 @@ var cutaway_panels: Array[OcclusionPanel] = []
 func _ready() -> void:
 	# Sample the moving camera after CameraRig has updated for this render frame.
 	process_priority = 1
-	if get_parent() == get_tree().root:
-		_start_standalone.call_deferred()
-
-
-func _start_standalone() -> void:
-	# F6 assigns current_scene after the board enters the tree.
-	if get_tree().current_scene == self:
-		get_tree().change_scene_to_file("res://scenes/heists/market/play_market.tscn")
+	super()
 
 
 func required_markers() -> Array:
@@ -88,12 +89,12 @@ func required_markers() -> Array:
 
 
 func control_help() -> String:
-	return "Podejdź do rozmówców, żeby usłyszeć ich rozmowę.\nWASD / strzałki   Ruch      Spacja   Skok\nE   Przejmij wskazane zwierzę     Z   Wróć do szopa\nX   Wykonaj akcję lub przejdź dalej w rozmowie z tobą\n1 / 2   Wybierz odpowiedź w rozmowie z kotem\nV   Przekaż skarb szopowi\nJ   Notes z celem i odkrytymi tropami"
+	return "WASD / strzałki   Ruch      Spacja   Skok\nE   Przejmij zwierzę     Z   Wróć do szopa\nX   Akcja lub dalszy ciąg rozmowy     1–3   Odpowiedź\nV   Przekaż diament szopowi     J   Notes\nPodejdź do rozmówców, by podsłuchać ich plan.\nKażde zwierzę ma własne podejrzenia. Przy 3/3 strażnik, który je zobaczy, aresztuje je. Schwytanie szopa kończy próbę."
 
 
 func configure_session(active_session: Node) -> void:
 	session = active_session
-	bell_home = bell.global_position
+	diamond_home = diamond.global_position
 	session.camera_rig.camera_offset = Vector3(0, 18, -23)
 	session.camera_rig.fov = 35
 	for member: PawCharacter in session.definition.cast:
@@ -101,12 +102,11 @@ func configure_session(active_session: Node) -> void:
 		_body(member.body_id).get_node("RoleBadge").hide()
 		if not member.routine_stops.is_empty():
 			routines.append(member)
-		if HATS.has(member.body_id):
-			_add_cap(_body(member.body_id), HATS[member.body_id])
-	for id in [&"guard", &"deputy", &"mayor"]:
-		_body(id).can_be_possessed = false
 	session.possession.body_changed.connect(_on_switch)
-	_body(&"mayor").add_collision_exception_with(stair_barrier)
+	$Taproom/Hammer.reparent(_body(&"smith"), false)
+	security.notice.connect(hud.notice)
+	security.arrested.connect(_on_arrest)
+	security.setup(self)
 	var active: AnimalCharacter = session.possession.active_body
 	session.camera_rig.global_position = active.global_position + session.camera_rig.camera_offset
 	session.camera_rig.look_at(active.global_position + Vector3(0, 0, 4))
@@ -118,7 +118,7 @@ func configure_session(active_session: Node) -> void:
 	for talk: Dialogue in [ambient, direct]:
 		talk.cast.merge(session.bodies)
 		talk.cast.merge({&"cat": $Cat, &"visitor": $Visitor, &"apprentice": $ThievesDen/Apprentice,
-			&"badger_guest": $Taproom/BadgerGuest, &"boar_guest": $Taproom/BoarGuest})
+			&"boar_guest": $Taproom/BoarGuest})
 		talk.completed.connect(_conversation_done)
 	hud.journal_requested.connect(toggle_journal)
 	$CatLabel.hide()
@@ -131,28 +131,6 @@ func configure_session(active_session: Node) -> void:
 		sign.hide()
 		add_child(sign)
 		invitations[id] = sign
-
-
-func _add_cap(body: AnimalCharacter, tint: Color) -> void:
-	var fabric := StandardMaterial3D.new()
-	fabric.albedo_color = tint
-	var anchor := body.visuals.get_node_or_null("Figure/Facing/CapAnchor") as Marker3D
-	for index in 2:
-		var mesh := CylinderMesh.new()
-		mesh.bottom_radius = 0.32 if index == 0 else 0.23
-		mesh.top_radius = mesh.bottom_radius if index == 0 else 0.16
-		mesh.height = 0.06 if index == 0 else 0.19
-		mesh.material = fabric
-		var hat := MeshInstance3D.new()
-		hat.mesh = mesh
-		hat.position = Vector3(0, 1.50 + index * 0.12, 0)
-		if anchor:
-			hat.position.y = index * 0.12
-			anchor.add_child(hat)
-		elif body.body_id == &"secretary":
-			body.visuals.add_child(hat)
-		else:
-			body.add_child(hat)
 
 
 func _body(id: StringName) -> AnimalCharacter:
@@ -205,7 +183,7 @@ func _group_distance(id: StringName, body: AnimalCharacter) -> float:
 	var nearest := INF
 	for role: StringName in ambient.participants[id]:
 		var npc: Node3D = ambient.cast[role]
-		if npc == body or not _audible(npc):
+		if npc == body or not _audible(npc) or (npc is AnimalCharacter and security.busy(role)):
 			return INF
 		nearest = minf(nearest, npc.global_position.distance_to(body.global_position))
 	return nearest
@@ -257,7 +235,6 @@ func _conversation_done(id: StringName, heard_last_line: bool) -> void:
 		clues[id] = CLUES[id]
 	if id == &"audience":
 		audience = true
-		_body(&"mayor").can_be_possessed = true
 		_carry(folder, _body(&"mayor"), Vector3(0.44, 0.87, -0.23))
 
 
@@ -271,7 +248,16 @@ func toggle_journal() -> void:
 	if session.finished:
 		return
 	var open: bool = not hud.journal.visible
-	hud.show_journal(open, "Przynieś kotu skarb.", clues)
+	var objective := "Dostarcz diament kotu przy wózku jako szop."
+	if carrier == &"raccoon":
+		objective = "Podejdź do kota przy wózku na południu rynku i oddaj diament (X)."
+	elif carrier != &"":
+		objective = "Diament ma %s. Zbliż się do szopa i przekaż mu kamień (V)." % roles[carrier]
+	var entries := clues.duplicate()
+	for id in session.bodies:
+		if security.points(id) > 0:
+			entries[id] = "%s  ·  Podejrzenie %d/3" % [roles[id], security.points(id)]
+	hud.show_journal(open, objective, entries)
 	session.process_mode = Node.PROCESS_MODE_DISABLED if open else Node.PROCESS_MODE_INHERIT
 
 
@@ -287,7 +273,6 @@ func _process(delta: float) -> void:
 	for body: AnimalCharacter in session.bodies.values():
 		var upstairs := office.to_local(body.global_position)
 		body.visible = not (below_office and absf(upstairs.x) < 5.3 and absf(upstairs.z) < 4.3 and upstairs.y > -0.9)
-	$Reception/StairGate.visible = not (active.body_id == &"mayor" or (active.body_id == &"secretary" and speech))
 
 	var in_dialogue := _near_direct()
 	var talk := direct if in_dialogue else ambient
@@ -315,7 +300,16 @@ func _process(delta: float) -> void:
 	if in_dialogue:
 		target = null
 		verb = ""
-	hud.hints(session.camera_rig, target, verb, swap, roles.get(swap.body_id, "") if swap else "")
+	var swap_text := ""
+	if swap:
+		swap_text = "E  Przejmij · %s" % roles[swap.body_id]
+		if security.points(swap.body_id) > 0:
+			swap_text += " · %d/3" % security.points(swap.body_id)
+	else:
+		swap = security.blocked_target()
+		if swap:
+			swap_text = "%s · przejęcie zablokowane" % roles[swap.body_id]
+	hud.hints(session.camera_rig, target, verb, swap, swap_text)
 	for id: StringName in invitations:
 		var sign: Label3D = invitations[id]
 		var npc := _anchor(id)
@@ -335,7 +329,7 @@ func _on_switch(_previous: AnimalCharacter, current: AnimalCharacter) -> void:
 	remark_left = 0
 	# Once borrowed, a helper waits where the player leaves it for the next handoff.
 	for member in routines:
-		if member.body_id == current.body_id:
+		if member.body_id == current.body_id and current.body_id not in [&"guard", &"deputy"]:
 			routines.erase(member)
 			break
 
@@ -343,8 +337,16 @@ func _on_switch(_previous: AnimalCharacter, current: AnimalCharacter) -> void:
 func _physics_process(delta: float) -> void:
 	if session == null or session.finished:
 		return
-	var active: AnimalCharacter = session.possession.active_body
 	_tick_event(delta)
+	security.tick(delta)
+	if session.finished:
+		return
+	var active: AnimalCharacter = session.possession.active_body
+	if ambient.topic != &"":
+		for id: StringName in ambient.participants[ambient.topic]:
+			if session.bodies.has(id) and security.busy(id):
+				ambient.cancel()
+				break
 	_watch_carrier(delta)
 	var in_dialogue := _near_direct()
 	if in_dialogue:
@@ -361,7 +363,9 @@ func _physics_process(delta: float) -> void:
 			if Input.is_action_just_pressed("dialogue_reply_%d" % (index + 1)):
 				direct.choose(index)
 				break
-	if Input.is_action_just_pressed(&"hand_item"):
+	if active.is_escorted or active.detained:
+		direct.cancel()
+	elif Input.is_action_just_pressed(&"hand_item"):
 		_transfer(active)
 	elif Input.is_action_just_pressed(&"interact_item"):
 		if in_dialogue:
@@ -370,25 +374,37 @@ func _physics_process(delta: float) -> void:
 			_interact(action, active)
 	if session.finished:
 		return
-	if direct.topic == &"" and not heard_briefing and active.body_id == &"raccoon" and carrier == &"" and state == Event.FAIR and _near(active.global_position, $Cat.global_position, TALK_RANGE):
+	if not active.is_escorted and direct.topic == &"" and not heard_briefing and active.body_id == &"raccoon" and carrier == &"" and state == Event.FAIR and _near(active.global_position, $Cat.global_position, TALK_RANGE):
 		_start_conversation(&"cat_main")
 	elif not in_dialogue and ambient.topic == &"" and remark_left <= 0:
 		var nearby := _nearby_conversation(active)
 		if nearby != &"":
 			_start_conversation(nearby)
-	_place_bell()
+	_place_diamond()
 	var items := PackedStringArray()
 	if carrier == active.body_id:
-		items.append("Skarb")
+		items.append("Diament")
 	if flint_holder == active.body_id:
 		items.append("Krzesiwo")
+	if active.body_id == &"smith":
+		items.append("Młotek")
+	elif active.body_id == &"thief":
+		items.append("Wytrych")
 	if speech and folder.get_parent() == active:
 		items.append("Przemowa")
-	hud.identity(roles[active.body_id], HATS.get(active.body_id, Color("#b29ad9")), " · ".join(items), active.body_id != &"raccoon")
+	hud.identity(roles[active.body_id], ROLE_COLORS.get(active.body_id, Color("#b29ad9")), " · ".join(items), active.body_id != &"raccoon")
+	var countdown := ""
+	if state == Event.ESCORT:
+		countdown = "Gablota otwarta · %d s" % ceili(ESCORT_SECONDS - elapsed)
+	elif state == Event.HAY_FIRE:
+		countdown = "Pożar · %d s" % ceili(FIRE_SECONDS - elapsed)
+	elif state == Event.GUARDS_RETURN:
+		countdown = "Straż wraca"
+	hud.watch(security.points(active.body_id), security.status(active.body_id), countdown, delta)
 
 
 func _nearest_action(body: AnimalCharacter) -> StringName:
-	if body.is_escorted:
+	if body.is_escorted or body.detained:
 		return &""
 	var here := body.global_position
 	if _can_transfer(body):
@@ -396,12 +412,15 @@ func _nearest_action(body: AnimalCharacter) -> StringName:
 	if body.body_id == &"secretary" and speech and not audience and _near(here, _body(&"mayor").global_position) and session.possession._has_clear_path(body, _body(&"mayor")):
 		return &"audience"
 	if carrier == &"" and _near(here, _spot(&"pedestal"), 1.8):
-		if body.body_id in [&"mayor", &"thief"] or state == Event.ESCORT or _case_unattended():
-			return &"pedestal"
+		return &"pedestal"
 	var nearest: StringName
 	var best := REACH * REACH
 	for id: StringName in ACTIONS:
 		if not session.markers.has(id) or (id == &"house" and house_open):
+			continue
+		if id == &"den_door" and (_room_at(here) != $Taproom or $Taproom.to_local(here).z <= 1.3):
+			continue
+		if id == &"den_exit" and _room_at(here) != $ThievesDen:
 			continue
 		if id == &"flint" and flint_holder != &"":
 			continue
@@ -425,14 +444,50 @@ func _prompt(action: StringName, actor: StringName) -> String:
 	if action == &"":
 		return ""
 	var verb: String = ACTIONS[action]
+	var risk := false
 	match action:
 		&"portrait":
 			if actor == &"secretary" and not speech:
-				verb = "Zabierz teczkę z przemową"
+				verb = "Zabierz teczkę (opcjonalnie)"
 		&"cat_main":
 			if actor == &"raccoon" and carrier == actor:
-				verb = "Oddaj kotu skarb"
+				verb = "Oddaj kotu diament"
+		&"den_door":
+			if hatch_open:
+				verb = "Zejdź do piwnicy"
+			elif actor == &"innkeeper":
+				verb = "Otwórz właz i zejdź"
+			elif actor == &"smith":
+				verb = "Rozbij właz młotkiem"
+				risk = true
+		&"house":
+			if actor == &"thief":
+				verb = "Otwórz dom wytrychem"
+				risk = true
+		&"hay":
+			if actor == flint_holder:
+				verb = "Podpal siano"
+				risk = true
+		&"pedestal":
+			if actor == &"mayor" or state == Event.ESCORT:
+				verb = "Zabierz diament"
+			elif actor in [&"thief", &"smith"] and _case_unattended():
+				verb = "Użyj wytrycha" if actor == &"thief" else "Rozbij szkło"
+				risk = true
+			elif actor == &"thief" and state == Event.FAIR:
+				verb = "Użyj wytrycha"
+				risk = true
+	if risk:
+		verb += "  ·  świadek +%d" % OFFENCES[action]
 	return ("V  " if action == &"transfer" else "X  ") + verb
+
+
+func _travel(body: AnimalCharacter, destination: StringName) -> void:
+	body.global_position = _spot(destination)
+	body.velocity = Vector3.ZERO
+	body.reset_physics_interpolation()
+	if body == session.possession.active_body:
+		session.camera_rig.global_position = body.global_position + session.camera_rig.camera_offset
 
 
 func _interact(action: StringName, body: AnimalCharacter) -> void:
@@ -447,23 +502,36 @@ func _interact(action: StringName, body: AnimalCharacter) -> void:
 			_at_case(actor)
 		&"portrait":
 			if actor == &"secretary" and not speech:
-				body.add_collision_exception_with(stair_barrier)
 				speech = true
 				_carry(folder, body, Vector3(0.37, 0.65, -0.22))
 			else:
 				clues[&"portrait"] = CLUES[&"portrait"]
-				_say("To sekretarka w czerwonej czapce. Zostawiła kartkę: „Jestem w karczmie”.")
+				_say("Tylko wiewiórka z plakatu może wejść do gabinetu. A na odwrocie… „Jestem w karczmie”.")
 		&"stairs":
-			if actor == &"mayor" or (actor == &"secretary" and speech):
-				_say("Gabinet burmistrza.")
-			else:
-				_say("Wstęp dla sekretarki z teczką.")
+			_say("II piętro tylko dla burmistrza i sekretarki. Straż pilnuje też schodów.")
+		&"den_door":
+			clues[&"hatch"] = CLUES[&"hatch"]
+			if not hatch_open:
+				if actor not in [&"innkeeper", &"smith"]:
+					_say("Zamknięte. Klucz ma karczmarz. Młotek też by się przydał.")
+					return
+				hatch_open = true
+				$Taproom/Hatch/Lid.hide()
+				if actor == &"smith":
+					security.offence(actor, OFFENCES[action])
+					if body.is_escorted or body.detained:
+						return
+			_travel(body, &"den_exit")
+		&"den_exit":
+			_travel(body, &"den_return" if actor in [&"thief", &"innkeeper"] else &"back_exit")
 		&"house":
 			if house_open or actor in [&"master", &"thief"]:
 				house_open = true
 				$Workshop/LockedDoor.hide()
 				$Workshop/LockedDoorBody/Shape.set_deferred("disabled", true)
 				_say("Drzwi otwarte.")
+				if actor == &"thief":
+					security.offence(actor, OFFENCES[action])
 			else:
 				_say("Zamknięte.")
 		&"flint":
@@ -473,10 +541,13 @@ func _interact(action: StringName, body: AnimalCharacter) -> void:
 		&"hay":
 			if state != Event.FAIR or carrier != &"" or flint_holder != actor:
 				return
+			security.offence(actor, OFFENCES[action])
+			if ambient.topic == &"rumour":
+				ambient.cancel()
 			state = Event.HAY_FIRE
 			elapsed = 0
 			fire.show()
-			_say("Pożar przy karczmie!")
+			_say("Pożar! Straż biegnie do składu siana!")
 		&"cat_main":
 			if actor == &"raccoon" and carrier == actor:
 				session.record_fact(StringName("market." + String(route)))
@@ -488,34 +559,48 @@ func _interact(action: StringName, body: AnimalCharacter) -> void:
 				else:
 					_say("Czekam na szopa.", &"cat")
 			else:
-				_say("Szop ma mi przynieść skarb.", &"cat")
+				_say("Szop ma mi przynieść diament.", &"cat")
 
 
 func _at_case(actor: StringName) -> void:
 	if carrier != &"":
-		_say("Postument jest pusty.")
-	elif _case_unattended():
-		_take(actor, &"hay_fire")
+		return
+	if actor == &"mayor":
+		_take(actor, &"mayor")
 	elif state == Event.ESCORT:
 		_take(actor, &"lockpick")
-	elif actor == &"mayor" and state == Event.FAIR:
-		_take(actor, &"mayor")
-	elif actor == &"thief" and state == Event.FAIR:
-		var thief := _body(&"thief")
-		thief.is_escorted = true
-		thief.can_be_possessed = false
-		thief.set_ai_direction(Vector3.ZERO)
-		state = Event.ESCORT
-		elapsed = 0
-		warned_return = false
-		$Chime.play()
-		_say("Odłóż wytrych. Idziesz z nami.", &"guard")
+	elif actor in [&"thief", &"smith"]:
+		if _case_unattended():
+			_take(actor, &"hay_fire")
+			security.offence(actor, OFFENCES[&"pedestal"])
+		elif state != Event.FAIR:
+			_say("Straż jest za blisko. Muszę zaczekać, aż odejdzie.")
+		elif actor == &"smith":
+			_say("Zobaczą każdy ruch młotka. Trzeba odciągnąć straż od gabloty.")
+		else:
+			# Opening and taking are separate actions while the guards are on duty.
+			state = Event.ESCORT
+			elapsed = 0
+			warned_return = false
+			if not security.offence(actor, OFFENCES[&"pedestal"]):
+				_say("Otwarte! Teraz diament.")
 	else:
-		_say("Zamknięte.")
+		_say("Pod szkłem. Potrzebuję klucza, wytrycha albo młotka.")
+
+
+func _on_arrest(id: StringName) -> void:
+	if carrier == id:
+		carrier = &""
+		route = &""
+		guard_notice = 0
+		hud.notice("Straż odzyskała diament. Znów jest w gablocie.")
+	if flint_holder == id:
+		flint_holder = &""
+		flint.reparent($Workshop, false)
+		flint.transform = flint_home
 
 
 func _take(actor: StringName, method: StringName) -> void:
-	$Chime.play()
 	carrier = actor
 	route = method
 
@@ -525,6 +610,8 @@ func _can_transfer(body: AnimalCharacter) -> bool:
 		return false
 	var holder := _body(carrier)
 	var raccoon := _body(&"raccoon")
+	if holder.is_escorted or holder.detained or raccoon.is_escorted or raccoon.detained:
+		return false
 	return _near(holder.global_position, raccoon.global_position) and session.possession._has_clear_path(holder, raccoon)
 
 
@@ -535,16 +622,18 @@ func _transfer(body: AnimalCharacter) -> bool:
 	return true
 
 
-func _place_bell() -> void:
-	bell.visible = carrier == &"" or _body(carrier).visible
+func _place_diamond() -> void:
+	diamond.visible = carrier == &"" or _body(carrier).visible
 	if carrier != &"":
-		bell.global_position = _body(carrier).global_position + Vector3(-0.45,0.84,-0.22)
+		diamond.global_position = _body(carrier).global_position + Vector3(-0.45,0.84,-0.22)
 	else:
-		bell.global_position = bell_home
+		diamond.global_position = diamond_home
 
 
 func _walk(id: StringName, target: Vector3, speed := 0.75) -> void:
 	var body := _body(id)
+	if body.is_active_player or security.busy(id) or body.detained:
+		return
 	var direction := target - body.global_position
 	direction.y = 0
 	body.set_ai_direction(direction.normalized() * speed if direction.length() > 0.22 else Vector3.ZERO)
@@ -554,6 +643,8 @@ func _walk_routines(delta: float) -> void:
 	fair_time += delta
 	for member in routines:
 		var id := member.body_id
+		if security.busy(id) or _body(id).is_active_player:
+			continue
 		if id in [&"guard", &"deputy"] and state != Event.FAIR:
 			continue
 		if _body(id) in [ambient.speaker, ambient.listener, direct.speaker, direct.listener]:
@@ -568,32 +659,23 @@ func _walk_routines(delta: float) -> void:
 func _tick_event(delta: float) -> void:
 	elapsed += delta
 	_walk_routines(delta)
+	# The tourist leaves the display to watch the fire, just like the patrol.
+	var crowd: Vector3 = $HayStore/GuardSpot.global_position + Vector3(1.5, 0, -2.0)
+	var destination := crowd if state == Event.HAY_FIRE else visitor_home
+	$Visitor.global_position = $Visitor.global_position.move_toward(destination, delta * 3.2)
 	match state:
 		Event.ESCORT:
-			var cage := _spot(&"cage")
-			var thief := _body(&"thief")
-			var offset := thief.global_position - _spot(&"pedestal")
-			var target := cage
-			if offset.x > -1.25 and absf(offset.z) < 1.9:
-				target = thief.global_position + Vector3(0, 0, 2.1 if offset.z > 0 else -2.1)
-			_walk(&"thief", target)
-			if elapsed < 2.2:
-				_walk(&"guard", Vector3(1.5,0,-2.6))
-			else:
-				_walk(&"guard", cage + Vector3(1.15,0,-1.3))
-			_walk(&"deputy", cage + Vector3(-1.45,0,-0.6))
-			if elapsed >= ESCORT_SECONDS - 3:
+			if elapsed >= ESCORT_SECONDS - 3.0:
 				if not warned_return:
 					warned_return = true
-					_say("Wracam do gabloty!", &"deputy")
-				_walk(&"deputy", _spot(&"deputy"))
+					hud.notice("Straż wraca do gabloty!")
+				var guard := _body(&"guard")
+				_walk(&"guard", Vector3(1.5, 0, -2.6) if guard.global_position.x < 1.3 else _spot(&"guard"), 1.0)
+				_walk(&"deputy", _spot(&"deputy"), 1.0)
 			if elapsed >= ESCORT_SECONDS:
-				thief.set_ai_direction(Vector3.ZERO)
-				thief.is_escorted = false
-				thief.can_be_possessed = true
 				state = Event.FAIR
 				if carrier == &"":
-					_say("Zamek sprawdzony!", &"deputy")
+					hud.notice("Straż zamknęła gablotę.")
 		Event.HAY_FIRE:
 			_walk_fire_guards(false)
 			fire.scale.y = 1.0 + 0.055 * sin(elapsed * 7.0)
@@ -604,9 +686,9 @@ func _tick_event(delta: float) -> void:
 				_say("Ugaszone! Wracamy do gabloty.", &"deputy")
 		Event.GUARDS_RETURN:
 			_walk_fire_guards(true)
-			if _near(_body(&"guard").global_position, _spot(&"guard"), 1.0) and _near(_body(&"deputy").global_position, _spot(&"deputy"), 1.0):
+			if elapsed >= 10.0 or (_near(_body(&"guard").global_position, _spot(&"guard"), 1.0) and _near(_body(&"deputy").global_position, _spot(&"deputy"), 1.0)):
 				state = Event.FAIR
-	var opened := state == Event.ESCORT or _case_unattended() or carrier != &""
+	var opened := state == Event.ESCORT or carrier != &""
 	lid.position.y = move_toward(lid.position.y, 2.22 if opened else 1.17, delta * 3)
 
 
@@ -632,11 +714,17 @@ func _watch_carrier(delta: float) -> void:
 	if carrier == &"" or carrier == &"mayor" or state not in [Event.FAIR, Event.GUARDS_RETURN]:
 		guard_notice = 0
 		return
-	var here := _body(carrier).global_position
-	if not (_near(here, _body(&"guard").global_position, 2.15) or _near(here, _body(&"deputy").global_position, 2.15)):
+	var nearby_guard: StringName
+	for id in [&"guard", &"deputy"]:
+		var guard := _body(id)
+		if not guard.is_active_player and not security.busy(id) and id != carrier \
+				and _near(_body(carrier).global_position, guard.global_position, 2.15) \
+				and session.possession._has_clear_path(_body(carrier), guard):
+			nearby_guard = id
+			break
+	if nearby_guard == &"":
 		guard_notice = 0
 		return
-	var nearby_guard := &"guard" if _near(here, _body(&"guard").global_position, 2.15) else &"deputy"
 	if guard_notice == 0:
 		_say("Stój! Skąd masz ten skarb?", nearby_guard, 2.0)
 	guard_notice += delta

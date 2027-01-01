@@ -7,6 +7,23 @@
 [ext_resource type="Resource" path="res://content/heists/sorting_office.tres" id="postal"]
 [ext_resource type="Resource" path="res://content/heists/founders_bell.tres" id="market"]
 
+[sub_resource type="Resource" id="GuardStation"]
+script = ExtResource("2")
+id = &"guard_station"
+display_name = "2 · Komisariat straży miejskiej"
+description = "W księdze dowodów na komisariacie są nazwiska złodziei, którzy zostawiają asa pik. Sprawdź, kto z gildii był w wiosce w dniu wystawy."
+unlock_all = Array[StringName]([&"completed.founders_bell"])
+preparation_ids = Array[StringName]([])
+
+[sub_resource type="Resource" id="Casino"]
+script = ExtResource("2")
+id = &"casino"
+display_name = "3 · Kasyno"
+description = "Na odwrocie asa widać złoty wzór z kart miejskiego kasyna. Dowiedz się, kto przy stoliku dla stałych gości płaci diamentami."
+unlock_all = Array[StringName]([&"completed.founders_bell"])
+preparation_ids = Array[StringName]([])
+
 [resource]
 script = ExtResource("1")
-heists = Array[ExtResource("2")]([ExtResource("3"), ExtResource("depot"), ExtResource("postal"), ExtResource("market")])
+heists = Array[ExtResource("2")]([ExtResource("market"), ExtResource("3"), ExtResource("depot"), ExtResource("postal")])
+upcoming_heists = Array[ExtResource("2")]([SubResource("GuardStation"), SubResource("Casino")])

@@ -1,5 +1,5 @@
-[signal arg="stage|badger_guest|master||accent|false"]
-badger_guest (ask): Masz krzesiwo?
+[signal arg="stage|smith|master||accent|false"]
+smith (ask): Widziałeś mój nowy młotek? Jeden cios i nawet ten właz za szynkwasem puści.
 
-[signal arg="stage|master|badger_guest||accent|true"]
-master (look): Jest w domu
+[signal arg="stage|master|smith||accent|true"]
+master (look): A ja mam nowe krzesiwo! Zostawiłem je w domu. Jedna iskra i cały skład siana poszedłby z dymem.

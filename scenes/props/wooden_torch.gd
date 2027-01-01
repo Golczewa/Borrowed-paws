@@ -20,6 +20,8 @@ func _ready() -> void:
 			local_material.set_shader_parameter("roughness_map", material.roughness_texture)
 			mesh_node.material_override = local_material
 	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	var position := global_position
 	var ray := PhysicsRayQueryParameters3D.create(Vector3(position.x, 1.0, position.z), Vector3(position.x, -0.1, position.z), 1 << 20)
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
